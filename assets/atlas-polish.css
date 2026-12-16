@@ -2165,31 +2165,6 @@ body[data-theme="dark"] .home-score-panel > .atlas-muted::after {
 }
 
 
-#runsPage .atlas-data-note {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 10px !important;
-  padding: 8px 14px !important;
-  border: 1px solid var(--atlas-border) !important;
-  border-left: 3px solid var(--atlas-accent) !important;
-  border-radius: 10px !important;
-  background: var(--atlas-paper) !important;
-  box-shadow: 0 2px 8px -4px rgba(15, 21, 40, 0.06) !important;
-  margin-bottom: 20px !important;
-}
-
-#runsPage .atlas-data-note.is-preview {
-  background: color-mix(in srgb, var(--atlas-wash) 75%, var(--atlas-paper)) !important;
-  border-color: var(--disc-chem-bd) !important;
-  border-left-color: var(--atlas-accent) !important;
-}
-
-body[data-theme="dark"] #runsPage .atlas-data-note {
-  background: rgba(35, 39, 50, 0.85) !important;
-  border-color: rgba(255, 255, 255, 0.09) !important;
-  border-left-color: var(--atlas-accent) !important;
-}
-
 #runsPage .runs-filterbar {
   background: var(--atlas-paper) !important;
   border: 1px solid var(--atlas-border) !important;
@@ -3840,53 +3815,6 @@ body[data-theme="dark"] #runsPage .atlas-results-page {
 }
 
 
-#runsPage .atlas-data-note {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  padding: 7px 14px !important;
-  border: 1px solid var(--atlas-border) !important;
-  border-left: 1px solid var(--atlas-border) !important;
-  border-radius: 999px !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 249, 254, 0.92) 100%) !important;
-  box-shadow: 0 2px 10px -4px rgba(15, 21, 40, 0.08), inset 0 1px 0 #FFFFFF !important;
-  margin: 0 0 22px !important;
-  font-size: 0.8rem !important;
-}
-
-#runsPage .atlas-data-note strong {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--atlas-accent-deep) !important;
-  font-weight: 650 !important;
-}
-
-#runsPage .atlas-data-note strong::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--atlas-accent);
-  box-shadow: 0 0 0 3px rgba(78, 75, 209, 0.16);
-  flex: none;
-}
-
-body[data-theme="dark"] #runsPage .atlas-data-note {
-  background: linear-gradient(180deg, rgba(38, 42, 56, 0.92) 0%, rgba(29, 33, 45, 0.90) 100%) !important;
-  border-color: rgba(255, 255, 255, 0.11) !important;
-  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
-}
-
-body[data-theme="dark"] #runsPage .atlas-data-note strong {
-  color: var(--atlas-accent) !important;
-}
-
-body[data-theme="dark"] #runsPage .atlas-data-note strong::before {
-  box-shadow: 0 0 0 3px rgba(165, 157, 255, 0.22);
-}
-
-
 #runsPage .runs-filterbar {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 251, 255, 0.92) 100%) !important;
   border: 1px solid var(--atlas-border) !important;
@@ -4806,31 +4734,6 @@ body[data-theme="dark"] #runsPage .run-table tr.is-current {
   align-items: center !important;
   margin-top: 4px !important;
 }
-
-#leaderboardPage .atlas-data-note strong {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--atlas-wash);
-  border: 1px solid var(--disc-chem-bd);
-  color: var(--atlas-accent-deep) !important;
-  font-size: 0.74rem !important;
-  font-weight: 650 !important;
-}
-
-body[data-theme="dark"] #leaderboardPage .atlas-data-note strong {
-  color: var(--atlas-accent) !important;
-  border-color: rgba(165, 157, 255, 0.30);
-}
-
-#leaderboardPage .atlas-data-note strong::before {
-  width: 6.5px !important;
-  height: 6.5px !important;
-  box-shadow: 0 0 0 3px rgba(78, 75, 209, 0.16);
-}
-
 
 #leaderboardPage .atlas-ranking .leaderboard-frame {
   padding: 0 !important;

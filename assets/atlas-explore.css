@@ -169,7 +169,7 @@
   #drawerPanel :is(.harbor-instruction p,.harbor-instruction li,li),.drawer-body p {font-size:1.03rem!important;line-height:1.56!important}
   .harbor-instruction code {font-size:.94rem!important}
   .drawer-content h4,.atlas-viewer-heading span,.atlas-check-head h3,.atlas-evidence-head h3,.atlas-timeline-heading strong {font-size:1.06rem!important}
-  .atlas-home-score-head,.atlas-data-note :is(span,strong),.atlas-table-foot,.atlas-home-score-count,.atlas-matrix-legend,.atlas-matrix small,
+  .atlas-home-score-head,.atlas-data-note span,.atlas-table-foot,.atlas-home-score-count,.atlas-matrix-legend,.atlas-matrix small,
   .atlas-run-metrics dt,.atlas-run-end :is(span,strong),.atlas-trace-chip,.atlas-trace-options label span,.atlas-evidence-head span,
   .atlas-evidence-label :is(strong,span),.atlas-timeline-heading span,.atlas-trace-count,.atlas-related-run-meta span {font-size:.88rem!important}
   .atlas-trace-event-text strong,.atlas-trace-description,.atlas-trace-description code,.atlas-trace-time,.atlas-trace-options select {font-size:.935rem!important;line-height:1.45!important}
@@ -357,9 +357,7 @@
   #leaderboardPage .board-plot-cell::before {display:none!important;content:none!important}
   #leaderboardPage .board-solved strong {font-weight:620;font-variant-numeric:tabular-nums}
   #leaderboardPage #boardList[hidden],#leaderboardPage #boardEmpty[hidden],#leaderboardPage .leaderboard-table tr[hidden],#runScopeChip[hidden] {display:none!important}
-  .runs-context {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-  #runsPage .runs-context #runsNote {margin:0!important}
-  #runsPage #runScopeChip {max-width:100%;height:auto!important;padding:8px 13px!important;border-radius:24px!important;white-space:normal!important}
+  #runsPage #runScopeChip {margin-bottom:22px;max-width:100%;height:auto!important;padding:8px 13px!important;border-radius:24px!important;white-space:normal!important}
   @media(min-width:721px){
     #leaderboardPage .rank-division .leaderboard-table tbody td {height:68px!important;padding-block:10px!important}
   }

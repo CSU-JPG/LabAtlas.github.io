@@ -50,8 +50,11 @@
 .benchmark-framework .b-step:last-child {padding-bottom:0}
 .benchmark-framework .b-left {white-space:nowrap}
 .benchmark-framework .b-desc {font-size:13.5px;text-align:right}
-.benchmark-framework .domain-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.benchmark-framework .dom {align-items:center;gap:4px}
+.benchmark-framework .domain-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 24px;gap:clamp(5px,1.7%,9px)}
+.benchmark-framework .dom {align-items:center;gap:4px;text-decoration:none}
+.benchmark-framework .dom-more {display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1;text-decoration:none;color:var(--muted)}
+.benchmark-framework .dom:is(:hover,:focus-visible) .dom-cap,
+.benchmark-framework .dom-more:is(:hover,:focus-visible) {color:var(--info)}
 .benchmark-framework .dom-frame {width:100%;height:60px}
 .benchmark-framework :is(.dom-frame,.cam-frame) {border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .benchmark-framework :is(.dom-frame,.cam-frame) img {display:block;width:100%;height:100%;object-fit:cover}
