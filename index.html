@@ -3457,6 +3457,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <link rel="stylesheet" href="assets/atlas-explore.css"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
+<link rel="stylesheet" href="assets/community.css"/>
 <script src="catalog.js"></script>
 <script src="results.js"></script>
 <script src="run-evidence.js"></script>
@@ -3464,8 +3465,17 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <script defer src="assets/atlas-explore.js"></script>
 <script defer src="assets/lever-case.js"></script>
 <script>
-window.LAB_CONFIG = {contactEmail:'', paperUrl:'', repoUrl:'https://github.com/CSU-JPG/LabAtlas'};
-window.LAB_CONTRIBUTORS = [];
+window.LAB_CONFIG = {contactEmail:'awinyimgprocess@gmail.com', paperUrl:'', repoUrl:'https://github.com/CSU-JPG/LabAtlas'};
+window.LAB_CONTRIBUTORS = [
+  {name:'Yuming Fu', email:'fym291715@163.com', homepage:'https://yumingccc.github.io/', photo:'yuming-fu', affiliation:'CSU'},
+  {name:'Yiming Luo', email:'yimluo119@gmail.com', affiliation:'CSU'},
+  {name:'Weijia Wu', email:'weijiawu96@gmail.com', homepage:'https://weijiawu.github.io/', photo:'weijia-wu', affiliation:'NUS'},
+  {name:'Lirong Zeng', email:'lirongzeng@csu.edu.cn', affiliation:'CSU'},
+  {name:'Jiahao Tang', email:'tangjh36@mail2.sysu.edu.cn', homepage:'https://accebet.github.io/', photo:'jiahao-tang', affiliation:'CSU'},
+  {name:'Feifei Chen', email:'moliliiill405@gmail.com', affiliation:'CSU'},
+  {name:'Yixuan Ye', email:'yixuanye12@gmail.com', homepage:'https://easontut.github.io/', photo:'yixuan-ye', affiliation:'CSU'},
+  {name:'Alex Jinpeng Wang', email:window.LAB_CONFIG.contactEmail, homepage:'https://fingerrec.github.io/', photo:'alex-jinpeng-wang', affiliation:'CSU'}
+];
 
 const I18N = {
   en: {
@@ -3501,7 +3511,6 @@ Object.assign(I18N.en, {
  tasksKicker:'THE COMPLETE TASK INDEX',tasksArchiveDesc:'Browse all preview tasks, filter by robot morphology, discipline or duration, and inspect agent execution records.',
  assetsKicker:'ASSET LIBRARY',assetsTitle:'Equipment.<br><em>Lab scenes.</em>',assetsDesc:'Browse scientific equipment, laboratory scenes, and containers.',allAssets:'All assets',assetScenes:'Lab scenes',assetEquipment:'Equipment',assetAccessories:'Accessories',assetContainers:'Container',placeholderData:'',assetSearchPlaceholder:'Search equipment, scenes, and containers…',assetResultCount:n=>`${n} assets`,assetPreview:'ASSET',assetDetailType:'ASSET CATEGORY',assetDetailContents:'ILLUSTRATIVE COMPONENTS',assetDetailDisc:'DISCIPLINE',assetRelatedTitle:'RELATED TASKS',assetRelatedAction:'Open full task library',assetDetailNotice:'',
  leaderboardKicker:'MODEL EVALUATION',leaderboardTitle:'The <em>leaderboard.</em>',leaderboardDesc:'Compare model performance across complete experiment tasks and step-level test points, with verified execution evidence.',leaderMetricTasks:'TASKS',leaderMetricPoints:'TEST POINTS / PREVIEW',leaderMetricModels:'VERIFIED MODELS',boardAll:'Overall',boardChem:'Chemistry',boardPhysics:'Physics',boardBiology:'Biology',boardMaterials:'Materials',boardRank:'Rank',boardAgent:'Agent / Model',boardTasks:'Tasks completed',boardPoints:'Test points',boardRate:'Success rate',boardEvidence:'Evidence',boardEmptyTitle:'Verified results pending.',boardEmptyDesc:'This leaderboard will show public results after run verification. No rankings or scores are invented in this preview.',boardFoot:'Scores will use verifiable experimental outcomes and procedure-level checks.',boardSearchPlaceholder:'Find agent…',
- contributorsKicker:'RESEARCH COLLABORATION',contributorsTitle:'The people<br><em>behind the lab.</em>',contributorsDesc:'Science, simulation and embodied intelligence require collaboration across disciplines. Verified contributor profiles can be added here.',contributorsRoles:'CONTRIBUTION AREAS',contributorsRolesTitle:'Built by an interdisciplinary team.',roleScience:'Scientific protocols',roleSimulation:'Simulation & assets',roleRobot:'Robot planning',roleEval:'Evaluation & tooling',contributorsNotice:'',
  githubTitle:'GitHub',githubDesc:'Official repository details have not been provided. The entry is ready for the project GitHub when available.',arxivTitle:'Paper',arxivDesc:'The official preprint address has not been provided. This entry is ready for the paper once released.',linkPending:'COMING SOON',backHome:'Back to Home'
 });
 
@@ -3519,7 +3528,6 @@ Object.assign(I18N.en, {
   boardPreviewNote:'Results will appear here.', boardEmptyTitle:'No results yet',
   boardEmptyDesc:'The leaderboard will update as evaluation results become available.',
   leaderMetricPoints:'TEST POINTS',
-  contributorsNotice:'',contributorsDesc:'Science, simulation and embodied intelligence connect researchers across disciplines.',
   githubDesc:'Research code and evaluation tools.', arxivDesc:'The benchmark publication and methodology.',
   agentResultsPending:'', verifiedNotice:'',
   reelNote:'SCIENTIFIC EXPERIMENTS', conceptNote:'',
@@ -3535,7 +3543,6 @@ Object.assign(I18N.en, {
   tasksKicker:'',tasksTitle:'Tasks',tasksArchiveDesc:'Browse all preview tasks, filter by robot morphology, discipline, or duration, and inspect execution records.',
   assetsKicker:'',assetsTitle:'Asset Library',assetsDesc:'Browse scientific equipment, laboratory scenes, and containers.',
   leaderboardKicker:'',leaderboardTitle:'Leaderboard',leaderboardDesc:'Compare model performance across complete experiment tasks and step-level test points.',
-  contributorsKicker:'',contributorsTitle:'Contribute',contributorsDesc:'Researchers and collaborators connected to the benchmark project.',
   githubTitle:'GitHub Repository',githubDesc:'Research code and evaluation tools.',
   arxivTitle:'arXiv Preprint',arxivDesc:'Benchmark paper and methodology.'
 });
@@ -4216,13 +4223,32 @@ function closeAsset(){
 }
 function renderLeaderboard(){renderAtlasLeaderboard();}
 function renderContributors(){
-  const verified=(window.LAB_CONTRIBUTORS||[]).filter(person=>person.approved===true);
-  $('contributorTeam').hidden=verified.length===0;
-  $('contributorTeam').innerHTML=verified.map(p=>{
-    const name=clean(p.name||''),affiliation=clean(p.affiliation||''),role=clean(p.role||'');
-    const initials=name.trim().split(/\s+/).map(x=>x[0]||'').slice(0,2).join('').toUpperCase();
-    return `<article class="contributor-card"><div class="contributor-avatar">${clean(initials)}</div><h3>${name}</h3><p>${role}</p><small>${affiliation}</small></article>`;
+  const schools={CSU:'Central South University', NUS:'National University of Singapore'};
+  const people=window.LAB_CONTRIBUTORS.map(person=>{
+    const name=clean(person.name);
+    const email=clean(person.email);
+    const initials=person.name.split(' ').map(word=>word[0]).join('');
+    const portrait=person.homepage
+      ? `<a class="team-photo" href="${clean(person.homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${name} personal website (opens in a new tab)">
+           <img src="assets/team/${clean(person.photo)}.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
+         </a>`
+      : `<span class="team-photo team-initials" aria-hidden="true">${clean(initials)}</span>`;
+    return `<li>${portrait}
+      <a class="team-name" href="mailto:${email}" title="${email}" aria-label="Email ${name}">${name}</a>
+      <span class="team-school">${clean(schools[person.affiliation])}</span></li>`;
   }).join('');
+  for(const list of document.querySelectorAll('[data-team-list]')) list.innerHTML=people;
+  const numbers={
+    tasks:window.LAB_TASKS.length, disciplines:disciplines.length,
+    labs:window.LAB_ASSET_CATALOG.filter(a=>a.type==='Lab Scene').length, runs:verifiedRuns().length
+  };
+  for(const el of document.querySelectorAll('[data-benchmark-count]')) el.textContent=numbers[el.dataset.benchmarkCount];
+  const email=window.LAB_CONFIG.contactEmail;
+  for(const link of document.querySelectorAll('[data-inquiry]')){
+    link.href='mailto:'+email+'?subject='+encodeURIComponent('LabAtlas · '+link.dataset.inquiry);
+    if(link.hasAttribute('data-address')) link.textContent=email;
+  }
+  $('proposalExample').src=window.LAB_TASKS.find(t=>t.id==='lever_balance').demoPoster;
 }
 
 function applyTheme(theme){
@@ -5545,6 +5571,15 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="home-score-panel" id="homeScorePanel"></div>
 </div>
 </section>
+<section class="home-section home-team" aria-labelledby="teamTitle">
+  <div class="container">
+    <div class="home-heading">
+      <div><h2 class="chapter-title" id="teamTitle">Our Team</h2></div>
+      <div class="heading-side"><a class="round-link" href="#/contributors">Contribute <b aria-hidden="true">↗</b></a></div>
+    </div>
+    <ul class="team-list" data-team-list></ul>
+  </div>
+</section>
 </div>
 <div class="route-page" data-route="tasks" hidden="" id="tasksPage">
 <section class="tasks" id="tasks">
@@ -5651,11 +5686,71 @@ document.addEventListener('DOMContentLoaded',init);
 </div>
 </div></section></div>
 <div class="route-page" data-route="contributors" hidden="" id="contributorsPage">
-<section class="inner-page contributors-page"><div class="container">
-<div class="inner-page-header"><h1 data-i18n-html="contributorsTitle">Contribute</h1></div>
-<div class="contributor-team" id="contributorTeam"></div>
-<div class="contributor-placeholder"><div><h2>Research contributions</h2><p class="atlas-contrib-note">Team details will be added when confirmed.</p></div><div class="contributor-roles"><span data-i18n="roleScience">Scientific protocols</span><span data-i18n="roleSimulation">Simulation &amp; assets</span><span data-i18n="roleRobot">Robot planning</span><span data-i18n="roleEval">Evaluation &amp; tooling</span></div><p data-i18n="contributorsNotice"></p></div>
-</div></section>
+<div class="community">
+  <header class="community-intro">
+    <h1>Contribute to <span>LabAtlas</span></h1>
+    <p>What should an AI agent be able to do in the lab? Help us test new models, build lab equipment in simulation and design experiments that challenge agents to reason from evidence.</p>
+    <dl class="community-numbers">
+      <div><dt>Experiments</dt><dd data-benchmark-count="tasks"></dd></div>
+      <div><dt>Disciplines</dt><dd data-benchmark-count="disciplines"></dd></div>
+      <div><dt>Lab scenes</dt><dd data-benchmark-count="labs"></dd></div>
+      <div><dt>Agent runs</dt><dd data-benchmark-count="runs"></dd></div>
+    </dl>
+  </header>
+  <section aria-labelledby="waysTitle">
+    <h2 id="waysTitle">How to contribute</h2>
+    <div class="community-ways">
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V15h7v12m0 0V6h10v21m0-8h7v8M2 27h28"/><path d="M14 11h2v6m-2 0h4"/></svg>
+        <h3>Evaluate a model</h3>
+        <p>Send the model name, how to access it and which agents you’d like to compare it with.</p>
+        <a data-inquiry="Model evaluation">Suggest a model</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7"/><path d="m19 5-6 22"/></svg>
+        <h3>Connect a harness</h3>
+        <p>Share an example of how your agent reads a protocol, requests observations and controls a robot.</p>
+        <a data-inquiry="Agent harness integration">Share a harness</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3h12m-10 0v9L4 25q-2 4 3 4h18q5 0 3-4l-8-13V3"/><path d="M9 18c4-4 10 4 14 0m-9 5h.1m4-10h.1"/></svg>
+        <h3>Propose an experiment</h3>
+        <p>Describe the scientific question, what the robot needs to do and what evidence it should collect.</p>
+        <a data-inquiry="New experiment">Propose a task</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 3 9v14l13 7 13-7V9ZM3 9l13 7 13-7M16 16v14"/><path d="m10 6 13 7v6"/></svg>
+        <h3>Share a lab asset</h3>
+        <p>Have a simulated instrument, robot or lab scene? Send a preview, its dimensions and any terms for reuse.</p>
+        <a data-inquiry="Lab asset contribution">Share an asset</a>
+      </article>
+    </div>
+  </section>
+  <section class="community-example" aria-labelledby="proposalTitle">
+    <div>
+      <h2 id="proposalTitle">What makes a good task?</h2>
+      <p>Take the lever balance experiment. A short proposal can cover three points.</p>
+      <dl>
+        <dt>Question</dt><dd>Can a lighter mass balance a heavier one?</dd>
+        <dt>Protocol</dt><dd>Hang 50 g at 20 cm from the pivot. Observe the tilt, then add 100 g at 10 cm on the opposite side.</dd>
+        <dt>Evidence</dt><dd>Record the tilt after each release and compare the turning moments. Does the beam return to level?</dd>
+      </dl>
+    </div>
+    <a class="community-demo" href="#/tasks?task=lever_balance">
+      <img id="proposalExample" loading="lazy" alt="A pair of robot arms at the lever balance apparatus" width="1280" height="960">
+      <span>Explore the lever balance task</span>
+    </a>
+  </section>
+  <section class="community-contact" aria-labelledby="contactTitle">
+    <div><h2 id="contactTitle">Have another idea?</h2>
+    <p>We welcome questions, feedback and analyses of <a href="#/runs">published runs</a>.</p></div>
+    <a data-inquiry="Questions and feedback" data-address></a>
+  </section>
+  <section class="community-team" aria-labelledby="contributorsTeamTitle">
+    <h2 id="contributorsTeamTitle">Our Team</h2>
+    <ul class="team-list" data-team-list id="contributorTeam"></ul>
+  </section>
+</div>
 </div>
 <div class="route-page" data-route="github" hidden="" id="githubPage"><section class="inner-page resource-page"><div class="container resource-view"><h1 data-i18n-html="githubTitle">GitHub</h1><p data-i18n="githubDesc">The official GitHub repository will appear here when released.</p><div class="resource-placeholder"><b>GitHub ↗</b><span data-i18n="linkPending">COMING SOON</span></div><a class="round-link" href="#/home"><span data-i18n="backHome">Back to Home</span><b>↗</b></a></div></section></div>
 <div class="route-page" data-route="arxiv" hidden="" id="arxivPage"><section class="inner-page resource-page"><div class="container resource-view"><h1 data-i18n-html="arxivTitle">Paper</h1><p data-i18n="arxivDesc">The publication link will appear here once available.</p><div class="resource-placeholder"><b>arXiv ↗</b><span data-i18n="linkPending">COMING SOON</span></div><a class="round-link" href="#/home"><span data-i18n="backHome">Back to Home</span><b>↗</b></a></div></section></div>
