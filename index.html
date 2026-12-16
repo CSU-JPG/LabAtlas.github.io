@@ -3503,7 +3503,7 @@ const I18N = {
 };
 
 Object.assign(I18N.en, {
- navHome:'Home',navAssets:'Assets',navLeaderboard:'Leaderboard',navContributors:'Contribute',
+ navAssets:'Assets',navLeaderboard:'Leaderboard',navContributors:'Contribute',
  homeMethodTag:'THE METHOD',homeMethodTitle:'One protocol.<br><em>End-to-end execution.</em>',homeMethodDesc:'A complete instruction becomes a robotic plan, a simulated experiment, and an auditable outcome.',
  homeStep1:'Instruction',homeStep1Desc:'A full experimental protocol.',homeStep2:'Planning',homeStep2Desc:'Robot motion and tool-use trajectories.',homeStep3:'Simulation',homeStep3Desc:'Physical interaction in a workcell.',homeStep4:'Verification',homeStep4Desc:'Observable, testable outcomes.',
  homeBoardTag:'THE LEADERBOARD',homeBoardTitle:'Measure<br><em>what matters.</em>',homeBoardDesc:'Compare agents by verified task outcomes and step-level test points, not by motion alone.',viewLeaderboard:'View leaderboard',boardStatus:'Awaiting verified results',boardPreviewNote:'Model results will appear here.',
@@ -4148,7 +4148,7 @@ function activateRoute(initial=false){
   activeRoute=route;
   document.body.dataset.route=route;
   for(const page of document.querySelectorAll('.route-page')) page.hidden=page.dataset.route!==route;
-  for(const link of document.querySelectorAll('.main-nav a')){
+  for(const link of document.querySelectorAll('#siteHeader .brand, .main-nav a')){
     const itsRoute=link.dataset.routeLink || (link.href.includes('#/github')?'github':link.href.includes('#/arxiv')?'arxiv':null);
     if(itsRoute===route)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
@@ -4832,7 +4832,7 @@ document.addEventListener('DOMContentLoaded',init);
 <div aria-hidden="true" class="scroll-bar" id="scrollBar"></div>
 <header class="site-header" id="siteHeader">
 <div class="container nav-inner">
-<a aria-label="LabAtlas homepage" class="brand" href="#/home">
+<a aria-label="LabAtlas homepage" class="brand" data-route-link="home" href="#/home">
 <svg aria-hidden="true" class="brand-symbol" fill="none" viewbox="0 0 96 96">
 <defs>
 <lineargradient gradientunits="userSpaceOnUse" id="armMetal" x1="35" x2="72" y1="12" y2="65">
@@ -4889,7 +4889,6 @@ document.addEventListener('DOMContentLoaded',init);
 <span class="brand-name"><span class="brand-lab">Lab</span><span class="brand-atlas">Atlas</span></span>
 </a>
 <nav aria-label="Main navigation" class="main-nav" id="mainNav">
-<a class="nav-link" data-i18n="navHome" data-route-link="home" href="#/home">Home</a>
 <a class="nav-link" data-i18n="navTasks" data-route-link="tasks" href="#/tasks">Tasks</a>
 <a class="nav-link" data-i18n="navAssets" data-route-link="assets" href="#/assets">Assets</a>
 <a class="nav-link" data-i18n="navRuns" data-route-link="runs" href="#/runs">Runs</a>
@@ -5795,8 +5794,6 @@ document.addEventListener('DOMContentLoaded',init);
       <h2 id="footerCommunity">Community</h2>
       <ul>
         <li><a href="#/contributors">Contribute</a></li>
-        <li><a href="https://github.com/CSU-JPG/LabAtlas.github.io" target="_blank" rel="noopener noreferrer">Website source <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://huggingface.co/datasets/yumingfu/labatlas_page_media" target="_blank" rel="noopener noreferrer">Media library <span aria-hidden="true">↗</span></a></li>
         <li><a data-inquiry="Questions and feedback">Contact us</a></li>
       </ul>
     </nav>

@@ -176,9 +176,7 @@ a.team-photo:is(:hover,:focus-visible) {
 }
 .footer-layout ul {padding:0;margin:0;list-style:none;display:grid;gap:5px}
 .footer-layout nav a {
-  display:inline-flex;
-  gap:5px;
-  align-items:center;
+  display:inline-block;
   padding-block:3px;
   color:var(--muted);
   font-size:.99rem;
@@ -187,7 +185,6 @@ a.team-photo:is(:hover,:focus-visible) {
   text-decoration:none;
   transition:color .18s;
 }
-.footer-layout nav a span {font-size:.96em;color:var(--accent)}
 .footer-layout nav a:is(:hover,:focus-visible) {color:var(--info);text-decoration:underline;text-underline-offset:.24em}
 #footerTop {
   width:42px;height:42px;display:grid;place-items:center;padding:0;

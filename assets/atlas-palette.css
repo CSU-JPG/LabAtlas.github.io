@@ -593,9 +593,6 @@ body[data-theme="dark"] {
   .asset-tile-bottom>div,#assetResultCount,.atlas-related-run-arrow {color:var(--secondary) !important}
   .atlas-table-foot,.atlas-run-media {box-shadow:0 5px 16px -7px rgb(var(--shade) / .18) !important}
   .filter-line select {box-shadow:inset 0 1px 3px rgb(var(--shade) / .035) !important}
-  @media(max-width:1160px) {
-    .main-nav.open .nav-link[aria-current="page"] {box-shadow:inset 3px 0 var(--accent) !important}
-  }
   
   .site-header,.hero-pill:not(.featured),.round-link,.back-top:not(:hover) {
     border-color:var(--rim) !important;
@@ -709,8 +706,8 @@ body[data-theme="dark"] {
   .main-nav .nav-link {position:relative;color:var(--secondary) !important}
   .main-nav .nav-link[aria-current="page"] {
     color:var(--deep) !important;
-    background:linear-gradient(112deg,var(--surface),var(--mist)) var(--mist) !important;
-    box-shadow:inset 0 0 0 1px rgb(var(--accent-rgb) / .2),0 2px 6px rgb(var(--shade) / .045) !important;
+    background:var(--mist) !important;
+    box-shadow:none !important;
   }
   .main-nav .nav-link::after {content:none !important;display:none !important}
   .atlas-motion-control[aria-pressed="true"] {background-color:var(--mist) !important;color:var(--deep) !important}
@@ -798,7 +795,7 @@ body[data-theme="dark"] {
   .benchmark-framework .m-seg:not([aria-selected="true"]) :is(.m-name,.m-sub) {color:var(--secondary) !important}
   
   @media(hover:hover) {
-    .main-nav .nav-link:hover {color:var(--deep) !important;background-color:rgb(var(--accent-rgb) / .085) !important}
+    .main-nav .nav-link:not([aria-current="page"]):hover {color:var(--deep) !important;background-color:rgb(var(--accent-rgb) / .085) !important}
     :is(.hero-pill:not(.featured),.round-link,.asset-tabs button:not(.selected),.atlas-motion-control,.menu-toggle,
     .view-switch button:not(.active),.runs-view-switch button:not([aria-pressed="true"]),.runs-status-pills button:not([aria-pressed="true"]),
     .atlas-trace-chip:not([aria-pressed="true"]),.runs-back-btn,.atlas-quiet-button,.drawer-close,.advanced-toggle,.asset-related-link,.asset-detail-link,
