@@ -3448,7 +3448,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?rank-filters"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css"/>
@@ -3456,7 +3456,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <script src="results.js"></script>
 <script src="run-evidence.js"></script>
 <script src="run-trace.js"></script>
-<script defer src="assets/atlas-explore.js"></script>
+<script defer src="assets/atlas-explore.js?rank-filters"></script>
 <script defer src="assets/lever-case.js"></script>
 <script>
 window.LAB_CONFIG = {contactEmail:'awinyimgprocess@gmail.com', paperUrl:'', repoUrl:'https://github.com/CSU-JPG/LabAtlas'};
@@ -4349,8 +4349,8 @@ function durationLabel(n){return Number.isFinite(n)?`${Math.floor(n/60)}m ${Stri
 function runWallTime(r){return r.statistics?.charged_wall_seconds??r.duration;}
 function setSelectOptions(id,options,value){const el=$(id);el.replaceChildren(...options.map(([v,t])=>new Option(t,v)));el.value=options.some(o=>o[0]===value)?value:options[0][0];return el.value;}
 let runState={discipline:'all',task:'all',agent:'all',status:'all',q:'',id:'',page:1,view:'list'};
-const boardGroupNames={discipline:'Discipline',operation:'Operation',robot:'Arm setup',platform:'Arm model'};
-function readScope(params,types=Object.keys(boardGroupNames)){
+const boardGroupNames={overall:'Overall',discipline:'Discipline',operation:'Operation',robot:'Arm setup',length:'Task length',platform:'Arm model'};
+function readScope(params,types){
  for(const type of types){
    const key=params.get(type);
    if(!key)continue;
@@ -4368,7 +4368,7 @@ function syncBoardRoute(scope){
  history.replaceState(null,'','#/leaderboard'+(p.size?'?'+p.toString():''));
 }
 let runSelectedMediaKey='';
-function readRunRoute(){const p=routeParams();runState={scope:readScope(p,['operation','robot','platform']),discipline:p.get('discipline')||'all',task:p.get('task')||'all',agent:p.get('agent')||'all',status:p.get('status')||'all',q:p.get('q')||'',id:p.get('run')||'',page:Math.max(1,parseInt(p.get('page'),10)||1),view:p.get('view')==='cards'?'cards':'list'};}
+function readRunRoute(){const p=routeParams();runState={scope:readScope(p,['operation','robot','length','platform']),discipline:p.get('discipline')||'all',task:p.get('task')||'all',agent:p.get('agent')||'all',status:p.get('status')||'all',q:p.get('q')||'',id:p.get('run')||'',page:Math.max(1,parseInt(p.get('page'),10)||1),view:p.get('view')==='cards'?'cards':'list'};}
 function runParams(includeId=true){return {...scopeParams(runState.scope),discipline:runState.discipline,task:runState.task,agent:runState.agent,status:runState.status,q:runState.q,run:includeId?runState.id:'',page:runState.page>1?String(runState.page):'',view:runState.view==='cards'?'cards':''};}
 function syncRunRoute(){if(activeRoute==='runs')history.replaceState(null,'',runHref(runParams()));}
 function agentParts(agent){
@@ -4528,10 +4528,9 @@ function rankingRuns(){
  for(const r of verifiedRuns())if(r.status!=='pending')latest.set(r.agent+'\0'+r.taskId,r);
  return [...latest.values()];
 }
-function summarizeRuns(scope=null,records=rankingRuns()){
+function summarizeRuns(records=rankingRuns()){
  const groups=new Map();
  for(const r of records){
-   if(scope&&!scope.ids.has(r.taskId))continue;
    if(!groups.has(r.agent))groups.set(r.agent,{agent:r.agent,solved:0,tested:0,points:0,total:0});
    const row=groups.get(r.agent);
    row.tested++;
@@ -4613,36 +4612,34 @@ function rankBadge(rank,scope,solved){
   </linearGradient></defs>${medal}</svg></span>`;
 }
 
-// The jump menu, deep links and tables use the same ordered list of task groups.
-const boardEntries=[];
-const boardDivisions={
- discipline:['By discipline',''],
- operation:['By operation','A task counts once for each operation it involves. Only fully completed tasks count as passed.'],
- robot:['By arm setup','Dual-arm grippers include two tasks on mobile platforms.'],
- platform:['By arm model','']
-};
-function boardTable(scope,records){
- const index=boardEntries.length;
- const rows=summarizeRuns(scope,records);
- const counts=new Map(records.filter(r=>!scope||scope.ids.has(r.taskId)).map(r=>[r.taskId,r.total]));
+// One live table per section. A filter updates only its own table.
+const boardEntries=[
+ {type:'overall',title:'Overall ranking'},
+ {type:'discipline',title:'By discipline'},
+ {type:'operation',title:'By operation',note:'A task counts once for each operation it involves. Only fully completed tasks count as passed.'},
+ {type:'robot',title:'By arm setup',note:'Dual-arm grippers include two tasks on mobile platforms.'},
+ {type:'length',title:'By task length',note:'Each scored step counts as one criterion.'}
+];
+function renderBoard(index,scope){
+ const entry=boardEntries[index],target=entry.target;
+ entry.scope=scope;
+ const records=rankingRuns().filter(r=>!scope||scope.ids.has(r.taskId));
+ const rows=summarizeRuns(records);
+ const counts=new Map(records.map(r=>[r.taskId,r.total]));
  const points=[...counts.values()].reduce((n,v)=>n+v,0);
  const name=scope?.label||'Overall';
- const titleId=scope?'boardTitle-'+index:'boardTitle';
- boardEntries.push({scope,name});
- if(!scope){
+ if(scope){
+   entry.select.value=scope.key;
+   target.querySelector('.rank-selection').textContent=name;
+   target.querySelector('.rank-totals').textContent=`${counts.size} ${counts.size===1?'task':'tasks'} · ${points} test points`;
+ }else{
    $('boardTasksCount').textContent=counts.size;
    $('boardPointCount').textContent=points;
    $('boardModelCount').textContent=rows.length;
  }
- const title=scope
-   ?`<h3 id="${titleId}" title="${clean(scope.type==='discipline'?fullDiscipline(scope.key):name)}">${clean(name)}</h3>
-      <span>${counts.size} ${counts.size===1?'task':'tasks'} · ${points} test points</span>`
-   :'<h2 id="boardTitle">Overall ranking</h2>';
- return `<section class="rank-block" data-ranking="${index}" aria-labelledby="${titleId}">
-  <div class="rank-caption">${title}</div>
-  <div class="leaderboard-frame">
-   <div class="board-table-wrap atlas-table-scroll">
-    <table class="leaderboard-table atlas-data-table" aria-labelledby="${titleId}">
+ const frame=target.querySelector('.leaderboard-frame');
+ frame.innerHTML=`<div class="board-table-wrap atlas-table-scroll">
+    <table class="leaderboard-table atlas-data-table" aria-labelledby="${entry.heading.id}${scope?' selected-'+entry.type:''}">
      <colgroup><col class="col-rank"><col class="col-agent"><col class="col-plot"><col class="col-solved"><col class="col-points"><col class="col-link"></colgroup>
      <thead><tr><th scope="col">Rank</th><th scope="col">Agent / model</th><th scope="col" class="board-plot-heading">Tasks passed</th><th scope="col">Success rate</th><th scope="col">Test points</th><th scope="col"><span class="atlas-sr-only">Runs</span></th></tr></thead>
      <tbody${scope?'':' id="leaderboardRows"'}>${rows.map(r=>`
@@ -4655,35 +4652,48 @@ function boardTable(scope,records){
         <td class="board-run-link"><a class="atlas-text-link" aria-label="View runs for ${clean(agentParts(r.agent).label)} · ${clean(name)}" href="${clean(runHref({agent:r.agent,...scopeParams(scope)}))}">Runs <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M4 4h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
        </tr>`).join('')}</tbody>
     </table>
-   </div>
-  </div>
- </section>`;
+   </div>`;
+ animateScoreBars(frame);
 }
-function buildLeaderboards(){
- const records=rankingRuns(),groups=atlasExplore.rankingGroups();
+function buildLeaderboards(initial){
+ const groups=atlasExplore.rankingGroups();
  const menu=$('boardJump'),list=$('boardList');
- let html=boardTable(null,records);
- menu.add(new Option('Overall','0'));
- for(const [type,[title,note]] of Object.entries(boardDivisions)){
-   const options=document.createElement('optgroup');
-   options.label=boardGroupNames[type];
-   html+=`<section class="rank-division" data-division="${type}" aria-labelledby="section-${type}">
-    <h2 id="section-${type}">${title}</h2>${note?'<p>'+note+'</p>':''}`;
-   for(const group of groups[type]){
-     options.append(new Option(group.label,String(boardEntries.length)));
-     html+=boardTable(group,records);
+ boardEntries.forEach((entry,index)=>{
+   const {type,title,note}=entry,label=boardGroupNames[type];
+   const options=groups[type];
+   menu.add(new Option(label,String(index)));
+   $('boardLinks').insertAdjacentHTML('beforeend',`<button type="button" data-group="${type}">${label}</button>`);
+   const section=document.createElement('section');
+   section.className=options?'rank-block rank-division':'rank-block';
+   section.dataset.ranking=index;
+   if(options)section.dataset.division=type;
+   const titleId=options?'section-'+type:'boardTitle';
+   section.setAttribute('aria-labelledby',titleId);
+   section.innerHTML=`<div class="rank-caption">
+      <h2 id="${titleId}" tabindex="-1">${title}</h2>
+      ${options?`<span class="rank-totals" aria-live="polite"></span>
+      <div class="rank-picker">
+        <span class="rank-selection" id="selected-${type}"></span>
+        <select aria-label="Filter by ${label.toLowerCase()}" aria-controls="ranking-${type}"></select>
+      </div>`:''}
+    </div>
+    ${note?'<p>'+note+'</p>':''}
+    <div class="leaderboard-frame" id="ranking-${type}"></div>`;
+   list.append(section);
+   entry.target=section;
+   entry.heading=$(titleId);
+   if(options){
+     entry.select=section.querySelector('select');
+     for(const group of options)entry.select.add(new Option(group.label,group.key));
+     entry.select.addEventListener('change',()=>{
+       const group=options[entry.select.selectedIndex];
+       renderBoard(index,group);
+       filterLeaderboards();
+       syncBoardRoute(group);
+     });
    }
-   html+='</section>';
-   menu.append(options);
- }
- list.innerHTML=html;
- list.querySelectorAll('[data-ranking]').forEach((table,i)=>{
-   // Include the division heading in the first jump of each group.
-   const first=i>0&&boardEntries[i].scope.type!==boardEntries[i-1].scope?.type;
-   boardEntries[i].target=first?table.parentElement:table;
-   boardEntries[i].target.querySelector('h2,h3').tabIndex=-1;
+   renderBoard(index,initial?.type===type?initial:options?.[0]??null);
  });
- animateScoreBars(list);
 }
 function filterLeaderboards(){
  const q=$('boardSearch').value.trim().toLowerCase();
@@ -4702,7 +4712,7 @@ function filterLeaderboards(){
 function markBoard(index){
  const menu=$('boardJump');
  menu.value=String(index);
- const type=boardEntries[index].scope?.type||'overall';
+ const type=boardEntries[index].type;
  for(const b of $('boardLinks').children){
    if(b.dataset.group===type)b.setAttribute('aria-current','location');
    else b.removeAttribute('aria-current');
@@ -4717,18 +4727,19 @@ function goToBoard(index,focus=false){
  const entry=boardEntries[index];
  if(!entry||$('boardList').hidden)return;
  markBoard(index);
- if(focus)entry.target.querySelector('h2,h3').focus({preventScroll:true});
+ if(focus)entry.heading.focus({preventScroll:true});
  entry.target.scrollIntoView({block:'start',behavior:'instant'});
  endBoard=atBoardEnd()?index:null;
 }
 function renderAtlasLeaderboard(){
  endBoard=null;
- if(!boardEntries.length)buildLeaderboards();
- const p=routeParams(),scope=readScope(p);
+ const p=routeParams(),scope=readScope(p,boardEntries.slice(1).map(entry=>entry.type));
+ const index=boardEntries.findIndex(entry=>entry.type===(scope?.type||'overall'));
+ if(!boardEntries[0].target)buildLeaderboards(scope);
+ else if(scope && boardEntries[index].scope!==scope)renderBoard(index,scope);
  $('boardSearch').value=p.get('q')||'';
  filterLeaderboards();
  syncBoardRoute(scope);
- const index=boardEntries.findIndex(entry=>entry.scope===scope);
  $('rankIndex').classList.remove('is-pinned');
  markBoard(index);
  if(scope)goToBoard(index);
@@ -4741,7 +4752,7 @@ function bindLeaderboardIndex(){
  }
  $('boardLinks').addEventListener('click',e=>{
    const b=e.target.closest('button[data-group]');
-   if(b)jump(boardEntries.findIndex(entry=>(entry.scope?.type||'overall')===b.dataset.group));
+   if(b)jump(boardEntries.findIndex(entry=>entry.type===b.dataset.group));
  });
  menu.addEventListener('change',()=>jump(Number(menu.value)));
  $('boardSearch').addEventListener('input',()=>{
@@ -5681,13 +5692,7 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="leader-metrics atlas-metrics"><div><b id="boardTasksCount">0</b><span>Tasks evaluated</span></div><div><b id="boardPointCount">0</b><span>Test points evaluated</span></div><div><b id="boardModelCount">0</b><span>Agents</span></div></div></header>
 <div class="atlas-ranking">
 <div class="rank-index" id="rankIndex">
- <nav id="boardLinks" aria-label="Leaderboard sections">
-  <button type="button" data-group="overall">Overall</button>
-  <button type="button" data-group="discipline">Discipline</button>
-  <button type="button" data-group="operation">Operation</button>
-  <button type="button" data-group="robot">Arm setup</button>
-  <button type="button" data-group="platform">Arm model</button>
- </nav>
+ <nav id="boardLinks" aria-label="Leaderboard sections"></nav>
  <select id="boardJump" aria-label="Jump to a leaderboard" title="Jump to a leaderboard"></select>
  <label class="board-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg><input aria-label="Search agents" id="boardSearch" placeholder="Find agent" type="search" autocomplete="off"></label>
 </div>

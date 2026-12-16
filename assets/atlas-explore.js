@@ -73,7 +73,13 @@ function rankingGroups(){
   // The paper counts both mobile bimanual tasks in the dual-gripper group.
   const setup=t=>t.robot==='mobile'?'dual-gripper':t.robot;
   groupCache={
-    discipline:disciplines.map(d=>group('discipline',d,dlabel(d),taskIds(t=>t.discipline===d))),
+    discipline:disciplines.map(d=>group('discipline',d,fullDiscipline(d).replace(' & ',' and '),taskIds(t=>t.discipline===d))),
+    // Appendix: protocol length counts scored steps, one criterion per step.
+    length:[
+      group('length','short','Short (4–6 criteria)',taskIds(t=>t.testPointCount>=4 && t.testPointCount<=6)),
+      group('length','intermediate','Intermediate (7–9 criteria)',taskIds(t=>t.testPointCount>=7 && t.testPointCount<=9)),
+      group('length','long','Long (≥10 criteria)',taskIds(t=>t.testPointCount>=10))
+    ],
     operation:Object.entries(operationTasks).map(([name,ids])=>group('operation',name,name,ids)),
     robot:['single-dexterous','dual-dexterous','single-gripper','dual-gripper'].map(key=>group('robot',key,tlabel(ROBOT_TYPES[key]),taskIds(t=>setup(t)===key))),
     platform:platforms.map(name=>group('platform',name,name,taskIds(t=>experiments[t.id]?.platform===name)))
