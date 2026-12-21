@@ -1192,7 +1192,7 @@ body[data-theme="dark"] .home-leaderboard {
 
 .home-method .home-heading > div:first-child::before { content: "01 · METHODOLOGY"; }
 .home-tasks .home-heading > div:first-child::before { content: "02 · " attr(data-task-coverage); }
-.home-assets .home-heading > div:first-child::before { content: "03 · 171 SIMULATED ASSETS"; }
+.home-assets .home-heading > div:first-child::before { content: "03 · " var(--atlas-asset-count) " SIMULATED ASSETS"; }
 .home-leaderboard .home-heading > div:first-child::before { content: "04 · EVALUATION"; }
 
 
@@ -1661,7 +1661,7 @@ body[data-theme="dark"] #arxivPage .resource-page {
 }
 
 #tasksPage .tasks-title-wrap > div::before { content: attr(data-task-coverage); }
-#assetsPage .inner-page-header > div::before { content: "CATALOG · 171 SIMULATED ASSETS"; }
+#assetsPage .inner-page-header > div::before { content: "CATALOG · " var(--atlas-asset-count) " SIMULATED ASSETS"; }
 #runsPage .atlas-page-heading > div:first-child::before { content: "EXECUTION ARCHIVE"; }
 #leaderboardPage .board-title-block::before { content: "BENCHMARK RANKINGS"; }
 #contributorsPage .inner-page-header::before { content: "OPEN BENCHMARK · COMMUNITY"; }

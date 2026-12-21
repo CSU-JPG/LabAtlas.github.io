@@ -3446,7 +3446,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
   transform:translateY(-50%) scale(1.08);background:#3e3140;
 }
 </style>
-<link rel="stylesheet" href="assets/atlas-polish.css"/>
+<link rel="stylesheet" href="assets/atlas-polish.css?catalog-count"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
 <link rel="stylesheet" href="assets/atlas-explore.css?rank-filters"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
@@ -3587,6 +3587,7 @@ const BASIC_FILTERS=['robotFilter','disciplineFilter','durationFilter','stepsFil
 const TASK_FILTERS=[...BASIC_FILTERS,'platformFilter','modalityFilter','goalFilter','agentFilter','outcomeFilter','taskSort'];
 const STAGES=['READ','PLAN','EXECUTE','VERIFY'];
 const assetsById=new Map(window.LAB_ASSET_CATALOG.map(asset=>[asset.id,asset]));
+document.documentElement.style.setProperty('--atlas-asset-count', JSON.stringify(String(window.LAB_ASSET_CATALOG.length)));
 
 let lang='en';let view='grid';let currentTask=null;let activeStage=0;let previousFocus=null;
 const $=id=>document.getElementById(id);
@@ -5645,7 +5646,7 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="inner-page-header"><div><h1 data-i18n-html="assetsTitle">Asset Library</h1><p class="catalog-note" data-i18n="assetsDesc">Laboratory scenes, instruments, and containers.</p></div></div>
 <div class="asset-toolbar"><label class="asset-search"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Search assets" id="assetSearch" placeholder="Search equipment, scenes, and containers…" type="search"/></label><div aria-label="Asset type filters" class="asset-tabs" id="assetTabs"><button class="selected" data-asset-type="all" data-i18n="allAssets" type="button">All assets</button><button data-asset-type="Lab Scene" data-i18n="assetScenes" type="button">Lab scenes</button><button data-asset-type="Equipment" data-i18n="assetEquipment" type="button">Equipment</button><button data-asset-type="Accessories" data-i18n="assetAccessories" type="button">Accessories</button><button data-asset-type="Container" data-i18n="assetContainers" type="button">Container</button></div></div>
 <div class="facet-row asset-facets" id="assetFacets"></div>
-<div class="asset-meta-row"><span id="assetResultCount">185 assets</span></div>
+<div class="asset-meta-row"><span id="assetResultCount"></span></div>
 <div class="assets-grid" id="assetGrid"></div>
 </div>
 </section>
