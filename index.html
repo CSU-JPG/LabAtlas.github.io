@@ -3451,7 +3451,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <link rel="stylesheet" href="assets/atlas-explore.css?rank-filters"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
-<link rel="stylesheet" href="assets/community.css"/>
+<link rel="stylesheet" href="assets/community.css?authors13"/>
 <script src="catalog.js"></script>
 <script src="results.js"></script>
 <script src="run-evidence.js"></script>
@@ -3461,14 +3461,19 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <script>
 window.LAB_CONFIG = {contactEmail:'awinyimgprocess@gmail.com', paperUrl:'', repoUrl:'https://github.com/CSU-JPG/LabAtlas'};
 window.LAB_CONTRIBUTORS = [
-  {name:'Yuming Fu', email:'fym291715@163.com', homepage:'https://yumingccc.github.io/', photo:'yuming-fu', affiliation:'CSU'},
-  {name:'Yiming Luo', email:'yimluo119@gmail.com', affiliation:'CSU'},
-  {name:'Weijia Wu', email:'weijiawu96@gmail.com', homepage:'https://weijiawu.github.io/', photo:'weijia-wu', affiliation:'NUS'},
-  {name:'Lirong Zeng', email:'lirongzeng@csu.edu.cn', affiliation:'CSU'},
+  {name:'Yuming Fu', email:'fym291715@163.com', homepage:'https://yumingccc.github.io/', photo:'yuming-fu', affiliation:'CSU', equal:true},
+  {name:'Yiming Luo', email:'yimluo119@gmail.com', affiliation:'CSU', equal:true},
+  {name:'Lirong Zeng', email:'lirongzeng@csu.edu.cn', affiliation:'CSU', equal:true},
   {name:'Jiahao Tang', email:'tangjh36@mail2.sysu.edu.cn', homepage:'https://accebet.github.io/', photo:'jiahao-tang', affiliation:'CSU'},
   {name:'Feifei Chen', email:'moliliiill405@gmail.com', affiliation:'CSU'},
   {name:'Yixuan Ye', email:'yixuanye12@gmail.com', homepage:'https://easontut.github.io/', photo:'yixuan-ye', affiliation:'CSU'},
-  {name:'Alex Jinpeng Wang', email:window.LAB_CONFIG.contactEmail, homepage:'https://fingerrec.github.io/', photo:'alex-jinpeng-wang', affiliation:'CSU'}
+  {name:'Linjie Li', email:'linjli@microsoft.com', homepage:'https://www.microsoft.com/en-us/research/people/linjli/', photo:'linjie-li', affiliation:'UW'},
+  {name:'Bai Yang', email:'yang.bai@lmu.de', homepage:'https://baaiy0610.github.io/', photo:'bai-yang', affiliation:'LMU'},
+  {name:'Haochen Han', email:'hhc2077@outlook.com', homepage:'https://www.alphaxiv.org/zh/@haochen-han', photo:'haochen-han', affiliation:'PCL'},
+  {name:'Wenci Xin', email:'wxin@u.nus.edu', homepage:'https://wencixin.netlify.app/', photo:'wenci-xin', affiliation:'SMART'},
+  {name:'Xuehao Tian', email:'xiaohai171@gmail.com', homepage:'https://scholar.google.com/citations?user=6gc45QcAAAAJ&hl=en', photo:'xuehao-tian', affiliation:'NUS'},
+  {name:'Weijia Wu', email:'weijiawu96@gmail.com', homepage:'https://weijiawu.github.io/', photo:'weijia-wu', affiliation:'NUS', corresponding:true},
+  {name:'Alex Jinpeng Wang', email:window.LAB_CONFIG.contactEmail, homepage:'https://fingerrec.github.io/', photo:'alex-jinpeng-wang', affiliation:'CSU', corresponding:true}
 ];
 
 const I18N = {
@@ -4236,18 +4241,27 @@ function renderWorkflowDisciplines(){
   $('workflowDisciplines').innerHTML=links.join('');
 }
 function renderContributors(){
-  const schools={CSU:'Central South University', NUS:'National University of Singapore'};
+  const schools={
+    CSU:'Central South University',
+    UW:'University of Washington',
+    LMU:'Ludwig Maximilian University of Munich',
+    PCL:'Pengcheng Laboratory',
+    SMART:'Singapore-MIT Alliance for Research and Technology',
+    NUS:'National University of Singapore'
+  };
   const people=window.LAB_CONTRIBUTORS.map(person=>{
     const name=clean(person.name);
     const email=clean(person.email);
+    const role=person.equal?'Equal contribution':person.corresponding?'Corresponding author':'';
+    const mark=role ? `<sup title="${role}" aria-hidden="true">${person.equal?'*':'†'}</sup>` : '';
     const initials=person.name.split(' ').map(word=>word[0]).join('');
     const portrait=person.homepage
-      ? `<a class="team-photo" href="${clean(person.homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${name} personal website (opens in a new tab)">
+      ? `<a class="team-photo" href="${clean(person.homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${name} profile (opens in a new tab)">
            <img src="assets/team/${clean(person.photo)}.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
          </a>`
       : `<span class="team-photo team-initials" aria-hidden="true">${clean(initials)}</span>`;
     return `<li>${portrait}
-      <a class="team-name" href="mailto:${email}" title="${email}" aria-label="Email ${name}">${name}</a>
+      <a class="team-name" href="mailto:${email}" title="${email}" aria-label="Email ${name}${role?', '+role:''}">${name}${mark}</a>
       <span class="team-school">${clean(schools[person.affiliation])}</span></li>`;
   }).join('');
   for(const list of document.querySelectorAll('[data-team-list]')) list.innerHTML=people;
@@ -5602,6 +5616,7 @@ document.addEventListener('DOMContentLoaded',init);
       <div class="heading-side"><a class="round-link" href="#/contributors">Contribute <b aria-hidden="true">↗</b></a></div>
     </div>
     <ul class="team-list" data-team-list></ul>
+    <div class="team-key"><span><b>*</b> Equal contribution</span><span><b>†</b> Corresponding authors</span></div>
   </div>
 </section>
 </div>
@@ -5764,6 +5779,7 @@ document.addEventListener('DOMContentLoaded',init);
   <section class="community-team" aria-labelledby="contributorsTeamTitle">
     <h2 id="contributorsTeamTitle">Our Team</h2>
     <ul class="team-list" data-team-list id="contributorTeam"></ul>
+    <div class="team-key"><span><b>*</b> Equal contribution</span><span><b>†</b> Corresponding authors</span></div>
   </section>
 </div>
 </div>
