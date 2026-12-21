@@ -3451,7 +3451,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <link rel="stylesheet" href="assets/atlas-explore.css?rank-filters"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
-<link rel="stylesheet" href="assets/community.css?authors13"/>
+<link rel="stylesheet" href="assets/community.css?author-links"/>
 <script src="catalog.js"></script>
 <script src="results.js"></script>
 <script src="run-evidence.js"></script>
@@ -3471,7 +3471,7 @@ window.LAB_CONTRIBUTORS = [
   {name:'Bai Yang', email:'yang.bai@lmu.de', homepage:'https://baaiy0610.github.io/', photo:'bai-yang', affiliation:'LMU'},
   {name:'Haochen Han', email:'hhc2077@outlook.com', homepage:'https://www.alphaxiv.org/zh/@haochen-han', photo:'haochen-han', affiliation:'PCL'},
   {name:'Wenci Xin', email:'wxin@u.nus.edu', homepage:'https://wencixin.netlify.app/', photo:'wenci-xin', affiliation:'SMART'},
-  {name:'Xuehao Tian', email:'xiaohai171@gmail.com', homepage:'https://scholar.google.com/citations?user=6gc45QcAAAAJ&hl=en', photo:'xuehao-tian', affiliation:'NUS'},
+  {name:'Xuehao Tian', affiliation:'NUS'},
   {name:'Weijia Wu', email:'weijiawu96@gmail.com', homepage:'https://weijiawu.github.io/', photo:'weijia-wu', affiliation:'NUS', corresponding:true},
   {name:'Alex Jinpeng Wang', email:window.LAB_CONFIG.contactEmail, homepage:'https://fingerrec.github.io/', photo:'alex-jinpeng-wang', affiliation:'CSU', corresponding:true}
 ];
@@ -4260,8 +4260,11 @@ function renderContributors(){
            <img src="assets/team/${clean(person.photo)}.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
          </a>`
       : `<span class="team-photo team-initials" aria-hidden="true">${clean(initials)}</span>`;
+    const label=email
+      ? `<a class="team-name" href="mailto:${email}" title="${email}" aria-label="Email ${name}${role?', '+role:''}">${name}${mark}</a>`
+      : `<span class="team-name">${name}${mark}</span>`;
     return `<li>${portrait}
-      <a class="team-name" href="mailto:${email}" title="${email}" aria-label="Email ${name}${role?', '+role:''}">${name}${mark}</a>
+      ${label}
       <span class="team-school">${clean(schools[person.affiliation])}</span></li>`;
   }).join('');
   for(const list of document.querySelectorAll('[data-team-list]')) list.innerHTML=people;

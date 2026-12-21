@@ -49,7 +49,7 @@
 }
 .team-key b {font-size:1.1em;margin-right:2px}
 .team-school {margin-top:5px;color:var(--muted);font-size:.88rem;line-height:1.38;text-wrap:balance}
-.team-list .team-name:is(:hover,:focus-visible),.community a[data-inquiry]:hover {color:var(--info);text-decoration:underline;text-underline-offset:4px}
+.team-list a.team-name:is(:hover,:focus-visible),.community a[data-inquiry]:hover {color:var(--info);text-decoration:underline;text-underline-offset:4px}
 a.team-photo:is(:hover,:focus-visible) {
   transform:translateY(-3px);
   box-shadow:0 0 0 3px var(--snow),0 0 0 5px var(--strong-line),0 8px 19px -6px rgb(var(--shade) / .24);
