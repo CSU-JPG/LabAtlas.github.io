@@ -377,7 +377,7 @@
           <div class="report-sub no-rule" data-report-section id="report-f1">
             <span class="report-finding-kicker">发现 1</span>
             <h3>在满足全部操作、控制与样品处理条件的试次中，仍有五分之一缺失必需观测。</h3>
-            <p>我们考察同时包含物理操作（物体操控或仪器控制）与实验观测（过程响应或定量读数）的 <strong>34 项协议（共 272 次试次）</strong>。满足全部操控与控制标准的试次获得全部必需观测的概率远高于存在操作缺失的试次：<strong>57/81（70.4%）</strong>对比 <strong>6/191（3.1%）</strong>。</p>
+            <p>我们考察同时包含物理操作与实验观测的 <strong>34 项协议（共 272 次试次）</strong>：操控与控制全部达标的试次获得全部必需观测的比例为 <strong>57/81（70.4%）</strong>，显著高于存在操作缺失时的 <strong>6/191（3.1%）</strong>。</p>
             <div class="viz-card" aria-label="物理执行结果与观测获取率对比">
               <div class="viz-head">
                 <div>
@@ -409,7 +409,7 @@
                 </div>
               </div>
             </div>
-            <p>然而，在满足全部操控与控制标准的 81 次试次中，仍有 <strong>24 次（29.6%）</strong>缺失至少一项必需观测。为排除样品处理未完成的影响，我们进一步限定至同时满足全部适用样品处理标准的 <strong>70 次试次</strong>，其中仍有 <strong>14 次（20.0%）</strong>缺失必需观测。在多个智能体均满足全部操作及适用样品处理条件的 17 项协议中，有 <strong>8 项</strong>在观测捕获上出现了分化。</p>
+            <p>但在满足全部操控与控制标准的 81 次试次中，仍有 <strong>24 次（29.6%）</strong>缺失至少一项必需观测。为排除样品处理未完成的影响，进一步限定至同时满足全部适用样品处理标准的 <strong>70 次试次</strong>，其中仍有 <strong>14 次（20.0%）</strong>缺失观测；在多智能体均达标的 17 项协议中，<strong>8 项</strong>出现观测捕获分化。</p>
             <p>智能体汇总数据同样印证了这种分离：<strong>GPT-6.2 Sol</strong> 满足的操控与控制标准多于 <strong>GPT-6.2 Astra</strong>（106 vs. 96，共 191 条），但捕获的定量读数却明显更少（18 vs. 28，共 54 条）。</p>
             <details class="report-scope">
               <summary>适用范围与说明</summary>
@@ -423,8 +423,8 @@
           <div class="report-sub" data-report-section id="report-f2">
             <span class="report-finding-kicker">发现 2</span>
             <h3>完全相同的部分得分可能掩盖截然不同的科学有效性。</h3>
-            <p>在全部 45 项协议中，共有 <strong>19 次试次仅差最后 1 条标准</strong>即可完整通过。其中 <strong>11 次（57.9%）</strong>缺失的是观测项（7 条过程响应与 4 条定量读数），其余 8 次缺失操作或处理步骤（5 次物体操控、2 次样品处理、1 次仪器控制）。</p>
-            <p>例如，<strong>GPT-6.2 Sol</strong> 在简谐单摆与紫外-可见分光光度法两项实验中均取得 <strong>8/9</strong> 的相同分数——但唯有后者获得了全部两项必需测量值：</p>
+            <p>在全部 45 项协议中，共有 <strong>19 次试次仅差最后 1 条标准</strong>即可完整通过：其中 <strong>11 次（57.9%）</strong>缺失观测项（7 条过程响应、4 条定量读数），其余 8 次缺失操作或处理（5 次操控、2 次样品处理、1 次仪器控制）。</p>
+            <p>我们以 <strong>GPT-6.2 Sol</strong> 为例：它在简谐单摆与紫外-可见分光光度法两项实验中均得到 <strong>8/9</strong>，却唯有后者完整测得全部两项必需读数：</p>
             <div class="viz-case-grid">
               <div class="viz-case-card">
                 <div class="viz-case-head">
@@ -540,7 +540,7 @@
           <div class="report-sub" data-report-section id="report-f4">
             <span class="report-finding-kicker">发现 4</span>
             <h3>合并全部 8 个智能体的成功集合，协议覆盖数仅从 26 增至 29。</h3>
-            <p>在至少被一个智能体完整通过的 29 项实验中，10 项仅被单个智能体攻克，10 项被两个智能体攻克，9 项被三至六个智能体攻克——没有任何实验被七个或全部八个智能体同时通过。独占成功高度集中：<strong>GPT-6.3 Astra</strong> 占据了 10 项中的 8 项，其余两项分别由 <strong>GPT-6.2 Astra</strong>（玻意耳定律）和 <strong>Opus 5.5</strong>（简谐单摆）独自完成。</p>
+            <p>在至少被一个智能体完整通过的 29 项实验中，10 项仅被单个智能体攻克，10 项被两个智能体攻克，9 项被三至六个智能体攻克，没有任何实验被七或八个智能体同时通过。独占成功高度集中：<strong>GPT-6.3 Astra</strong> 占据 10 项中的 8 项，另两项分别由 <strong>GPT-6.2 Astra</strong>（玻意耳定律）与 <strong>Opus 5.5</strong>（单摆）独自完成。</p>
             <div class="viz-card" aria-label="跨智能体能力重叠与 45 项实验最小覆盖集">
               <div class="viz-head">
                 <div>
@@ -588,7 +588,7 @@
           <div class="report-sub" data-report-section id="report-f5">
             <span class="report-finding-kicker">发现 5</span>
             <h3>多数未完成试次在超时前即已终止，且全部 8 个智能体在双臂灵巧手协议上均得分更低。</h3>
-            <p>总体而言，墙钟超时并非大多数失败的主因：在 291 次未完成试次中，<strong>236 次（81.1%）</strong>在到达 2 小时限时或仿真步数上限之前便已结束（54 次超时，仅 1 次耗尽仿真步数）。智能体在 186 次未完成试次中用尽了全部 2 次重置机会但仍未恢复。</p>
+            <p>总体来看，超时并非大多数失败的主因：291 次未完成试次中，<strong>236 次（81.1%）</strong>在 2 小时限时或仿真步数上限前已结束（54 次超时，仅 1 次耗尽步数）；186 次未完成试次用尽了 2 次重置机会仍未恢复。</p>
             <p>超时高度集中在两个配置中：<strong>Gemini 4 Carbon</strong> 与 <strong>Gemini 4 Neon</strong> 合计占据了 <strong>54 次超时中的 39 次</strong>（分别为 23 次与 16 次），单次试次输出 token 数显著高于领先智能体（中位数 248.8k 与 205.1k vs. GPT-6.3 Astra 的 19.0k），同时请求的视觉图像帧数相对较少（158 与 151 vs. GPT 系列的 300&ndash;458 帧）。</p>
 
             <div class="viz-card" aria-label="8 个智能体资源消耗交互对比图">

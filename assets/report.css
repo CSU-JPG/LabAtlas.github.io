@@ -1877,3 +1877,16 @@ body[data-theme="dark"] .report-lang-btn.is-active {
 .report-badge {
   border-radius: 4px !important;
 }
+
+/* ---- Prevent single-word / short-line orphans & widows ---- */
+.report-article p,
+.report-article li,
+.report-fig-caption,
+.report-trio-card p,
+.viz-paradigm-card p,
+.report-step-card p,
+.viz-case-card p {
+  text-wrap: pretty;
+  orphans: 2;
+  widows: 2;
+}

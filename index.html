@@ -3452,7 +3452,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
-<link rel="stylesheet" href="assets/report.css"/>
+<link rel="stylesheet" href="assets/report.css?v=20261222c"/>
 <style>
 .hf-short {display:none!important}
 .hf-icon {font:1.08em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -3477,8 +3477,8 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <script src="run-trace.js"></script>
 <script defer src="assets/atlas-explore.js?rank-filters"></script>
 <script defer src="assets/lever-case.js"></script>
-<script defer src="assets/report-zh.js"></script>
-<script defer src="assets/report.js"></script>
+<script defer src="assets/report-zh.js?v=20261222c"></script>
+<script defer src="assets/report.js?v=20261222c"></script>
 <script>
 window.LAB_CONFIG = {contactEmail:'awinyimgprocess@gmail.com', paperUrl:'https://arxiv.org/abs/2612.35038', repoUrl:'https://github.com/CSU-JPG/LabAtlas', datasetUrl:'https://huggingface.co/datasets/CSU-JPG/LabAtlas'};
 window.LAB_CONTRIBUTORS = [
@@ -5850,7 +5850,7 @@ document.addEventListener('DOMContentLoaded',init);
             <h2>Motivation</h2>
           </div>
           <p>Artificial intelligence is advancing scientific discovery along two largely separate tracks. <strong>Computational AI scientists</strong> generate hypotheses, write data-analysis code, and draft research manuscripts&mdash;yet never touch a physical instrument. Meanwhile, <strong>self-driving laboratories</strong> couple automated hardware with adaptive planning, but still rely heavily on bespoke instrumentation and custom software tailored to narrow workflows.</p>
-          <p>General-purpose embodied AI promises to unite these two tracks by enabling agents to perceive standard workspaces, operate human-designed laboratory apparatus, and adapt to live physical feedback. That raises a direct empirical question: <strong>how close is embodied AI to autonomous scientific experimentation?</strong></p>
+          <p>General-purpose embodied AI promises to unite these tracks by letting agents perceive standard workspaces, operate human-designed apparatus, and adapt to live feedback. This raises a direct empirical question: <strong>how close is embodied AI to autonomous experimentation?</strong></p>
 
           <div class="viz-paradigm" aria-label="Three paradigms for AI in scientific discovery">
             <div class="viz-paradigm-card">
@@ -6002,7 +6002,7 @@ document.addEventListener('DOMContentLoaded',init);
                 <p>Event, state, and duration predicates check geometric tolerances, sustained physical conditions, material transfer, and quantitative instrument readings directly from simulator states.</p>
               </div>
             </div>
-            <p>To avoid penalizing agents for simulator rendering latency outside active thinking, wall-clock charging excludes any rendering interval that occurs while no model request is in flight. In other words, rendering time counts toward the two-hour budget <strong>only when it overlaps an active model request</strong>.</p>
+            <p>To avoid penalizing agents for simulator rendering outside active thinking, wall-clock charging excludes rendering intervals with no model request in flight. Rendering time counts toward the two-hour limit <strong>only while a model request is active</strong>.</p>
             <p>We report three complementary percentage metrics across the 45 experiments and 353 total criteria:</p>
             <ul>
               <li><strong>CSR (Complete Success Rate):</strong> fraction of all 45 experiments in which every verification criterion is met.</li>
@@ -6099,7 +6099,7 @@ document.addEventListener('DOMContentLoaded',init);
               <span class="report-callout-label">Within-Harness Contrast &middot; Same Codex Version</span>
               <p><strong>GPT-6.2 Astra</strong> and <strong>GPT-6.2 Sol</strong> achieve nearly identical global completion rates (<strong>46.7% vs. 45.0% GCR</strong>, or 165 vs. 159 of 353 criteria) and both meet at least half the criteria on 23 experiments. Yet GPT-6.2 Astra completes <strong>15 experiments</strong> (with only 2 near-complete trials), whereas GPT-6.2 Sol completes <strong>7</strong> and falls exactly one criterion short on 7 others. Conversely, GPT-6.2 Sol matches Opus 5.5 and Gemini 4 Neon in complete successes (7 each) despite meeting far more criteria overall.</p>
             </div>
-            <p>This last-mile gap widens dramatically with protocol length. Moving from intermediate (7&ndash;9 criteria) to long protocols (&ge;10 criteria), mean criterion completion drops by more than half (<strong>37.7% &rarr; 15.1% MCR</strong>), while complete success collapses from <strong>18.8% to 2.8% CSR</strong>&mdash;just two completed trials out of 72.</p>
+            <p>This last-mile gap widens sharply with length. From intermediate (7&ndash;9 criteria) to long protocols (&ge;10), mean completion drops by over half (<strong>37.7% &rarr; 15.1% MCR</strong>), and complete success falls from <strong>18.8% to 2.8% CSR</strong> (2 of 72 trials).</p>
           </div>
 
           <div class="report-sub" data-report-section id="report-modalities">
@@ -6114,7 +6114,7 @@ document.addEventListener('DOMContentLoaded',init);
               <div style="overflow-x:auto" id="vizHeatmap"></div>
               <p class="viz-foot">Wet-laboratory protocols account for <strong>12 of the 16</strong> uncompleted experiments. Across matched lengths (5&ndash;10 criteria), equally weighted CSR remains <strong>25.7%</strong> for physical apparatus versus <strong>9.0%</strong> for wet-laboratory experiments.</p>
             </div>
-            <p>Half of all wet-laboratory successes come from GPT-6.3 Astra alone (8 of 21), whereas no other agent completes more than 3 and three agents complete none. Instrumental analysis sits in between overall (22.9%, 11 of 48 trials), with GPT-6.3 Astra solving all 6 protocols while no other agent completes more than 2. Among objectives, controlled comparisons drive 8 of the 11 experiments separating the top two agents (15 vs. 7), whereas GPT-6.2 Astra edges ahead on law verification (5 of 6 vs. 4).</p>
+            <p>GPT-6.3 Astra accounts for half of all wet-lab successes (8 of 21); no other agent exceeds 3, and three complete none. On instrumental analysis (22.9%, 11 of 48 trials), GPT-6.3 Astra solves all 6 protocols while others solve at most 2. Controlled comparisons drive 8 of the 11 tasks separating the top two agents (15 vs. 7), whereas GPT-6.2 Astra leads law verification (5 vs. 4).</p>
           </div>
         </section>
 
@@ -6123,7 +6123,7 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-chapter-head">
             <h2>Findings</h2>
           </div>
-          <p>To move beyond leaderboard totals, we organize our empirical analysis into five findings. Each pairs its main evidence with a native visualization and an expandable scope box documenting caveats and definitions.</p>
+          <p>Beyond leaderboard totals, we organize our analysis into five findings, each pairing core evidence with an interactive visualization and an expandable scope box.</p>
 
           <!-- Finding 1 -->
           <div class="report-sub no-rule" data-report-section id="report-f1">
@@ -6162,11 +6162,11 @@ document.addEventListener('DOMContentLoaded',init);
               </div>
             </div>
             <p>Of the 81 trials meeting all handling and control criteria, <strong>24 (29.6%)</strong> lack at least one required observation. To account for incomplete sample processing, we restrict the analysis to the <strong>70 trials</strong> that also meet all applicable sample-processing criteria. Of these, <strong>14 (20.0%)</strong> still lack a required observation. Across 17 protocols where multiple agents meet all operation and applicable sample-processing criteria, agents diverge on observation capture in <strong>8</strong>.</p>
-            <p>Agent-level totals show the same dissociation: <strong>GPT-6.2 Sol</strong> satisfies more handling and control criteria than <strong>GPT-6.2 Astra</strong> (106 vs. 96 of 191), yet captures far fewer quantitative readouts (18 vs. 28 of 54).</p>
+            <p>Agent totals reflect the same split: <strong>GPT-6.2 Sol</strong> meets more handling and control criteria than <strong>GPT-6.2 Astra</strong> (106 vs. 96 of 191), yet records fewer quantitative readouts (18 vs. 28 of 54).</p>
             <details class="report-scope">
               <summary>Scope &amp; caveats</summary>
               <div class="report-scope-body">
-                <p>Both the 81-trial and 70-trial cohorts come from the exact same 34 protocols containing at least one handling/control criterion and at least one required observation. Because criteria within a trial share a single physical trajectory, these comparisons are descriptive rather than interventional.</p>
+                <p>Both the 81-trial and 70-trial cohorts span the same 34 protocols with handling/control and required observation criteria. Since criteria in a trial share one physical trajectory, these comparisons are descriptive, not interventional.</p>
               </div>
             </details>
           </div>
@@ -6292,7 +6292,7 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-sub" data-report-section id="report-f4">
             <span class="report-finding-kicker">Finding 4</span>
             <h3>Pooling all eight agents increases protocol coverage only from 26 to 29.</h3>
-            <p>Of the 29 experiments completed by at least one agent, 10 are solved by a single agent, 10 by two, and 9 by three to six agents&mdash;none by seven or all eight. Sole successes are heavily concentrated: <strong>GPT-6.3 Astra</strong> accounts for 8 of the 10, while <strong>GPT-6.2 Astra</strong> (Boyle&rsquo;s law) and <strong>Opus 5.5</strong> (pendulum) account for one each.</p>
+            <p>Of the 29 solved experiments, 10 are completed by one agent, 10 by two, and 9 by three to six&mdash;none by seven or eight. <strong>GPT-6.3 Astra</strong> holds 8 of the 10 sole wins, while <strong>GPT-6.2 Astra</strong> (Boyle&rsquo;s law) and <strong>Opus 5.5</strong> (pendulum) hold one each.</p>
             <div class="viz-card" aria-label="Cross-agent overlap and minimal covering set across 45 experiments">
               <div class="viz-head">
                 <div>
@@ -6340,7 +6340,7 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-sub" data-report-section id="report-f5">
             <span class="report-finding-kicker">Finding 5</span>
             <h3>Most incomplete trials end before timing out, and all eight agents score lower on dual-arm dexterous-hand protocols.</h3>
-            <p>Wall-clock timeouts do not explain most failures overall: of the 291 incomplete trials, <strong>236 (81.1%)</strong> end before reaching the 2-hour time limit or the simulation-step limit (54 time out, and only 1 exhausts simulation steps). Agents exhaust both allowed resets in 186 incomplete trials without recovering.</p>
+            <p>Timeouts rarely drive failure: <strong>236 of 291 incomplete trials (81.1%)</strong> end before the 2-hour or step limit (54 time out; 1 hits step cap), and 186 exhaust both resets without recovery.</p>
             <p>Timeouts cluster sharply in two configurations: <strong>Gemini 4 Carbon</strong> and <strong>Gemini 4 Neon</strong> account for <strong>39 of the 54 timeouts</strong> (23 and 16, respectively), generate more output tokens per trial than the leading agent (medians 248.8k and 205.1k vs. 19.0k for GPT-6.3 Astra), and request relatively few visual image frames (158 and 151 vs. 300&ndash;458 for the GPT models).</p>
 
             <div class="viz-card" aria-label="Interactive resource accounting chart across 8 agents">
@@ -6394,7 +6394,7 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-chapter-head">
             <h2>Discussion &amp; Limitations</h2>
           </div>
-          <p>Evaluating eight frontier coding agents on LabAtlas points to three priorities for autonomous scientific agents:</p>
+          <p>These results point to three priorities for advancing autonomous scientific agents:</p>
           <ol>
             <li><strong>Place epistemic verification inside the control loop.</strong> Agents should actively monitor whether steady-state windows, paired baselines, and unobstructed readouts actually hold rather than assuming an actuated step succeeded.</li>
             <li><strong>Study time allocation between deliberation and visual inspection.</strong> The two configurations with the most timeouts also generate more text and request fewer images than the leading agent&mdash;motivating controlled experiments on how agents should divide a fixed time budget between reasoning and inspection.</li>
