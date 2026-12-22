@@ -113,7 +113,7 @@
 .report-title {
   margin: 0 auto 18px;
   font-family: var(--display, 'Manrope', var(--sans), sans-serif);
-  font-size: clamp(1.72rem, 3.05vw, 2.62rem);
+  font-size: clamp(1.68rem, 2.95vw, 2.55rem);
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.035em;
@@ -209,8 +209,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  max-width: 960px;
-  margin: 0 auto 30px;
+  max-width: 880px;
+  margin: 0 auto 26px;
 }
 
 .report-trio-card {
@@ -241,14 +241,14 @@
 
 /* ---- Figure 1: 3x3 Live Video Showcase Grid ---- */
 .report-showcase {
-  max-width: 1020px;
-  margin: 0 auto 56px;
+  max-width: 880px;
+  margin: 0 auto 48px;
 }
 
 .report-showcase-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .report-vid-card {
@@ -269,7 +269,7 @@
 
 .report-vid-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   background: #0f172a;
   overflow: hidden;
 }
@@ -283,7 +283,7 @@
 }
 
 .report-vid-caption {
-  padding: 10px 12px 11px;
+  padding: 8px 11px;
   display: flex;
   flex-direction: column;
   gap: 2px;

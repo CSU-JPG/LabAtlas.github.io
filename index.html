@@ -5756,7 +5756,7 @@ document.addEventListener('DOMContentLoaded',init);
       </div>
       <p class="report-question">How close is embodied AI to autonomous scientific experimentation?</p>
       <h1 class="report-title">
-        <span class="report-title-line">LabAtlas: An Embodied Benchmark for Autonomous</span>
+        <span class="report-title-line">Measuring Progress in Embodied AI for Autonomous</span>
         <span class="report-title-line">Scientific Experimentation</span>
         <span class="report-title-sub">Evaluating 8 frontier coding agents across 45 physics-grounded experiments, 10 robots, and 353 criteria</span>
       </h1>
@@ -5977,8 +5977,8 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-sub no-rule" data-report-section id="report-apparatus">
             <h3>Real-to-Sim Apparatus &amp; Frozen Workcells</h3>
             <p>Each instrument is reconstructed from manufacturer photographs, technical drawings, and operating manuals combining physically based materials, collision geometry, and articulated mechanisms. Robots can depress pipette plungers, turn burette stopcocks, adjust clamps, throw switches, and read digital displays. Coupled process models link manipulation directly to observable phenomena&mdash;liquid conservation, dissolution kinetics, gas laws, and optical emission and absorption.</p>
-            <p>We assemble verified apparatus, furnishings, and robots into isolated workcells matched to each task&rsquo;s reach, precision, and coordination demands, and render them with <strong>RTX Real-Time 2.0 in NVIDIA Isaac Sim 6.2</strong> to capture reflection and refraction across glass and liquid interfaces. After stability, reachability, and collision checks, each workcell is frozen as the initial state <code>S0</code>. We compare representative simulation outputs against analytical relations to verify consistency with the specified models (while noting that quantifying agreement with real physical instruments would require independent laboratory measurements).</p>
-            <p>Every experiment is formalized as <code>E = (S0, &Pi;, C)</code>, pairing the frozen initial state with the written protocol and interaction interface (<code>&Pi;</code>) and a set of evaluation criteria (<code>C</code>). Expert reference trajectories are synthesized via a verification-driven Planner&ndash;Executor&ndash;Verifier loop governed purely by simulator dynamics&mdash;without teleportation, artificial attachment, or relaxed criteria&mdash;and validated by full oracle replay achieving 100% scores across all 45 experiments.</p>
+            <p>We assemble verified apparatus, furnishings, and robots into isolated workcells matched to each task&rsquo;s reach, precision, and coordination demands, and render them with <strong>RTX Real-Time 2.0 in NVIDIA Isaac Sim 6.2</strong> to capture reflection and refraction across glass and liquid interfaces. After stability, reachability, and collision checks, each workcell is frozen as a reproducible initial state. We compare representative simulation outputs against analytical relations to verify consistency with the specified models (while noting that quantifying agreement with real physical instruments would require independent laboratory measurements).</p>
+            <p>Every experiment pairs a frozen initial workcell state with a written scientific protocol, a standard robotic interaction interface, and an independent set of verification criteria. Expert reference trajectories are synthesized via a verification-driven Planner&ndash;Executor&ndash;Verifier loop governed purely by simulator dynamics&mdash;without teleportation, artificial attachment, or relaxed criteria&mdash;and validated by full oracle replay achieving 100% scores across all 45 experiments.</p>
           </div>
 
           <div class="report-sub" data-report-section id="report-protocol">
@@ -5992,7 +5992,7 @@ document.addEventListener('DOMContentLoaded',init);
               <div class="report-step-card">
                 <span class="report-step-num">Step 02</span>
                 <h4>Common Programmatic Interface</h4>
-                <p>Agents write and revise Python programs calling <code>RobotClient</code> for kinematics, proprioceptive feedback, fixed-camera RGB-D frames, and free-camera inspection snapshots.</p>
+                <p>Agents write and revise Python programs calling RobotClient for kinematics, proprioceptive feedback, fixed-camera RGB-D frames, and free-camera inspection snapshots.</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">Step 03</span>
@@ -6005,13 +6005,12 @@ document.addEventListener('DOMContentLoaded',init);
                 <p>Event, state, and duration predicates check geometric tolerances, sustained physical conditions, material transfer, and quantitative instrument readings directly from simulator states.</p>
               </div>
             </div>
-            <p>To avoid penalizing agents for simulator rendering latency outside active thinking, let <strong>R</strong> and <strong>I</strong> denote the unions of rendering and model-request intervals during a trial. The evaluator charges:</p>
-            <div class="report-formula"><em>T</em><sub>charged</sub> &nbsp;=&nbsp; <em>T</em><sub>elapsed</sub> &nbsp;&minus;&nbsp; | <em>R</em> &setminus; <em>I</em> |</div>
-            <p>In other words, rendering time counts toward the wall-clock budget <strong>only when it overlaps an active model request</strong>. For scoring, let <em>K<sub>i</sub></em> be the number of criteria in experiment <em>i</em> and <em>k<sub>i</sub></em> the number satisfied. We report three complementary percentages:</p>
+            <p>To avoid penalizing agents for simulator rendering latency outside active thinking, wall-clock charging excludes any rendering interval that occurs while no model request is in flight. In other words, rendering time counts toward the two-hour budget <strong>only when it overlaps an active model request</strong>.</p>
+            <p>We report three complementary percentage metrics across the 45 experiments and 353 total criteria:</p>
             <ul>
-              <li><strong>CSR (Complete Success Rate):</strong> fraction of all 45 experiments in which every criterion is met (<em>k<sub>i</sub></em> = <em>K<sub>i</sub></em>).</li>
+              <li><strong>CSR (Complete Success Rate):</strong> fraction of all 45 experiments in which every verification criterion is met.</li>
               <li><strong>GCR (Global Completion Rate):</strong> total satisfied criteria divided by all 353 criteria across the benchmark (every criterion weighted equally).</li>
-              <li><strong>MCR (Mean Completion Rate):</strong> per-experiment fraction <em>k<sub>i</sub></em> / <em>K<sub>i</sub></em> averaged equally across the 45 experiments.</li>
+              <li><strong>MCR (Mean Completion Rate):</strong> each experiment&rsquo;s share of satisfied criteria averaged equally across all 45 experiments.</li>
             </ul>
           </div>
         </section>
@@ -6269,7 +6268,7 @@ document.addEventListener('DOMContentLoaded',init);
               <div class="report-scope-body">
                 <div class="report-table-wrap" style="margin:12px 0 4px">
                   <table class="report-table" style="min-width:460px;font-size:0.82rem">
-                    <thead><tr><th>Experiment</th><th class="num">Criteria (<em>K</em>)</th><th class="num">Best</th><th class="num">Combined</th></tr></thead>
+                    <thead><tr><th>Experiment</th><th class="num">Criteria</th><th class="num">Best</th><th class="num">Combined</th></tr></thead>
                     <tbody>
                       <tr><td>Buffer preparation</td><td class="num">9</td><td class="num">8</td><td class="num"><strong>9</strong></td></tr>
                       <tr><td>Iodine test for starch</td><td class="num">10</td><td class="num">7</td><td class="num"><strong>9</strong></td></tr>

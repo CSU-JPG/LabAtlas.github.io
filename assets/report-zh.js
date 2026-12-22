@@ -34,8 +34,8 @@
       </div>
       <p class="report-question">具身智能距离自主科学实验还有多远？</p>
       <h1 class="report-title">
-        <span class="report-title-line">LabAtlas：面向自主科学实验的具身智能</span>
-        <span class="report-title-line">物理仿真评测基准</span>
+        <span class="report-title-line">衡量自主科学实验中的</span>
+        <span class="report-title-line">具身智能进展</span>
         <span class="report-title-sub">在 45 项物理仿真实验、10 类机器人平台与 353 条独立验收标准上系统评测 8 个前沿编码智能体</span>
       </h1>
       <div class="report-meta">
@@ -225,8 +225,8 @@
           <div class="report-sub no-rule" data-report-section id="report-apparatus">
             <h3>Real-to-Sim 实验装置与冻结工作单元</h3>
             <p>每台仪器均依据厂商照片、技术图纸及操作手册进行三维重建，融合基于物理的材质、碰撞几何体与铰接运动机构。机器人可以按压移液枪柱塞、旋动滴定管活塞、调节夹具、拨动开关并读取数字显示屏。耦合的物理-化学过程模型将操作直接映射到可观测现象——包括液体体积守恒、溶解动力学、气体定律以及光的发射与吸收。</p>
-            <p>我们将经校验的仪器、家具及机器人组装为相互隔离的工作单元，以匹配各任务的工作空间、精度与双手协同需求，并借助 <strong>NVIDIA Isaac Sim 6.2 的 RTX Real-Time 2.0</strong> 渲染玻璃与液面界面的反射和折射。通过稳定性、可达性与碰撞检查后，每个工作单元均冻结为初始状态 <code>S0</code>。我们将代表性仿真输出与解析物理关系对比以验证模型内部一致性（同时指出：量化与真实物理仪器的一致性仍需独立的实验室实测）。</p>
-            <p>每项实验形式化表示为 <code>E = (S0, &Pi;, C)</code>，由冻结初始状态、书面实验方案与交互接口（<code>&Pi;</code>）以及独立验收标准集合（<code>C</code>）共同构成。专家参考轨迹通过验证驱动的 Planner&ndash;Executor&ndash;Verifier 闭环合成，严格受仿真动力学约束——不使用瞬移、人工吸附或放宽标准——并在全部 45 项实验上通过完整回放取得 100% 满分验证。</p>
+            <p>我们将经校验的仪器、家具及机器人组装为相互隔离的工作单元，以匹配各任务的工作空间、精度与双手协同需求，并借助 <strong>NVIDIA Isaac Sim 6.2 的 RTX Real-Time 2.0</strong> 渲染玻璃与液面界面的反射和折射。通过稳定性、可达性与碰撞检查后，每个工作单元均冻结为可复现的初始状态。我们将代表性仿真输出与解析物理关系对比以验证模型内部一致性（同时指出：量化与真实物理仪器的一致性仍需独立的实验室实测）。</p>
+            <p>每项实验由冻结的工作单元初始状态、书面科学实验方案、统一机器人交互接口以及一组独立验收标准共同构成。专家参考轨迹通过验证驱动的 Planner&ndash;Executor&ndash;Verifier 闭环合成，严格受仿真动力学约束——不使用瞬移、人工吸附或放宽标准——并在全部 45 项实验上通过完整回放取得 100% 满分验证。</p>
           </div>
 
           <div class="report-sub" data-report-section id="report-protocol">
@@ -240,7 +240,7 @@
               <div class="report-step-card">
                 <span class="report-step-num">步骤 02</span>
                 <h4>统一编程接口</h4>
-                <p>智能体编写并迭代修订 Python 程序，调用 <code>RobotClient</code> 获取运动学控制、本体状态反馈、固定视角 RGB-D 帧与自由视角巡检快照。</p>
+                <p>智能体编写并迭代修订 Python 程序，调用 RobotClient 获取运动学控制、本体状态反馈、固定视角 RGB-D 帧与自由视角巡检快照。</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">步骤 03</span>
@@ -253,13 +253,12 @@
                 <p>事件、状态与持续时间谓词直接基于仿真器底层状态，核验几何容差、持续物理条件、物质转移量以及仪器定量读数。</p>
               </div>
             </div>
-            <p>为避免将活跃模型请求之外的仿真渲染耗时算入智能体预算，设 <strong>R</strong> 与 <strong>I</strong> 分别为试次中渲染区间与模型请求区间的并集，评测器实际计费时长为：</p>
-            <div class="report-formula"><em>T</em><sub>charged</sub> &nbsp;=&nbsp; <em>T</em><sub>elapsed</sub> &nbsp;&minus;&nbsp; | <em>R</em> &setminus; <em>I</em> |</div>
-            <p>换言之，只有当渲染与活跃的模型请求发生重叠时，才计入墙钟时间预算。评分方面，设第 <em>i</em> 项实验包含 <em>K<sub>i</sub></em> 条验收标准，其中满足 <em>k<sub>i</sub></em> 条，我们报告三项互补的百分比指标：</p>
+            <p>为避免将活跃模型请求之外的仿真渲染耗时算入智能体预算，墙钟计费会自动扣除所有发生在模型请求之外的渲染时长。换言之，只有当渲染与活跃的模型请求发生重叠时，才计入两小时时间预算。</p>
+            <p>评分方面，我们围绕全部 45 项实验与 353 条验收标准报告三项互补的百分比指标：</p>
             <ul>
-              <li><strong>CSR（完整成功率，Complete Success Rate）：</strong>45 项实验中满足全部验收标准（<em>k<sub>i</sub></em> = <em>K<sub>i</sub></em>）的比例。</li>
+              <li><strong>CSR（完整成功率，Complete Success Rate）：</strong>45 项实验中满足全部验收标准的比例。</li>
               <li><strong>GCR（全局完成率，Global Completion Rate）：</strong>所有已满足标准总数除以基准全部 353 条标准（每条标准权重相同）。</li>
-              <li><strong>MCR（平均完成率，Mean Completion Rate）：</strong>各项实验完成比例 <em>k<sub>i</sub></em> / <em>K<sub>i</sub></em> 在 45 项实验上的等权平均。</li>
+              <li><strong>MCR（平均完成率，Mean Completion Rate）：</strong>各项实验各自达标比例在 45 项实验上的等权平均。</li>
             </ul>
           </div>
         </section>
@@ -517,7 +516,7 @@
               <div class="report-scope-body">
                 <div class="report-table-wrap" style="margin:12px 0 4px">
                   <table class="report-table" style="min-width:460px;font-size:0.82rem">
-                    <thead><tr><th>实验名称</th><th class="num">标准数 (<em>K</em>)</th><th class="num">单次最佳</th><th class="num">合并覆盖</th></tr></thead>
+                    <thead><tr><th>实验名称</th><th class="num">标准数</th><th class="num">单次最佳</th><th class="num">合并覆盖</th></tr></thead>
                     <tbody>
                       <tr><td>缓冲液配制（Buffer preparation）</td><td class="num">9</td><td class="num">8</td><td class="num"><strong>9</strong></td></tr>
                       <tr><td>淀粉碘检验（Iodine test for starch）</td><td class="num">10</td><td class="num">7</td><td class="num"><strong>9</strong></td></tr>
