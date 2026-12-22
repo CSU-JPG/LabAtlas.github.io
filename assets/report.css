@@ -1,6 +1,7 @@
 /* =========================================================================
-   LabAtlas Report Page — Centered Editorial Layout & Native Web Charts
-   Full Light / Dark parity using existing LabAtlas palette variables.
+   LabAtlas Report — Long-Form Research Essay & Native Interactive Charts
+   Typography: Manrope (display) + DM Sans (body/UI) matching the main site.
+   No ugly monospace pills or PDF screenshots; full Light / Dark parity.
    ========================================================================= */
 
 /* ---- Icon-only external resource buttons in desktop navbar ---- */
@@ -61,8 +62,12 @@
 }
 
 /* ---- Report shell ---- */
+#reportPage {
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+}
+
 #reportPage .report-shell {
-  padding: 132px 0 104px;
+  padding: 132px 0 108px;
   min-height: 100vh;
 }
 
@@ -71,7 +76,7 @@
   margin: 0 auto;
 }
 
-/* ---- Centered editorial hero ---- */
+/* ---- Centered editorial hero (EFE-inspired clean typography, zero pill) ---- */
 .report-hero {
   max-width: 820px;
   margin: 0 auto 38px;
@@ -79,29 +84,36 @@
 }
 
 .report-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--mist) 78%, var(--surface));
-  border: 1px solid var(--hairline);
-  font: 600 0.7rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
+  display: inline-block;
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  margin-bottom: 14px;
 }
 
-.report-eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent);
+.report-eyebrow strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.report-question {
+  margin: 0 auto 14px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  background: var(--question-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .report-title {
-  margin: 20px auto 18px;
-  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  margin: 0 auto 18px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: clamp(2.15rem, 4.1vw, 3.25rem);
   font-weight: 800;
   line-height: 1.09;
   letter-spacing: -0.04em;
@@ -109,20 +121,14 @@
   text-wrap: balance;
 }
 
-.report-title .report-title-accent {
-  background: var(--title-ink);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.report-subtitle {
-  margin: 0 auto 22px;
-  font-size: clamp(1.02rem, 1.38vw, 1.16rem);
-  line-height: 1.66;
-  color: var(--secondary);
-  max-width: 680px;
-  text-wrap: balance;
+.report-title-sub {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(1.12rem, 1.85vw, 1.48rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  color: var(--muted);
 }
 
 .report-meta {
@@ -131,7 +137,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px 14px;
-  font-size: 0.84rem;
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--muted);
   margin-bottom: 24px;
 }
@@ -147,12 +155,13 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 16px;
+  padding: 9px 17px;
   border-radius: 999px;
   border: 1px solid var(--hairline);
   background: var(--surface);
   color: var(--deep);
-  font-size: 0.85rem;
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.87rem;
   font-weight: 600;
   box-shadow: 0 2px 10px rgb(var(--shade) / 0.05);
   transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
@@ -175,46 +184,134 @@
   color: #ffffff;
 }
 
-/* ---- KPI strip aligned exactly with the 780px reading column ---- */
-.report-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 780px;
-  margin: 0 auto 48px;
+/* ---- EFE-style 3-column opening summary cards ---- */
+.report-lead-stat {
+  text-align: center;
+  margin: 0 auto 22px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--deep);
 }
 
-.report-kpi {
-  padding: 18px 16px;
+.report-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 960px;
+  margin: 0 auto 30px;
+}
+
+.report-trio-card {
+  padding: 20px 22px;
   border-radius: 16px;
   background: var(--glass);
   border: 1px solid var(--hairline);
   box-shadow: var(--glass-shadow);
-  text-align: center;
+  text-align: left;
 }
 
-.report-kpi b {
-  display: block;
-  font-size: clamp(1.48rem, 2.2vw, 1.9rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+.report-trio-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
   color: var(--deep);
-  margin-bottom: 6px;
 }
 
-.report-kpi span {
-  display: block;
-  font-size: 0.78rem;
-  line-height: 1.42;
+.report-trio-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.56;
   color: var(--muted);
 }
 
-/* ---- True dead-center 3-column grid (left TOC, centered 780px article, empty balancer) ---- */
+/* ---- Figure 1: 3x3 Live Video Showcase Grid ---- */
+.report-showcase {
+  max-width: 1020px;
+  margin: 0 auto 56px;
+}
+
+.report-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.report-vid-card {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 6px 20px -14px rgb(var(--shade) / 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.report-vid-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--strong-line);
+}
+
+.report-vid-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.report-vid-media video,
+.report-vid-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.report-vid-caption {
+  padding: 10px 12px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.report-vid-caption strong {
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.report-vid-caption span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.report-fig-caption {
+  margin: 12px auto 0;
+  max-width: 780px;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: var(--muted);
+  text-align: center;
+}
+
+.report-fig-caption strong {
+  color: var(--deep);
+}
+
+/* ---- True dead-center 3-column reading layout ---- */
 .report-layout {
   display: grid;
-  grid-template-columns: minmax(210px, 1fr) minmax(0, 780px) minmax(210px, 1fr);
-  gap: 36px;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 780px) minmax(200px, 1fr);
+  gap: 38px;
   align-items: start;
 }
 
@@ -222,7 +319,7 @@
   position: sticky;
   top: 108px;
   justify-self: end;
-  width: 208px;
+  width: 204px;
   padding: 4px 0 4px 16px;
   border-left: 1px solid var(--hairline);
   max-height: calc(100vh - 136px);
@@ -230,12 +327,11 @@
 }
 
 .report-toc-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   margin-bottom: 10px;
-  font: 700 0.68rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.14em;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -270,10 +366,11 @@
   padding: 6px 8px 6px 10px;
   margin-left: -17px;
   border-left: 2px solid transparent;
-  font-size: 0.82rem;
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.83rem;
   line-height: 1.38;
   color: var(--muted);
-  transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  transition: color 0.16s ease, border-color 0.16s ease;
 }
 
 .report-toc-list a:hover {
@@ -282,7 +379,7 @@
 
 .report-toc-list a.is-sub {
   padding-left: 22px;
-  font-size: 0.77rem;
+  font-size: 0.78rem;
 }
 
 .report-toc-list a.is-active {
@@ -306,6 +403,7 @@
 }
 
 .report-toc-mobile summary {
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--deep);
@@ -331,21 +429,22 @@
   padding-left: 8px;
 }
 
-/* ---- Centered article column ---- */
+/* ---- Centered long-form article ---- */
 .report-article {
   min-width: 0;
   width: 100%;
   max-width: 780px;
   margin: 0 auto;
   color: var(--secondary);
-  font-size: 1.01rem;
-  line-height: 1.76;
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 1.03rem;
+  line-height: 1.78;
 }
 
 .report-section {
   scroll-margin-top: 108px;
-  padding-top: 44px;
-  margin-top: 44px;
+  padding-top: 52px;
+  margin-top: 52px;
   border-top: 1px solid var(--hairline);
 }
 
@@ -357,51 +456,80 @@
 
 .report-sub {
   scroll-margin-top: 108px;
-  margin-top: 38px;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px dashed color-mix(in srgb, var(--hairline) 85%, transparent);
 }
 
-.report-kicker {
-  display: block;
-  font: 700 0.7rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+.report-sub.no-rule {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* EFE-style numbered chapter heading */
+.report-chapter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.report-chapter-num {
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   color: var(--accent);
-  margin-bottom: 10px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
 }
 
 .report-article h2 {
-  margin: 0 0 16px;
-  font-size: clamp(1.52rem, 2.5vw, 1.98rem);
+  margin: 0;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: clamp(1.6rem, 2.7vw, 2.15rem);
   font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
+  line-height: 1.16;
+  letter-spacing: -0.032em;
   color: var(--graphite);
 }
 
 .report-article h3 {
   margin: 0 0 12px;
-  font-size: clamp(1.14rem, 1.6vw, 1.3rem);
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: clamp(1.18rem, 1.75vw, 1.38rem);
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
   color: var(--deep);
 }
 
+.report-finding-kicker {
+  display: inline-block;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
 .report-article p {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
 }
 
 .report-article ul {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   padding-left: 20px;
 }
 
 .report-article li {
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .report-article strong {
   color: var(--graphite);
+  font-weight: 700;
 }
 
 .report-article a {
@@ -416,18 +544,18 @@
 }
 
 .report-article code {
-  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 0.87em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
   padding: 2px 6px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--mist) 80%, var(--surface));
+  background: color-mix(in srgb, var(--mist) 82%, var(--surface));
   color: var(--deep);
 }
 
 /* Callout box */
 .report-callout {
-  margin: 24px 0;
-  padding: 18px 22px;
+  margin: 26px 0;
+  padding: 20px 24px;
   border-radius: 14px;
   border-left: 3px solid var(--accent);
   background: color-mix(in srgb, var(--mist) 50%, var(--surface));
@@ -438,9 +566,10 @@
 
 .report-callout-label {
   display: block;
-  font: 700 0.68rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--accent);
   margin-bottom: 8px;
 }
@@ -449,41 +578,78 @@
   margin-bottom: 0;
 }
 
-/* Hero Teaser Figure */
-.report-figure {
-  margin: 0 0 26px;
-  padding: 10px;
-  border-radius: 18px;
-  background: var(--glass);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--glass-shadow);
-}
-
-.report-figure-frame {
+/* Formula display strip */
+.report-formula {
+  margin: 20px 0 24px;
+  padding: 16px 20px;
   border-radius: 12px;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-.report-figure-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.report-figure figcaption {
-  margin-top: 10px;
-  padding: 0 6px 2px;
-  font-size: 0.83rem;
-  line-height: 1.52;
-  color: var(--muted);
+  background: var(--snow);
+  border: 1px solid var(--hairline);
   text-align: center;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.08rem;
+  color: var(--deep);
+  letter-spacing: 0.01em;
 }
 
-/* ---- Bespoke Native Web Visualization Cards ---- */
+/* Expandable Scope & Caveats drawer (EFE-style) */
+details.report-scope {
+  margin: 20px 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--snow) 85%, var(--frost));
+  overflow: hidden;
+}
+
+details.report-scope summary {
+  padding: 12px 16px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--deep);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.16s ease;
+}
+
+details.report-scope summary:hover {
+  background: color-mix(in srgb, var(--mist) 45%, transparent);
+}
+
+details.report-scope summary::-webkit-details-marker {
+  display: none;
+}
+
+details.report-scope summary::after {
+  content: "+";
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+details.report-scope[open] summary::after {
+  content: "−";
+}
+
+details.report-scope .report-scope-body {
+  padding: 2px 18px 16px;
+  font-size: 0.89rem;
+  line-height: 1.64;
+  color: var(--muted);
+  border-top: 1px solid var(--hairline);
+}
+
+details.report-scope .report-scope-body p:last-child,
+details.report-scope .report-scope-body ul:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Native Figure Cards ---- */
 .viz-card {
-  margin: 24px 0 28px;
+  margin: 26px 0 28px;
   padding: 22px 24px;
   border-radius: 18px;
   background: var(--glass);
@@ -502,7 +668,8 @@
 
 .viz-title {
   margin: 0 0 4px;
-  font-size: 1rem;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--deep);
   letter-spacing: -0.015em;
@@ -510,8 +677,8 @@
 
 .viz-subtitle {
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 0.84rem;
+  line-height: 1.48;
   color: var(--muted);
 }
 
@@ -519,12 +686,12 @@
   margin: 16px 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--hairline);
-  font-size: 0.78rem;
-  line-height: 1.5;
+  font-size: 0.8rem;
+  line-height: 1.54;
   color: var(--muted);
 }
 
-/* Segmented toggle buttons (e.g. MCR / CSR) */
+/* Segmented toggle buttons */
 .viz-toggle {
   display: inline-flex;
   padding: 3px;
@@ -538,8 +705,9 @@
   border: 0;
   background: transparent;
   color: var(--muted);
-  font: 700 0.74rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.04em;
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
   padding: 7px 12px;
   border-radius: 7px;
   cursor: pointer;
@@ -552,7 +720,54 @@
   box-shadow: 0 1px 4px rgb(var(--shade) / 0.12);
 }
 
-/* Viz 1: Scope & Taxonomy proportional segmented bars */
+/* Figure 2: 3-card Paradigm Contrast */
+.viz-paradigm {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 26px;
+}
+
+.viz-paradigm-card {
+  padding: 18px;
+  border-radius: 15px;
+  background: var(--snow);
+  border: 1px solid var(--hairline);
+}
+
+.viz-paradigm-card.is-highlight {
+  background: color-mix(in srgb, var(--mist) 62%, var(--surface));
+  border-color: var(--strong-line);
+}
+
+.viz-paradigm-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.viz-paradigm-card.is-highlight .viz-paradigm-tag {
+  color: var(--accent);
+}
+
+.viz-paradigm-card h4 {
+  margin: 0 0 8px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.viz-paradigm-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.54;
+  color: var(--muted);
+}
+
+/* Scope segmented bars */
 .viz-scope-list {
   display: flex;
   flex-direction: column;
@@ -569,7 +784,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 0.83rem;
+  font-size: 0.85rem;
 }
 
 .viz-scope-meta strong {
@@ -578,8 +793,10 @@
 }
 
 .viz-scope-meta span {
-  font: 600 0.74rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .viz-seg-bar {
@@ -588,7 +805,6 @@
   border-radius: 9px;
   overflow: hidden;
   gap: 2px;
-  background: transparent;
 }
 
 .viz-seg {
@@ -597,8 +813,9 @@
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  font: 700 0.72rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.01em;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   transition: opacity 0.16s ease;
   min-width: 18px;
 }
@@ -611,7 +828,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  font-size: 0.76rem;
+  font-size: 0.79rem;
   color: var(--secondary);
 }
 
@@ -628,7 +845,6 @@
   flex: none;
 }
 
-/* Scope color tokens (refined LabAtlas blue/teal/slate/plum/amber ramp) */
 .c-blue-1 { background: #1e3a5f; }
 .c-blue-2 { background: #2b6cb0; }
 .c-blue-3 { background: #3b82f6; }
@@ -651,7 +867,177 @@
 .c-disc-7 { background: #9d174d; }
 .c-disc-8 { background: #b45309; }
 
-/* Viz 2: Execution-Evidence horizontal split bars */
+/* Evaluation Loop Cards */
+.report-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 24px;
+}
+
+.report-step-card {
+  padding: 18px 20px;
+  border-radius: 15px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+}
+
+.report-step-num {
+  display: inline-block;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.report-step-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.99rem;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.report-step-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+/* Tables & Heatmap */
+.report-table-wrap {
+  margin: 22px 0 24px;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 8px 24px -18px rgb(var(--shade) / 0.2);
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  min-width: 560px;
+}
+
+.report-table th,
+.report-table td {
+  padding: 11px 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+
+.report-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.report-table thead th {
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--mist) 45%, var(--surface));
+}
+
+.report-table td.num,
+.report-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-table tbody tr.is-lead {
+  background: color-mix(in srgb, var(--mist) 38%, var(--surface));
+}
+
+.report-bar-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.report-bar-track {
+  width: 80px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hairline) 80%, transparent);
+  overflow: hidden;
+}
+
+.report-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pass-fill);
+}
+
+.viz-heatmap-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  min-width: 640px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-heatmap-table th {
+  padding: 6px 4px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-weight: 700;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+}
+
+.viz-heatmap-table th.row-label {
+  text-align: left;
+  padding-left: 4px;
+  width: 160px;
+}
+
+.viz-heatmap-table tr.group-row td {
+  padding: 10px 4px 4px;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.viz-heatmap-table td.name-cell {
+  font-weight: 600;
+  color: var(--deep);
+  padding: 6px 4px;
+  white-space: nowrap;
+}
+
+.viz-heatmap-table td.n-cell {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.viz-heatmap-table td.hm-cell {
+  text-align: center;
+  border-radius: 6px;
+  padding: 7px 4px;
+  font-weight: 700;
+  min-width: 42px;
+}
+
+.viz-heatmap-table td.hm-none {
+  text-align: center;
+  border-radius: 6px;
+  padding: 7px 4px;
+  font-weight: 700;
+  color: var(--failure);
+  background: color-mix(in srgb, var(--failure-tint) 85%, transparent);
+}
+
+/* Execution-Evidence Split Bars */
 .viz-split-list {
   display: flex;
   flex-direction: column;
@@ -669,7 +1055,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  font-size: 0.85rem;
+  font-size: 0.87rem;
 }
 
 .viz-split-label strong {
@@ -677,8 +1063,10 @@
 }
 
 .viz-split-label span {
-  font: 600 0.75rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -695,7 +1083,9 @@
   display: flex;
   align-items: center;
   padding: 0 10px;
-  font: 700 0.74rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
 }
@@ -716,12 +1106,12 @@ body[data-theme="dark"] .viz-split-seg.ok {
   justify-content: flex-end;
 }
 
-/* Viz 3: Side-by-side 8/9 Case Study Cards with 9-criterion matrix + custom SVG */
+/* 8/9 Case Cards */
 .viz-case-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin: 22px 0 26px;
+  margin: 22px 0 24px;
 }
 
 .viz-case-card {
@@ -744,6 +1134,7 @@ body[data-theme="dark"] .viz-split-seg.ok {
 
 .viz-case-head h4 {
   margin: 0;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--deep);
@@ -754,7 +1145,8 @@ body[data-theme="dark"] .viz-split-seg.ok {
   align-items: center;
   padding: 4px 10px;
   border-radius: 999px;
-  font: 700 0.7rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -779,7 +1171,9 @@ body[data-theme="dark"] .viz-split-seg.ok {
   border-radius: 6px;
   display: grid;
   place-items: center;
-  font: 700 0.68rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .viz-step-chip.ok {
@@ -815,7 +1209,47 @@ body[data-theme="dark"] .viz-split-seg.ok {
   color: var(--secondary);
 }
 
-/* Viz 4: Coverage Ladder + 45-Experiment Tile Grid */
+/* Stage Miss-Rate Horizontal Bars */
+.viz-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.viz-stage-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) 92px;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.viz-stage-row strong {
+  color: var(--deep);
+}
+
+.viz-stage-track {
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hairline) 72%, transparent);
+  overflow: hidden;
+}
+
+.viz-stage-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d95d47, #b83b2a);
+}
+
+.viz-stage-val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+}
+
+/* Coverage Ladder & 45-Tile Map */
 .viz-overlap-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
@@ -838,7 +1272,7 @@ body[data-theme="dark"] .viz-split-seg.ok {
 .viz-ladder-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--secondary);
 }
 
@@ -847,8 +1281,10 @@ body[data-theme="dark"] .viz-split-seg.ok {
 }
 
 .viz-ladder-meta span {
-  font: 700 0.74rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--deep);
+  font-variant-numeric: tabular-nums;
 }
 
 .viz-ladder-track {
@@ -904,11 +1340,64 @@ body[data-theme="dark"] .viz-split-seg.ok {
   border: 1px dashed var(--strong-line);
 }
 
-/* Viz 5: Interactive Robot Configuration paired bar chart */
+/* Interactive Resource Chart */
+.viz-res-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.viz-res-row {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) 74px;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.viz-res-row span.model-name {
+  color: var(--deep);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viz-res-track {
+  height: 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hairline) 68%, transparent);
+  overflow: hidden;
+}
+
+.viz-res-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.35s cubic-bezier(.2,.8,.2,1);
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+}
+
+.viz-res-fill.warn {
+  background: linear-gradient(90deg, #d95d47, #b83b2a);
+}
+
+.viz-res-fill.good {
+  background: var(--pass-fill);
+}
+
+.viz-res-val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+}
+
+/* Interactive Robot Configuration Chart */
 .viz-robots-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .viz-robot-panel {
@@ -920,7 +1409,8 @@ body[data-theme="dark"] .viz-split-seg.ok {
 
 .viz-robot-panel h4 {
   margin: 0 0 12px;
-  font-size: 0.86rem;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--deep);
   display: flex;
@@ -929,7 +1419,8 @@ body[data-theme="dark"] .viz-split-seg.ok {
 }
 
 .viz-robot-panel h4 span {
-  font: 600 0.7rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -948,12 +1439,14 @@ body[data-theme="dark"] .viz-split-seg.ok {
 .viz-robot-name {
   display: flex;
   justify-content: space-between;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--secondary);
 }
 
 .viz-robot-name b {
-  font: 700 0.7rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .viz-robot-name b.down { color: var(--failure); }
@@ -964,7 +1457,8 @@ body[data-theme="dark"] .viz-split-seg.ok {
   display: flex;
   align-items: center;
   gap: 6px;
-  font: 600 0.68rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -1001,112 +1495,7 @@ body[data-theme="dark"] .viz-pair-fill.dual {
   color: var(--secondary);
 }
 
-/* ---- Leaderboard Table ---- */
-.report-table-wrap {
-  margin: 22px 0 26px;
-  overflow-x: auto;
-  border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 8px 24px -18px rgb(var(--shade) / 0.2);
-}
-
-.report-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.89rem;
-  min-width: 560px;
-}
-
-.report-table th,
-.report-table td {
-  padding: 12px 14px;
-  text-align: left;
-  border-bottom: 1px solid var(--hairline);
-  vertical-align: middle;
-}
-
-.report-table tr:last-child td {
-  border-bottom: 0;
-}
-
-.report-table thead th {
-  font: 700 0.71rem/1.2 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: color-mix(in srgb, var(--mist) 45%, var(--surface));
-}
-
-.report-table td.num,
-.report-table th.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.report-table tbody tr.is-lead {
-  background: color-mix(in srgb, var(--mist) 38%, var(--surface));
-}
-
-.report-bar-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 5px;
-}
-
-.report-bar-track {
-  width: 80px;
-  height: 5px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--hairline) 80%, transparent);
-  overflow: hidden;
-}
-
-.report-bar-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--pass-fill);
-}
-
-/* ---- Evaluation Loop Cards ---- */
-.report-steps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 22px 0 24px;
-}
-
-.report-step-card {
-  padding: 18px 18px 16px;
-  border-radius: 15px;
-  background: var(--glass);
-  border: 1px solid var(--hairline);
-}
-
-.report-step-num {
-  display: inline-block;
-  font: 700 0.68rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-
-.report-step-card h4 {
-  margin: 0 0 6px;
-  font-size: 0.97rem;
-  font-weight: 700;
-  color: var(--deep);
-}
-
-.report-step-card p {
-  margin: 0;
-  font-size: 0.87rem;
-  line-height: 1.56;
-  color: var(--muted);
-}
-
-/* ---- BibTeX block & institutions ---- */
+/* BibTeX block & institutions */
 .report-code-block {
   margin: 20px 0 24px;
   border-radius: 14px;
@@ -1123,19 +1512,23 @@ body[data-theme="dark"] .viz-pair-fill.dual {
   padding: 9px 14px;
   background: rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font: 600 0.71rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.06em;
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #94a3b8;
 }
 
 .report-copy-btn {
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
   color: #f8fafc;
-  font: 600 0.71rem/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
@@ -1153,18 +1546,18 @@ body[data-theme="dark"] .viz-pair-fill.dual {
   margin: 0;
   padding: 16px 18px;
   overflow-x: auto;
-  font: 0.84rem/1.62 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font: 0.84rem/1.62 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: #e2e8f0;
 }
 
 .report-institutions {
   margin: 18px 0 20px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   border-radius: 14px;
   background: var(--glass);
   border: 1px solid var(--hairline);
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: var(--secondary);
   text-align: center;
 }
@@ -1184,8 +1577,10 @@ body[data-theme="dark"] .viz-pair-fill.dual {
   }
 }
 
-@media (max-width: 820px) {
-  .report-kpi-grid {
+@media (max-width: 860px) {
+  .report-trio,
+  .viz-paradigm,
+  .report-showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .viz-case-grid,
@@ -1198,15 +1593,23 @@ body[data-theme="dark"] .viz-pair-fill.dual {
 
 @media (max-width: 560px) {
   #reportPage .report-shell {
-    padding: 108px 0 72px;
+    padding: 108px 0 76px;
   }
   #reportPage .report-container {
     width: calc(100% - 28px);
   }
+  .report-trio,
+  .viz-paradigm,
+  .report-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .viz-stage-row {
+    grid-template-columns: 96px minmax(0, 1fr) 74px;
+  }
+  .viz-res-row {
+    grid-template-columns: 112px minmax(0, 1fr) 62px;
+  }
   .viz-card {
     padding: 18px 16px;
-  }
-  .report-kpi {
-    padding: 14px 12px;
   }
 }
