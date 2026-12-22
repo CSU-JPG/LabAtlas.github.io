@@ -3452,6 +3452,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
+<link rel="stylesheet" href="assets/report.css"/>
 <style>
 .hf-short {display:none!important}
 .hf-icon {font:1.08em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -3476,6 +3477,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <script src="run-trace.js"></script>
 <script defer src="assets/atlas-explore.js?rank-filters"></script>
 <script defer src="assets/lever-case.js"></script>
+<script defer src="assets/report.js"></script>
 <script>
 window.LAB_CONFIG = {contactEmail:'awinyimgprocess@gmail.com', paperUrl:'', repoUrl:'https://github.com/CSU-JPG/LabAtlas', datasetUrl:'https://huggingface.co/datasets/CSU-JPG/LabAtlas'};
 window.LAB_CONTRIBUTORS = [
@@ -3520,7 +3522,7 @@ const I18N = {
 };
 
 Object.assign(I18N.en, {
- navAssets:'Assets',navLeaderboard:'Leaderboard',navContributors:'Contribute',
+ navAssets:'Assets',navLeaderboard:'Leaderboard',navReport:'Report',navContributors:'Contribute',
  homeMethodTag:'THE METHOD',homeMethodTitle:'One protocol.<br><em>End-to-end execution.</em>',homeMethodDesc:'A complete instruction becomes a robotic plan, a simulated experiment, and an auditable outcome.',
  homeStep1:'Instruction',homeStep1Desc:'A full experimental protocol.',homeStep2:'Planning',homeStep2Desc:'Robot motion and tool-use trajectories.',homeStep3:'Simulation',homeStep3Desc:'Physical interaction in a workcell.',homeStep4:'Verification',homeStep4Desc:'Observable, testable outcomes.',
  homeBoardTag:'THE LEADERBOARD',homeBoardTitle:'Measure<br><em>what matters.</em>',homeBoardDesc:'Compare agents by verified task outcomes and step-level test points, not by motion alone.',viewLeaderboard:'View leaderboard',boardStatus:'Awaiting verified results',boardPreviewNote:'Model results will appear here.',
@@ -4158,7 +4160,7 @@ let focusedAsset=null;
 let assetFocus=null;
 function assetTypeLabel(type){return (type);}
 function contentName(entry){return (entry.name);}
-function routeFromHash(){const match=/^#\/(home|tasks|assets|runs|leaderboard|contributors|contribute|github|arxiv)(?:\?|$)/.exec(location.hash);return match?(match[1]==='contribute'?'contributors':match[1]):'home';}
+function routeFromHash(){const match=/^#\/(home|tasks|assets|runs|leaderboard|report|blog|contributors|contribute|github|arxiv)(?:\?|$)/.exec(location.hash);return match?(match[1]==='contribute'?'contributors':match[1]==='blog'?'report':match[1]):'home';}
 function activateRoute(initial=false){
   const route=routeFromHash();
   if(!initial&&route!==activeRoute){closeAsset();closeDetail();}
@@ -4182,8 +4184,9 @@ function activateRoute(initial=false){
   if(route==='tasks'){render();const taskId=routeParams().get('task');if(taskId)openDetail(taskId);}
   if(route==='assets')renderAssets();
   if(route==='leaderboard')renderLeaderboard();
+  if(route==='report'&&window.LabAtlasReport)window.LabAtlasReport.syncFromRoute(routeParams().get('section'));
   if(route==='runs'){readRunRoute();renderRuns();}else if($('runVideo')){releaseVideo($('runVideo'));runSelectedMediaKey='';}
-  const titles={home:'Home',tasks:'Tasks',assets:'Assets',runs:'Runs',leaderboard:'Leaderboard',contributors:'Contribute',github:'GitHub',arxiv:'arXiv'};
+  const titles={home:'Home',tasks:'Tasks',assets:'Assets',runs:'Runs',leaderboard:'Leaderboard',report:'Report',contributors:'Contribute',github:'GitHub',arxiv:'arXiv'};
   document.title=`${(titles[route])} — LabAtlas`;
   document.querySelectorAll('.route-page:not([hidden]) .reveal').forEach(el=>el.classList.add('in-view'));
   $('siteHeader').classList.toggle('scrolled',route!=='home');
@@ -4957,10 +4960,11 @@ document.addEventListener('DOMContentLoaded',init);
 <a class="nav-link" data-i18n="navAssets" data-route-link="assets" href="#/assets">Assets</a>
 <a class="nav-link" data-i18n="navRuns" data-route-link="runs" href="#/runs">Runs</a>
 <a class="nav-link" data-i18n="navLeaderboard" data-route-link="leaderboard" href="#/leaderboard">Leaderboard</a>
+<a class="nav-link" data-i18n="navReport" data-route-link="report" href="#/report">Report</a>
 <a class="nav-link" data-i18n="navContributors" data-route-link="contributors" href="#/contributors">Contribute</a>
-<a class="nav-link external-link" data-resource="repo" href="#/github"><svg aria-hidden="true" class="resource-nav-icon github-mark" fill="currentColor" viewbox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg><span>GitHub</span></a>
-<a class="nav-link external-link" data-resource="dataset" href="#/github"><span aria-hidden="true" class="hf-icon">🤗</span><span>Hugging Face</span></a>
-<a class="nav-link external-link" data-resource="paper" href="#/arxiv"><svg aria-hidden="true" class="resource-nav-icon arxiv-mark" fill="none" viewbox="0 0 26 26"><path d="M5.5 3.8 19.9 22" stroke="currentColor" stroke-linecap="square" stroke-width="4"></path><path d="M20.6 4 5.7 21.6" stroke="currentColor" stroke-linecap="square" stroke-width="3.5"></path><path d="M4.7 3.2 9.3 3.2" stroke="currentColor" stroke-width="3.5"></path></svg><span>arXiv</span></a>
+<a aria-label="GitHub repository" class="nav-link external-link nav-icon-btn" data-resource="repo" href="#/github" title="GitHub"><svg aria-hidden="true" class="resource-nav-icon github-mark" fill="currentColor" viewbox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg><span class="nav-ext-label">GitHub</span></a>
+<a aria-label="Hugging Face dataset" class="nav-link external-link nav-icon-btn" data-resource="dataset" href="#/github" title="Hugging Face"><span aria-hidden="true" class="hf-icon">🤗</span><span class="nav-ext-label">Hugging Face</span></a>
+<a aria-label="arXiv paper" class="nav-link external-link nav-icon-btn" data-resource="paper" href="#/arxiv" title="arXiv"><svg aria-hidden="true" class="resource-nav-icon arxiv-mark" fill="none" viewbox="0 0 26 26"><path d="M5.5 3.8 19.9 22" stroke="currentColor" stroke-linecap="square" stroke-width="4"></path><path d="M20.6 4 5.7 21.6" stroke="currentColor" stroke-linecap="square" stroke-width="3.5"></path><path d="M4.7 3.2 9.3 3.2" stroke="currentColor" stroke-width="3.5"></path></svg><span class="nav-ext-label">arXiv</span></a>
 </nav>
 <div class="nav-actions"><button aria-label="Toggle light and dark mode" class="theme-toggle" id="themeToggle" type="button"><span class="theme-toggle-track"><svg aria-hidden="true" class="theme-icon sun-icon" fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 1.8v3.1M12 19.1v3.1M4.22 4.22l2.2 2.2M17.58 17.58l2.2 2.2M1.8 12h3.1M19.1 12h3.1M4.22 19.78l2.2-2.2M17.58 6.42l2.2-2.2" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path></svg><svg aria-hidden="true" class="theme-icon moon-icon" fill="none" viewbox="0 0 24 24"><path d="M20.2 14.2A8.5 8.5 0 1 1 13.8 3.8 7 7 0 0 0 20.2 14.2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><span class="theme-knob"></span></span></button><button aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuToggle"><i></i><i></i></button></div>
 </div>
@@ -5739,6 +5743,366 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="leader-empty" id="boardEmpty" role="status" hidden><h3>No matching agents</h3><p>Try another model or harness name.</p></div>
 </div>
 </div></section></div>
+<div class="route-page" data-route="report" hidden="" id="reportPage">
+<section class="report-shell">
+  <div class="report-container">
+    <header class="report-hero">
+      <span class="report-eyebrow"><span class="report-eyebrow-dot" aria-hidden="true"></span>Research Report</span>
+      <h1 class="report-title">LabAtlas: <span class="report-title-accent">Measuring Progress</span> in Embodied AI for Autonomous Scientific Experimentation</h1>
+      <p class="report-subtitle">How close is embodied AI to autonomous scientific experimentation? Evaluating eight frontier coding agents across 45 physics-grounded experiments reveals a persistent gap between executing robotic steps and producing valid scientific evidence.</p>
+      <div class="report-meta">
+        <span>December 2026</span>
+        <span>&middot;</span>
+        <span>45 experiments &middot; 8 disciplines &middot; 10 platforms</span>
+        <span>&middot;</span>
+        <span>353 verification criteria</span>
+      </div>
+      <div class="report-actions">
+        <a class="report-action-btn primary" href="#/leaderboard">Live Leaderboard</a>
+        <a class="report-action-btn" data-resource="repo" href="#/github">GitHub Code</a>
+        <a class="report-action-btn" data-resource="dataset" href="#/github">Hugging Face Dataset</a>
+        <a class="report-action-btn" data-resource="paper" href="#/arxiv">Paper (arXiv)</a>
+        <a class="report-action-btn" href="#/runs">Agent Run Traces</a>
+      </div>
+    </header>
+
+    <div class="report-kpi-grid" aria-label="Headline benchmark numbers">
+      <div class="report-kpi"><b>45</b><span>Reproducible simulated experiments across 8 disciplines</span></div>
+      <div class="report-kpi"><b>57.8%</b><span>Top agent complete success rate (GPT-6.3 Astra, 26/45)</span></div>
+      <div class="report-kpi"><b>20.0%</b><span>Operationally complete runs still missing a required observation (14/70)</span></div>
+      <div class="report-kpi"><b>26 &rarr; 29</b><span>Protocol coverage after pooling all eight agents</span></div>
+    </div>
+
+    <div class="report-layout">
+      <aside aria-label="Report contents" class="report-toc">
+        <div class="report-toc-head"><span>Contents</span></div>
+        <div class="report-progress-track" aria-hidden="true"><div class="report-progress-bar" id="reportProgressBar"></div></div>
+        <ul class="report-toc-list">
+          <li><a href="#/report?section=report-overview" data-report-target="report-overview">Overview</a></li>
+          <li><a href="#/report?section=report-divide" data-report-target="report-divide">1. The Divide</a></li>
+          <li><a href="#/report?section=report-inside" data-report-target="report-inside">2. Inside LabAtlas</a></li>
+          <li><a class="is-sub" href="#/report?section=report-scale" data-report-target="report-scale">Scale &amp; Taxonomy</a></li>
+          <li><a class="is-sub" href="#/report?section=report-loop" data-report-target="report-loop">Evaluation Loop</a></li>
+          <li><a href="#/report?section=report-leaderboard" data-report-target="report-leaderboard">3. Agent Results</a></li>
+          <li><a href="#/report?section=report-findings" data-report-target="report-findings">4. Five Key Findings</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f1" data-report-target="report-f1">Execution&ndash;Evidence Gap</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f2" data-report-target="report-f2">Same Score, Different Science</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f3" data-report-target="report-f3">Wet-Lab Bottlenecks</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f4" data-report-target="report-f4">Agent Complementarity</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f5" data-report-target="report-f5">Dynamics &amp; Robots</a></li>
+          <li><a href="#/report?section=report-start" data-report-target="report-start">5. Get Started</a></li>
+          <li><a href="#/report?section=report-cite" data-report-target="report-cite">Explore &amp; Cite</a></li>
+</ul>
+      </aside>
+
+      <article class="report-article">
+        <details class="report-toc-mobile">
+          <summary><span>Contents</span><span aria-hidden="true">+</span></summary>
+          <ul class="report-toc-list">
+          <li><a href="#/report?section=report-overview" data-report-target="report-overview">Overview</a></li>
+          <li><a href="#/report?section=report-divide" data-report-target="report-divide">1. The Divide</a></li>
+          <li><a href="#/report?section=report-inside" data-report-target="report-inside">2. Inside LabAtlas</a></li>
+          <li><a class="is-sub" href="#/report?section=report-scale" data-report-target="report-scale">Scale &amp; Taxonomy</a></li>
+          <li><a class="is-sub" href="#/report?section=report-loop" data-report-target="report-loop">Evaluation Loop</a></li>
+          <li><a href="#/report?section=report-leaderboard" data-report-target="report-leaderboard">3. Agent Results</a></li>
+          <li><a href="#/report?section=report-findings" data-report-target="report-findings">4. Five Key Findings</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f1" data-report-target="report-f1">Execution&ndash;Evidence Gap</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f2" data-report-target="report-f2">Same Score, Different Science</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f3" data-report-target="report-f3">Wet-Lab Bottlenecks</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f4" data-report-target="report-f4">Agent Complementarity</a></li>
+          <li><a class="is-sub" href="#/report?section=report-f5" data-report-target="report-f5">Dynamics &amp; Robots</a></li>
+          <li><a href="#/report?section=report-start" data-report-target="report-start">5. Get Started</a></li>
+          <li><a href="#/report?section=report-cite" data-report-target="report-cite">Explore &amp; Cite</a></li>
+</ul>
+        </details>
+
+        <section class="report-section" data-report-section id="report-overview">
+          <figure class="report-figure" style="margin-top:0">
+            <div class="report-figure-frame"><img src="assets/report/teaser.jpg" alt="LabAtlas overview spanning 45 experiments, 8 disciplines, and 10 robotic platforms" loading="eager"></div>
+            <figcaption><strong>LabAtlas overview.</strong> Forty-five physics-grounded experiments spanning eight scientific disciplines, five robot configurations, and long-horizon protocols verified directly from simulator states.</figcaption>
+          </figure>
+          <p><strong>LabAtlas</strong> is a physics-grounded simulation benchmark that evaluates how reliably general-purpose coding agents execute prescribed scientific protocols&mdash;and whether their actions actually yield <strong>valid, physically verifiable experimental evidence</strong>.</p>
+          <p>Across <strong>360 evaluation trials</strong> (8 frontier coding agents &times; 45 experiments), even the leading system completes only <strong>57.8%</strong> of protocols (26 of 45), and <strong>one in five</strong> trials meeting every applicable object-handling, apparatus-control, and sample-processing criterion still misses a required observation.</p>
+        </section>
+
+        <section class="report-section" data-report-section id="report-divide">
+          <span class="report-kicker">Section 1</span>
+          <h2>The Divide: Why Moving Objects Is Not Doing Science</h2>
+          <p>Artificial intelligence is advancing scientific discovery along two largely disconnected tracks:</p>
+          <ul>
+            <li><strong>Computational AI scientists</strong> that reason over literature, write analysis code, and draft studies&mdash;without touching physical apparatus.</li>
+            <li><strong>Self-driving laboratories</strong> that automate narrow wet-lab or synthesis workflows&mdash;built on bespoke instruments and custom software.</li>
+          </ul>
+          <p>General-purpose embodied AI promises to bridge these tracks. Yet scientific experimentation is fundamentally different from household pick-and-place. Moving a lever, flipping a switch, or pouring liquid yields no scientific knowledge unless the surrounding procedure preserves experimental validity.</p>
+          <p>Consider testing how a <strong>peristaltic pump&rsquo;s rotor speed</strong> affects delivered liquid volume. Collecting more liquid could come from higher speed, longer duration, or less spillage. Isolating the effect of speed requires aligned cylinders, fixed tubing geometry, matched timing, and comparable volume readings.</p>
+          <div class="report-callout">
+            <span class="report-callout-label">Definition &middot; Experimental Evidence</span>
+            <p>We define <strong>experimental evidence</strong> as the physically verifiable outcomes a protocol requires&mdash;such as a sustained color change or paired readings taken under controlled conditions. Our independent verifier checks directly from simulator states whether those outcomes occur. Whether the agent recognizes and correctly interprets them is a separate question.</p>
+          </div>
+          <p>Existing benchmarks split this problem in half: scientific reasoning benchmarks evaluate text and code without robotic actuation, while robotics benchmarks evaluate manipulation without scientific validity. LabAtlas measures both together.</p>
+        </section>
+
+        <section class="report-section" data-report-section id="report-inside">
+          <span class="report-kicker">Section 2</span>
+          <h2>Inside LabAtlas</h2>
+          <figure class="report-figure">
+            <div class="report-figure-frame"><img src="assets/report/coverage.jpg" alt="Sunburst diagram showing LabAtlas coverage across 45 experiments, 8 disciplines, 3 modalities, 5 objectives, and 5 robot configurations" loading="lazy"></div>
+            <figcaption><strong>Scientific scope and experimental diversity.</strong> Concentric arches partition all 45 experiments across robot configuration, primary experimental modality, and primary scientific objective, surrounded by frozen initial workcells grouped by discipline.</figcaption>
+          </figure>
+
+          <div class="report-sub" data-report-section id="report-scale">
+            <h3>Scale &amp; Taxonomy</h3>
+            <div class="report-table-wrap">
+              <table class="report-table">
+                <thead><tr><th>Dimension</th><th>Coverage</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Experiments</strong></td><td><strong>45</strong> reproducible protocols, each formalized as <code>E = (S0, &Pi;, C)</code></td></tr>
+                  <tr><td><strong>Evaluation Criteria</strong></td><td><strong>353</strong> intermediate &amp; final criteria (event, state, and duration predicates)</td></tr>
+                  <tr><td><strong>Disciplines</strong></td><td><strong>8</strong> &mdash; Mechanics &amp; waves, Fluid mechanics, Optics &amp; photometry, Electricity &amp; magnetism, Thermophysics &amp; physical chemistry, Analytical chemistry &amp; separation, Preparative &amp; reaction chemistry, Experimental biology</td></tr>
+                  <tr><td><strong>Robotic Platforms</strong></td><td><strong>10</strong> platforms across <strong>5</strong> configurations (single-arm gripper, dual-arm gripper, mobile bimanual, single-arm dexterous hand, dual-arm dexterous hand)</td></tr>
+                  <tr><td><strong>Experimental Modalities</strong></td><td><strong>21</strong> wet-laboratory &middot; <strong>18</strong> physical apparatus &middot; <strong>6</strong> instrumental analysis</td></tr>
+                  <tr><td><strong>Scientific Objectives</strong></td><td><strong>20</strong> controlled comparison &middot; <strong>7</strong> sample preparation &middot; <strong>6</strong> law verification &middot; <strong>6</strong> quantitative measurement &middot; <strong>6</strong> phenomenon observation</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="report-sub" data-report-section id="report-loop">
+            <h3>Physics-Grounded, Isolated Evaluation Loop</h3>
+            <div class="report-steps">
+              <div class="report-step-card">
+                <span class="report-step-num">STEP 01</span>
+                <h4>Read the Protocol</h4>
+                <p>The agent receives the scientific question, written protocol, and frozen initial workcell state inside an isolated Harbor container.</p>
+              </div>
+              <div class="report-step-card">
+                <span class="report-step-num">STEP 02</span>
+                <h4>Control via Code (<code>RobotClient</code>)</h4>
+                <p>Agents write, execute, and revise Python scripts using kinematics, proprioception, and multi-view RGB-D cameras&mdash;no teleportation or artificial attachment.</p>
+              </div>
+              <div class="report-step-card">
+                <span class="report-step-num">STEP 03</span>
+                <h4>Coupled Simulation</h4>
+                <p>Rendered with RTX Real-Time 2.0 in NVIDIA Isaac Sim 6.2, linking articulated instruments to liquid conservation, dissolution kinetics, gas laws, and optical spectra.</p>
+              </div>
+              <div class="report-step-card">
+                <span class="report-step-num">STEP 04</span>
+                <h4>Independent Verification</h4>
+                <p>A private verifier checks protocol compliance and experimental evidence directly from simulator states&mdash;never controller-reported outcomes.</p>
+              </div>
+            </div>
+            <p><strong>Standard budgets:</strong> 2 hours of charged wall-clock time (rendering time counts only when it overlaps an active model request), 1,600 images (1,500 fixed views + 100 free-camera views), a protocol-specific simulation-step cap, and up to 2 resets. All 45 expert trajectories achieve full scores under oracle replay.</p>
+          </div>
+        </section>
+
+        <section class="report-section" data-report-section id="report-leaderboard">
+          <span class="report-kicker">Section 3</span>
+          <h2>How Do Frontier Coding Agents Perform?</h2>
+          <p>We evaluated <strong>8 frontier coding agents</strong> (one trial per agent per experiment, <strong>360 trials</strong> total) at <strong>High</strong> reasoning effort using each model&rsquo;s corresponding coding harness. Results are reported using three complementary metrics: Complete Success Rate (<strong>CSR</strong>), Global Completion Rate (<strong>GCR</strong>, across 353 criteria), and Mean Completion Rate (<strong>MCR</strong>, averaged equally across 45 experiments).</p>
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Harness</th>
+                  <th class="num">CSR (%)</th>
+                  <th class="num">GCR (%)</th>
+                  <th class="num">MCR (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-lead">
+                  <td><strong>GPT-6.3 Astra</strong></td>
+                  <td>Codex 0.177.1</td>
+                  <td class="num"><div class="report-bar-cell"><strong>57.8 (26/45)</strong><div class="report-bar-track"><div class="report-bar-fill" style="width:57.8%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell"><strong>73.7 (260/353)</strong><div class="report-bar-track"><div class="report-bar-fill" style="width:73.7%"></div></div></div></td>
+                  <td class="num"><strong>76.8</strong></td>
+                </tr>
+                <tr>
+                  <td>GPT-6.2 Astra</td>
+                  <td>Codex 0.177.1</td>
+                  <td class="num"><div class="report-bar-cell">33.3 (15/45)<div class="report-bar-track"><div class="report-bar-fill" style="width:33.3%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell">46.7 (165/353)<div class="report-bar-track"><div class="report-bar-fill" style="width:46.7%"></div></div></div></td>
+                  <td class="num">53.8</td>
+                </tr>
+                <tr>
+                  <td>GPT-6.2 Sol</td>
+                  <td>Codex 0.177.1</td>
+                  <td class="num"><div class="report-bar-cell">15.6 (7/45)<div class="report-bar-track"><div class="report-bar-fill" style="width:15.6%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell">45.0 (159/353)<div class="report-bar-track"><div class="report-bar-fill" style="width:45.0%"></div></div></div></td>
+                  <td class="num">49.3</td>
+                </tr>
+                <tr>
+                  <td>Opus 5.5</td>
+                  <td>Claude Code 2.1.341</td>
+                  <td class="num"><div class="report-bar-cell">15.6 (7/45)<div class="report-bar-track"><div class="report-bar-fill" style="width:15.6%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell">30.6 (108/353)<div class="report-bar-track"><div class="report-bar-fill" style="width:30.6%"></div></div></div></td>
+                  <td class="num">35.0</td>
+                </tr>
+                <tr>
+                  <td>Gemini 4 Neon</td>
+                  <td>Antigravity 1.5.30</td>
+                  <td class="num"><div class="report-bar-cell">15.6 (7/45)<div class="report-bar-track"><div class="report-bar-fill" style="width:15.6%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell">28.3 (100/353)<div class="report-bar-track"><div class="report-bar-fill" style="width:28.3%"></div></div></div></td>
+                  <td class="num">33.0</td>
+                </tr>
+                <tr>
+                  <td>Gemini 4 Carbon</td>
+                  <td>Antigravity 1.5.30</td>
+                  <td class="num"><div class="report-bar-cell">13.3 (6/45)<div class="report-bar-track"><div class="report-bar-fill" style="width:13.3%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell">23.2 (82/353)<div class="report-bar-track"><div class="report-bar-fill" style="width:23.2%"></div></div></div></td>
+                  <td class="num">26.8</td>
+                </tr>
+                <tr>
+                  <td>DeepSeek V4.1 Flash</td>
+                  <td>DeepSeek Harness 0.2.3-alpha.3</td>
+                  <td class="num"><div class="report-bar-cell">2.2 (1/45)<div class="report-bar-track"><div class="report-bar-fill" style="width:2.2%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell">11.9 (42/353)<div class="report-bar-track"><div class="report-bar-fill" style="width:11.9%"></div></div></div></td>
+                  <td class="num">14.3</td>
+                </tr>
+                <tr>
+                  <td>Kimi 3.1 Pro</td>
+                  <td>Kimi Code 2.9.0</td>
+                  <td class="num"><div class="report-bar-cell">0.0 (0/45)<div class="report-bar-track"><div class="report-bar-fill" style="width:0%"></div></div></div></td>
+                  <td class="num"><div class="report-bar-cell">7.6 (27/353)<div class="report-bar-track"><div class="report-bar-fill" style="width:7.6%"></div></div></div></td>
+                  <td class="num">7.8</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="report-callout">
+            <span class="report-callout-label">Key Contrast</span>
+            <p>Running inside the exact same version of Codex, <strong>GPT-6.2 Astra</strong> and <strong>GPT-6.2 Sol</strong> achieve nearly identical GCR (46.7% vs. 45.0%), yet GPT-6.2 Astra completes <strong>more than twice as many</strong> full experiments (15 vs. 7). Explore full task-level scores on the <a href="#/leaderboard">Leaderboard</a> or inspect trajectories in <a href="#/runs">Agent Runs</a>.</p>
+          </div>
+        </section>
+
+        <section class="report-section" data-report-section id="report-findings">
+          <span class="report-kicker">Section 4</span>
+          <h2>Five Key Findings</h2>
+
+          <div class="report-sub" data-report-section id="report-f1">
+            <h3>4.1 The Execution&ndash;Evidence Gap Is Real and Persistent</h3>
+            <figure class="report-figure">
+              <div class="report-figure-frame"><img src="assets/report/operation_observation.png" alt="Observation capture rates conditioned on object-handling and apparatus-control outcomes" loading="lazy"></div>
+              <figcaption><strong>Operation versus observation outcomes.</strong> Across the 34 protocols (272 trials) requiring both physical operation and observation, trials meeting all handling and control criteria are far more likely to yield all required observations&mdash;yet nearly a third still fall short.</figcaption>
+            </figure>
+            <ul>
+              <li>Agents obtain all required observations in <strong>57 of 81 trials (70.4%)</strong> that meet every handling and control criterion, compared with only <strong>6 of 191 trials (3.1%)</strong> when an operational criterion is missed.</li>
+              <li>Still, <strong>24 of those 81 operationally correct trials (29.6%)</strong> lack at least one required observation.</li>
+              <li>Restricting further to the <strong>70 trials</strong> that also meet all applicable sample-processing criteria, <strong>14 (20.0% &mdash; one in five)</strong> still lack a required observation.</li>
+            </ul>
+          </div>
+
+          <div class="report-sub" data-report-section id="report-f2">
+            <h3>4.2 Identical Partial Scores Hide Divergent Scientific Validity</h3>
+            <p>Across all 45 protocols, <strong>19 trials fall just one criterion short</strong> of completion&mdash;and <strong>11 of those 19 (57.9%)</strong> miss an observation rather than an operational step. Two <strong>GPT-6.2 Sol</strong> trials illustrate this contrast sharply:</p>
+            <div class="report-case-grid">
+              <div class="report-case-card">
+                <div class="report-case-head">
+                  <h4>005 &middot; Pendulum (8/9)</h4>
+                  <span class="report-badge fail">Measurement Unverified</span>
+                </div>
+                <div class="report-figure-frame"><img src="assets/report/case_pendulum.jpg" alt="Pendulum length and period case study comparing Opus 5.5 and GPT-6.2 Sol" loading="lazy"></div>
+                <p>At the longer length, GPT-6.2 Sol records <strong>10 same-direction crossings</strong>, spanning only <strong>9 periods</strong> instead of the required 10&mdash;leaving the longer period unverified under the prescribed timing rule.</p>
+              </div>
+              <div class="report-case-card">
+                <div class="report-case-head">
+                  <h4>032 &middot; UV&ndash;Vis (8/9)</h4>
+                  <span class="report-badge pass">Estimate Intact</span>
+                </div>
+                <div class="report-figure-frame"><img src="assets/report/case_uvvis.jpg" alt="UV-Vis spectrophotometry case study showing cuvette return placement error" loading="lazy"></div>
+                <p>Final cuvette-return error is <strong>0.692&nbsp;mm</strong> versus a <strong>0.650&nbsp;mm</strong> tolerance (+0.042&nbsp;mm). Both absorbance readings (0.280, 0.210) and the <strong>15.0&nbsp;mg/L</strong> concentration estimate remain completely intact.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-sub" data-report-section id="report-f3">
+            <h3>4.3 Wet-Lab &amp; Sample-Preparation Workflows Remain Shared Bottlenecks</h3>
+            <ul>
+              <li><strong>16 of 45 protocols</strong> remain incomplete across all eight agents in this evaluation; <strong>12 of those 16</strong> are wet-laboratory experiments.</li>
+              <li>Across matched protocol lengths (5&ndash;10 criteria), equally weighted CSR is <strong>25.7%</strong> for physical apparatus versus <strong>9.0%</strong> for wet-laboratory experiments.</li>
+              <li><strong>Sample preparation</strong> is the hardest objective: only <strong>1 of 56 trials (1.8%)</strong> succeeds.</li>
+              <li>By volume, <strong>manipulation</strong> accounts for <strong>46.8%</strong> of unmet criteria (880 of 1,881; 70.1% stage miss rate). By rate, <strong>restoration</strong> is highest (<strong>73.0%</strong>, 298 of 408), followed closely by observation (<strong>69.4%</strong>)&mdash;noting that unmet later-stage criteria can reflect either difficulty at that step or an earlier failure that blocked access to it.</li>
+              <li>Across ten operation types, every agent posts its highest miss rates in <strong>dosing and transfer</strong>, <strong>mixing and stirring</strong>, or both.</li>
+            </ul>
+          </div>
+
+          <div class="report-sub" data-report-section id="report-f4">
+            <h3>4.4 Pooling Eight Agents Barely Moves the Needle</h3>
+            <figure class="report-figure">
+              <div class="report-figure-frame"><img src="assets/report/experiment_overlap.png" alt="Overlap of completed experiments and minimal covering set across eight agents" loading="lazy"></div>
+              <figcaption><strong>Cross-agent overlap and minimal covering set.</strong> GPT-6.3 Astra completes 26 protocols alone; pooling all eight agents reaches only 29.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Low complementarity:</strong> Pooling independent trials from all eight agents raises total coverage only from <strong>26 to 29</strong> protocols (+3, 64.4%).</li>
+              <li>Across the <strong>16 uncompleted protocols</strong>, the best single trial already covers every criterion met by any agent in <strong>14 of 16</strong> experiments.</li>
+              <li>Just three agents (<strong>GPT-6.3 Astra</strong>, <strong>GPT-6.2 Astra</strong>, and <strong>Opus 5.5</strong>) cover all 29 completed protocols. At the criterion level, GPT-6.3 Astra alone accounts for <strong>63 of 72</strong> uniquely satisfied criteria.</li>
+            </ul>
+          </div>
+
+          <div class="report-sub" data-report-section id="report-f5">
+            <h3>4.5 Execution Dynamics &amp; Robot Configurations</h3>
+            <figure class="report-figure">
+              <div class="report-figure-frame"><img src="assets/report/robot_comparison.png" alt="Agent performance across single-arm and dual-arm dexterous-hand and gripper configurations" loading="lazy"></div>
+              <figcaption><strong>Performance across robot configurations.</strong> All eight agents record lower MCR on dual-arm (<em>n</em>&nbsp;=&nbsp;13) than on single-arm (<em>n</em>&nbsp;=&nbsp;4) dexterous-hand protocols; task composition also differs across groups.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Most failures are not timeouts:</strong> <strong>236 of 291 incomplete trials (81.1%)</strong> end before reaching the 2-hour clock or simulation-step limit (54 time out; 1 hits the step cap).</li>
+              <li><strong>Timeout clustering:</strong> The two Gemini configurations (<strong>Gemini 4 Carbon</strong> and <strong>Gemini 4 Neon</strong>) account for <strong>39 of 54 timeouts</strong> (23 and 16), generate more output tokens per trial than the leading agent (medians <strong>248.8k</strong> and <strong>205.1k</strong> vs. <strong>19.0k</strong> for GPT-6.3 Astra), and request fewer images (<strong>158</strong> and <strong>151</strong> vs. <strong>300&ndash;458</strong> for GPT models). Because these comparisons span different models and harnesses, they cannot isolate the causal effect of deliberation time on visual inspection.</li>
+              <li><strong>Dexterous hands:</strong> All eight agents have lower MCR on dual-arm (<em>n</em>&nbsp;=&nbsp;13) than on single-arm (<em>n</em>&nbsp;=&nbsp;4) dexterous-hand protocols. Since robot configurations are matched to protocol demands rather than randomized, these comparisons cannot separate embodiment complexity from task composition.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="report-section" data-report-section id="report-start">
+          <span class="report-kicker">Section 5</span>
+          <h2>Open Source &amp; Get Started</h2>
+          <p>LabAtlas ships with 45 standardized Harbor tasks, frozen NVIDIA Isaac Sim 6.2 workcells, verified expert replay trajectories, and full agent execution traces.</p>
+          <div class="report-code-block">
+            <div class="report-code-head">
+              <span>Quick Start (Bash)</span>
+              <button class="report-copy-btn" data-copy-target="reportQuickStartCode" type="button">Copy</button>
+            </div>
+            <pre><code id="reportQuickStartCode"># 1. Clone repo and download frozen scenes + expert trajectories into ./data
+git clone https://github.com/CSU-JPG/LabAtlas.git &amp;&amp; cd LabAtlas
+python3 -c "from huggingface_hub import snapshot_download; snapshot_download('CSU-JPG/LabAtlas', repo_type='dataset', local_dir='data')"
+
+# 2. Install pinned Harbor + labatlas CLI, build Docker images, stage assets
+python3.12 -m venv .tools/harbor-0.23.0/venv &amp;&amp; source .tools/harbor-0.23.0/venv/bin/activate
+python -m pip install 'harbor==0.23.0' &amp;&amp; python -m pip install --no-deps -e .
+./docker/fetch_deps.sh &amp;&amp; ./docker/build.sh &amp;&amp; ./docker/preflight.sh run-egress
+python scripts/prepare_assets.py data
+
+# 3. Verify your setup with an expert Oracle replay (no API key required)
+export LABATLAS_GPU_DEVICE='nvidia.com/gpu=0' LABATLAS_ACCEPT_ISAAC_EULA=Y
+labatlas run -t 003 -a oracle</code></pre>
+          </div>
+          <p>See the full <a href="https://github.com/CSU-JPG/LabAtlas/blob/main/docs/setup.md" rel="noopener noreferrer" target="_blank">Setup Guide</a> for NGC login, offline <code>docker load</code> transfer, Codex API/subscription configuration, custom <code>RobotClient</code> agents, and troubleshooting.</p>
+        </section>
+
+        <section class="report-section" data-report-section id="report-cite">
+          <span class="report-kicker">Resources</span>
+          <h2>Explore &amp; Cite</h2>
+          <div class="report-institutions">
+            Built by researchers at <strong>Central South University</strong>, <strong>University of Washington</strong>, <strong>Ludwig Maximilian University of Munich</strong>, <strong>Pengcheng Laboratory</strong>, <strong>Singapore-MIT Alliance for Research and Technology</strong>, and <strong>National University of Singapore</strong>.
+          </div>
+          <div class="report-code-block">
+            <div class="report-code-head">
+              <span>BibTeX</span>
+              <button class="report-copy-btn" data-copy-target="reportBibtex" type="button">Copy</button>
+            </div>
+            <pre><code id="reportBibtex">@article&#123;fu2026labatlas,
+  title   = &#123;Measuring progress in embodied &#123;AI&#125; for autonomous scientific experimentation&#125;,
+  author  = &#123;Fu, Yuming and Luo, Yiming and Zeng, Lirong and Tang, Jiahao and Chen, Feifei and Ye, Yixuan and Li, Linjie and Yang, Bai and Han, Haochen and Xin, Wenci and Tian, Xuehao and Wu, Weijia and Wang, Alex Jinpeng&#125;,
+  year    = &#123;2026&#125;
+&#125;</code></pre>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
 <div class="route-page" data-route="contributors" hidden="" id="contributorsPage">
 <div class="community">
   <header class="community-intro">
@@ -5825,6 +6189,7 @@ document.addEventListener('DOMContentLoaded',init);
         <li><a href="#/tasks">Tasks</a></li>
         <li><a href="#/assets">Assets</a></li>
         <li><a href="#/runs">Runs</a></li>
+        <li><a href="#/report">Report</a></li>
       </ul>
     </nav>
     <nav aria-labelledby="footerAbout">
