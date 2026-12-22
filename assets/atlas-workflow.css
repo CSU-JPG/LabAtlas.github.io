@@ -118,6 +118,15 @@
 .benchmark-framework .title-row {justify-content:flex-start}
 .benchmark-framework .ver-row.muted-row {font-weight:500}
 .benchmark-framework :is(.sc-tag,.mode-chip,.obs-badge) {border:1px solid var(--line);border-radius:5px;padding:4px 7px;white-space:nowrap;line-height:1.1;font-size:12.5px;font-weight:600}
+.benchmark-framework .fw-mode-note {
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:8px;
+  border:1px solid var(--disc-bio-bd, #f2d5ce);
+  background:var(--disc-bio-bg, #fff0ec);
+  color:var(--ink);font:500 13px/1.45 var(--sans);
+}
+.benchmark-framework .fw-mode-note svg {flex:none;color:var(--coral)}
+.benchmark-framework .fw-mode-note strong {font-weight:700;color:var(--coral)}
 .benchmark-framework .score-tags {flex-wrap:wrap}
 .benchmark-framework .mono-em {font-family:var(--mono);font-style:normal}
 .benchmark-framework .stepper {display:flex;align-items:center;gap:6px;padding:4px 0}
@@ -227,6 +236,7 @@
   .benchmark-framework .stepper {gap:4px}
   .benchmark-framework .stepper :is(.st-pass,.st-open) {width:14%;font-size:12px}
   .benchmark-framework .timeline-row {gap:5px}
+  .benchmark-framework .fw-mode-note {align-items:flex-start;font-size:12.5px;padding:8px 10px}
 }
 @media(max-width:375px) {
   .benchmark-framework .vendor-grid {grid-template-columns:1fr 1fr}
