@@ -14,7 +14,8 @@
     });
   });
 
-  const enHtml = page.innerHTML;
+  const langRoot = document.getElementById('reportLangRoot') || page;
+  const enHtml = langRoot.innerHTML;
   const enI18n = {
     copied: 'Copied',
     heatmap: {
@@ -468,7 +469,7 @@
     page.dataset.reportLang = normalized;
     try { localStorage.setItem('labatlas_report_lang', normalized); } catch {}
 
-    page.innerHTML = normalized === 'zh' ? window.LABATLAS_REPORT_ZH.html : enHtml;
+    langRoot.innerHTML = normalized === 'zh' ? window.LABATLAS_REPORT_ZH.html : enHtml;
     applyHydratedResourceLinks();
     bindReportControls();
     initShowcase();

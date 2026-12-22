@@ -2296,3 +2296,52 @@ body[data-theme="dark"] .report-bar-fill {
     grid-template-columns: 112px minmax(0, 1fr) 62px;
   }
 }
+
+/* ---- Flowing lab-reel ambient background on Runs, Leaderboard & Report ---- */
+#runsPage .atlas-results-page,
+#leaderboardPage .leaderboard-page,
+#reportPage {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+#runsPage .atlas-results-page > .container,
+#leaderboardPage .leaderboard-page > .container,
+#reportLangRoot,
+#reportPage .report-shell {
+  position: relative;
+  z-index: 1;
+}
+
+#runsPage .library-ambient-slot,
+#leaderboardPage .library-ambient-slot,
+#reportPage .library-ambient-slot {
+  height: 640px;
+}
+
+#runsPage .library-ambient .ambient-shading,
+#leaderboardPage .library-ambient .ambient-shading {
+  background:
+    linear-gradient(90deg, rgba(246, 250, 255, 0.78) 0%, rgba(246, 250, 255, 0.44) 50%, rgba(246, 250, 255, 0.72) 100%),
+    linear-gradient(0deg, var(--frost, #f6faff) 0%, transparent 66%);
+}
+
+#reportPage .library-ambient .ambient-shading {
+  background:
+    linear-gradient(90deg, rgba(246, 250, 255, 0.84) 0%, rgba(246, 250, 255, 0.56) 50%, rgba(246, 250, 255, 0.84) 100%),
+    linear-gradient(0deg, var(--frost, #f6faff) 0%, transparent 62%);
+}
+
+body[data-theme="dark"] #runsPage .library-ambient .ambient-shading,
+body[data-theme="dark"] #leaderboardPage .library-ambient .ambient-shading {
+  background:
+    linear-gradient(90deg, rgba(20, 22, 27, 0.82) 0%, rgba(20, 22, 27, 0.52) 50%, rgba(20, 22, 27, 0.78) 100%),
+    linear-gradient(0deg, var(--frost, #14161b) 0%, transparent 68%);
+}
+
+body[data-theme="dark"] #reportPage .library-ambient .ambient-shading {
+  background:
+    linear-gradient(90deg, rgba(20, 22, 27, 0.86) 0%, rgba(20, 22, 27, 0.62) 50%, rgba(20, 22, 27, 0.86) 100%),
+    linear-gradient(0deg, var(--frost, #14161b) 0%, transparent 64%);
+}
