@@ -3483,7 +3483,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 window.LAB_CONFIG = {contactEmail:'awinyimgprocess@gmail.com', paperUrl:'https://arxiv.org/abs/2612.35038', repoUrl:'https://github.com/CSU-JPG/LabAtlas', datasetUrl:'https://huggingface.co/datasets/CSU-JPG/LabAtlas'};
 window.LAB_CONTRIBUTORS = [
   {name:'Yuming Fu', email:'fym291715@163.com', homepage:'https://yumingccc.github.io/', photo:'yuming-fu', affiliation:'CSU', equal:true},
-  {name:'Yiming Luo', email:'yimluo119@gmail.com', affiliation:'CSU', equal:true},
+  {name:'Yiming Luo', email:'yimluo119@gmail.com', photo:'yiming-luo', affiliation:'CSU', equal:true},
   {name:'Lirong Zeng', email:'lirongzeng@csu.edu.cn', affiliation:'CSU', equal:true},
   {name:'Feifei Chen', email:'moliliiill405@gmail.com', affiliation:'CSU'},
   {name:'Jiahao Tang', email:'tangjh36@mail2.sysu.edu.cn', homepage:'https://accebet.github.io/', photo:'jiahao-tang', affiliation:'CSU'},
@@ -4284,10 +4284,13 @@ function renderContributors(){
     const role=person.equal?'Equal contribution':person.corresponding?'Corresponding author':'';
     const mark=role ? `<sup title="${role}" aria-hidden="true">${person.equal?'*':'†'}</sup>` : '';
     const initials=person.name.split(' ').map(word=>word[0]).join('');
-    const portrait=person.homepage
-      ? `<a class="team-photo" href="${clean(person.homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${name} profile (opens in a new tab)">
-           <img src="assets/team/${clean(person.photo)}.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
-         </a>`
+    const imgMarkup=person.photo
+      ? `<img src="assets/team/${clean(person.photo)}.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">`
+      : '';
+    const portrait=person.photo
+      ? (person.homepage
+          ? `<a class="team-photo" href="${clean(person.homepage)}" target="_blank" rel="noopener noreferrer" aria-label="${name} profile (opens in a new tab)">${imgMarkup}</a>`
+          : `<span class="team-photo">${imgMarkup}</span>`)
       : `<span class="team-photo team-initials" aria-hidden="true">${clean(initials)}</span>`;
     const label=email
       ? `<a class="team-name" href="mailto:${email}" title="${email}" aria-label="Email ${name}${role?', '+role:''}">${name}${mark}</a>`
