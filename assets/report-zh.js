@@ -36,7 +36,6 @@
       <h1 class="report-title">
         <span class="report-title-line">衡量自主科学实验中的</span>
         <span class="report-title-line">具身智能进展</span>
-        <span class="report-title-sub">在 45 项物理仿真实验、10 类机器人平台与 353 条独立验收标准上系统评测 8 个前沿编码智能体</span>
       </h1>
       <div class="report-meta">
         <span>2026 年 12 月</span>
@@ -675,6 +674,7 @@
             <pre><code id="reportBibtex">@article&#123;fu2026labatlas,
   title   = &#123;Measuring progress in embodied &#123;AI&#125; for autonomous scientific experimentation&#125;,
   author  = &#123;Fu, Yuming and Luo, Yiming and Zeng, Lirong and Tang, Jiahao and Chen, Feifei and Ye, Yixuan and Li, Linjie and Yang, Bai and Han, Haochen and Xin, Wenci and Tian, Xuehao and Wu, Weijia and Wang, Alex Jinpeng&#125;,
+  journal = &#123;arXiv preprint arXiv:2612.35038&#125;,
   year    = &#123;2026&#125;
 &#125;</code></pre>
           </div>
