@@ -5767,10 +5767,10 @@ document.addEventListener('DOMContentLoaded',init);
     </header>
 
     <div class="report-kpi-grid" aria-label="Headline benchmark numbers">
-      <div class="report-kpi"><b>45</b><span>Reproducible simulated experiments across 8 disciplines</span></div>
-      <div class="report-kpi"><b>57.8%</b><span>Top agent complete success rate (GPT-6.3 Astra, 26/45)</span></div>
-      <div class="report-kpi"><b>20.0%</b><span>Operationally complete runs still missing a required observation (14/70)</span></div>
-      <div class="report-kpi"><b>26 &rarr; 29</b><span>Protocol coverage after pooling all eight agents</span></div>
+      <div class="report-kpi"><b>45</b><span>Reproducible experiments across 8 disciplines</span></div>
+      <div class="report-kpi"><b>57.8%</b><span>Top agent CSR (GPT-6.3 Astra, 26/45)</span></div>
+      <div class="report-kpi"><b>20.0%</b><span>Complete runs missing an observation (14/70)</span></div>
+      <div class="report-kpi"><b>26 &rarr; 29</b><span>Coverage after pooling all 8 agents</span></div>
     </div>
 
     <div class="report-layout">
@@ -5790,7 +5790,6 @@ document.addEventListener('DOMContentLoaded',init);
           <li><a class="is-sub" href="#/report?section=report-f3" data-report-target="report-f3">Wet-Lab Bottlenecks</a></li>
           <li><a class="is-sub" href="#/report?section=report-f4" data-report-target="report-f4">Agent Complementarity</a></li>
           <li><a class="is-sub" href="#/report?section=report-f5" data-report-target="report-f5">Dynamics &amp; Robots</a></li>
-          <li><a href="#/report?section=report-start" data-report-target="report-start">5. Get Started</a></li>
           <li><a href="#/report?section=report-cite" data-report-target="report-cite">Explore &amp; Cite</a></li>
 </ul>
       </aside>
@@ -5811,15 +5810,14 @@ document.addEventListener('DOMContentLoaded',init);
           <li><a class="is-sub" href="#/report?section=report-f3" data-report-target="report-f3">Wet-Lab Bottlenecks</a></li>
           <li><a class="is-sub" href="#/report?section=report-f4" data-report-target="report-f4">Agent Complementarity</a></li>
           <li><a class="is-sub" href="#/report?section=report-f5" data-report-target="report-f5">Dynamics &amp; Robots</a></li>
-          <li><a href="#/report?section=report-start" data-report-target="report-start">5. Get Started</a></li>
           <li><a href="#/report?section=report-cite" data-report-target="report-cite">Explore &amp; Cite</a></li>
 </ul>
         </details>
 
         <section class="report-section" data-report-section id="report-overview">
-          <figure class="report-figure" style="margin-top:0">
+          <figure class="report-figure">
             <div class="report-figure-frame"><img src="assets/report/teaser.jpg" alt="LabAtlas overview spanning 45 experiments, 8 disciplines, and 10 robotic platforms" loading="eager"></div>
-            <figcaption><strong>LabAtlas overview.</strong> Forty-five physics-grounded experiments spanning eight scientific disciplines, five robot configurations, and long-horizon protocols verified directly from simulator states.</figcaption>
+            <figcaption><strong>LabAtlas overview.</strong> Forty-five physics-grounded experiments spanning eight scientific disciplines, ten robotic platforms, and long-horizon protocols verified directly from simulator states.</figcaption>
           </figure>
           <p><strong>LabAtlas</strong> is a physics-grounded simulation benchmark that evaluates how reliably general-purpose coding agents execute prescribed scientific protocols&mdash;and whether their actions actually yield <strong>valid, physically verifiable experimental evidence</strong>.</p>
           <p>Across <strong>360 evaluation trials</strong> (8 frontier coding agents &times; 45 experiments), even the leading system completes only <strong>57.8%</strong> of protocols (26 of 45), and <strong>one in five</strong> trials meeting every applicable object-handling, apparatus-control, and sample-processing criterion still misses a required observation.</p>
@@ -5845,26 +5843,94 @@ document.addEventListener('DOMContentLoaded',init);
         <section class="report-section" data-report-section id="report-inside">
           <span class="report-kicker">Section 2</span>
           <h2>Inside LabAtlas</h2>
-          <figure class="report-figure">
-            <div class="report-figure-frame"><img src="assets/report/coverage.jpg" alt="Sunburst diagram showing LabAtlas coverage across 45 experiments, 8 disciplines, 3 modalities, 5 objectives, and 5 robot configurations" loading="lazy"></div>
-            <figcaption><strong>Scientific scope and experimental diversity.</strong> Concentric arches partition all 45 experiments across robot configuration, primary experimental modality, and primary scientific objective, surrounded by frozen initial workcells grouped by discipline.</figcaption>
-          </figure>
+
+          <div class="viz-card" aria-label="LabAtlas benchmark composition across 45 experiments">
+            <div class="viz-head">
+              <div>
+                <h4 class="viz-title">Benchmark Composition Across 45 Experiments</h4>
+                <p class="viz-subtitle">Each bar partitions all 45 experiments once by dimension (353 total verification criteria).</p>
+              </div>
+            </div>
+            <div class="viz-scope-list">
+              <div class="viz-scope-row">
+                <div class="viz-scope-meta"><strong>Experimental Modality</strong><span>n = 45</span></div>
+                <div class="viz-seg-bar">
+                  <div class="viz-seg c-teal-1" style="width:46.7%" title="Wet laboratory: 21 (46.7%)">21</div>
+                  <div class="viz-seg c-teal-2" style="width:40.0%" title="Physical apparatus: 18 (40.0%)">18</div>
+                  <div class="viz-seg c-teal-3" style="width:13.3%" title="Instrumental analysis: 6 (13.3%)">6</div>
+                </div>
+                <div class="viz-legend">
+                  <span class="viz-legend-item"><i class="viz-swatch c-teal-1"></i>Wet laboratory (21)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-teal-2"></i>Physical apparatus (18)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-teal-3"></i>Instrumental analysis (6)</span>
+                </div>
+              </div>
+
+              <div class="viz-scope-row">
+                <div class="viz-scope-meta"><strong>Scientific Objective</strong><span>n = 45</span></div>
+                <div class="viz-seg-bar">
+                  <div class="viz-seg c-plum-1" style="width:44.4%" title="Controlled comparison: 20">20</div>
+                  <div class="viz-seg c-plum-2" style="width:15.6%" title="Sample preparation: 7">7</div>
+                  <div class="viz-seg c-plum-3" style="width:13.3%" title="Law verification: 6">6</div>
+                  <div class="viz-seg c-plum-4" style="width:13.3%" title="Quantitative measurement: 6">6</div>
+                  <div class="viz-seg c-plum-5" style="width:13.3%" title="Phenomenon observation: 6">6</div>
+                </div>
+                <div class="viz-legend">
+                  <span class="viz-legend-item"><i class="viz-swatch c-plum-1"></i>Controlled comparison (20)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-plum-2"></i>Sample prep (7)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-plum-3"></i>Law verification (6)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-plum-4"></i>Quant. measurement (6)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-plum-5"></i>Observation (6)</span>
+                </div>
+              </div>
+
+              <div class="viz-scope-row">
+                <div class="viz-scope-meta"><strong>Robot Configuration</strong><span>10 platforms &rarr; 5 groups</span></div>
+                <div class="viz-seg-bar">
+                  <div class="viz-seg c-blue-1" style="width:37.8%" title="Two arms with grippers: 17">17</div>
+                  <div class="viz-seg c-blue-2" style="width:28.9%" title="Two arms with dexterous hands: 13">13</div>
+                  <div class="viz-seg c-blue-3" style="width:20.0%" title="One arm with gripper: 9">9</div>
+                  <div class="viz-seg c-blue-4" style="width:8.9%" title="One arm with dexterous hand: 4">4</div>
+                  <div class="viz-seg c-blue-5" style="width:4.4%" title="Mobile bimanual: 2">2</div>
+                </div>
+                <div class="viz-legend">
+                  <span class="viz-legend-item"><i class="viz-swatch c-blue-1"></i>Dual-arm gripper (17)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-blue-2"></i>Dual-arm dexterous (13)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-blue-3"></i>Single-arm gripper (9)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-blue-4"></i>Single-arm dexterous (4)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-blue-5"></i>Mobile bimanual (2)</span>
+                </div>
+              </div>
+
+              <div class="viz-scope-row">
+                <div class="viz-scope-meta"><strong>Scientific Discipline</strong><span>8 disciplines</span></div>
+                <div class="viz-seg-bar">
+                  <div class="viz-seg c-disc-1" style="width:15.6%" title="Mechanics &amp; waves: 7">7</div>
+                  <div class="viz-seg c-disc-2" style="width:13.3%" title="Fluid mechanics: 6">6</div>
+                  <div class="viz-seg c-disc-3" style="width:8.9%" title="Optics &amp; photometry: 4">4</div>
+                  <div class="viz-seg c-disc-4" style="width:8.9%" title="Electricity &amp; magnetism: 4">4</div>
+                  <div class="viz-seg c-disc-5" style="width:11.1%" title="Thermophysics &amp; phys. chem.: 5">5</div>
+                  <div class="viz-seg c-disc-6" style="width:13.3%" title="Analytical chemistry: 6">6</div>
+                  <div class="viz-seg c-disc-7" style="width:15.6%" title="Preparative chemistry: 7">7</div>
+                  <div class="viz-seg c-disc-8" style="width:13.3%" title="Experimental biology: 6">6</div>
+                </div>
+                <div class="viz-legend">
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-1"></i>Mechanics (7)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-2"></i>Fluid mech. (6)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-3"></i>Optics (4)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-4"></i>E&amp;M (4)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-5"></i>Thermophys. (5)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-6"></i>Analyt. chem. (6)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-7"></i>Prep. chem. (7)</span>
+                  <span class="viz-legend-item"><i class="viz-swatch c-disc-8"></i>Biology (6)</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div class="report-sub" data-report-section id="report-scale">
             <h3>Scale &amp; Taxonomy</h3>
-            <div class="report-table-wrap">
-              <table class="report-table">
-                <thead><tr><th>Dimension</th><th>Coverage</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Experiments</strong></td><td><strong>45</strong> reproducible protocols, each formalized as <code>E = (S0, &Pi;, C)</code></td></tr>
-                  <tr><td><strong>Evaluation Criteria</strong></td><td><strong>353</strong> intermediate &amp; final criteria (event, state, and duration predicates)</td></tr>
-                  <tr><td><strong>Disciplines</strong></td><td><strong>8</strong> &mdash; Mechanics &amp; waves, Fluid mechanics, Optics &amp; photometry, Electricity &amp; magnetism, Thermophysics &amp; physical chemistry, Analytical chemistry &amp; separation, Preparative &amp; reaction chemistry, Experimental biology</td></tr>
-                  <tr><td><strong>Robotic Platforms</strong></td><td><strong>10</strong> platforms across <strong>5</strong> configurations (single-arm gripper, dual-arm gripper, mobile bimanual, single-arm dexterous hand, dual-arm dexterous hand)</td></tr>
-                  <tr><td><strong>Experimental Modalities</strong></td><td><strong>21</strong> wet-laboratory &middot; <strong>18</strong> physical apparatus &middot; <strong>6</strong> instrumental analysis</td></tr>
-                  <tr><td><strong>Scientific Objectives</strong></td><td><strong>20</strong> controlled comparison &middot; <strong>7</strong> sample preparation &middot; <strong>6</strong> law verification &middot; <strong>6</strong> quantitative measurement &middot; <strong>6</strong> phenomenon observation</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p>Each experiment is formalized as <code>E = (S0, &Pi;, C)</code>: a frozen initial workcell state, a written experimental protocol and interaction interface, and a set of intermediate and final verification criteria combining event, state, and duration predicates. All 45 expert reference trajectories achieve full scores under oracle replay.</p>
           </div>
 
           <div class="report-sub" data-report-section id="report-loop">
@@ -5891,14 +5957,14 @@ document.addEventListener('DOMContentLoaded',init);
                 <p>A private verifier checks protocol compliance and experimental evidence directly from simulator states&mdash;never controller-reported outcomes.</p>
               </div>
             </div>
-            <p><strong>Standard budgets:</strong> 2 hours of charged wall-clock time (rendering time counts only when it overlaps an active model request), 1,600 images (1,500 fixed views + 100 free-camera views), a protocol-specific simulation-step cap, and up to 2 resets. All 45 expert trajectories achieve full scores under oracle replay.</p>
+            <p><strong>Standard budgets:</strong> 2 hours of charged wall-clock time (rendering time counts only when it overlaps an active model request), 1,600 images (1,500 fixed views + 100 free-camera views), a protocol-specific simulation-step cap, and up to 2 resets.</p>
           </div>
         </section>
 
         <section class="report-section" data-report-section id="report-leaderboard">
           <span class="report-kicker">Section 3</span>
           <h2>How Do Frontier Coding Agents Perform?</h2>
-          <p>We evaluated <strong>8 frontier coding agents</strong> (one trial per agent per experiment, <strong>360 trials</strong> total) at <strong>High</strong> reasoning effort using each model&rsquo;s corresponding coding harness. Results are reported using three complementary metrics: Complete Success Rate (<strong>CSR</strong>), Global Completion Rate (<strong>GCR</strong>, across 353 criteria), and Mean Completion Rate (<strong>MCR</strong>, averaged equally across 45 experiments).</p>
+          <p>We evaluated <strong>8 frontier coding agents</strong> (one trial per agent per experiment, <strong>360 trials</strong> total) at <strong>High</strong> reasoning effort using each model&rsquo;s corresponding coding harness. Results are reported using Complete Success Rate (<strong>CSR</strong>), Global Completion Rate (<strong>GCR</strong>, across 353 criteria), and Mean Completion Rate (<strong>MCR</strong>, averaged equally across 45 experiments).</p>
           <div class="report-table-wrap">
             <table class="report-table">
               <thead>
@@ -5972,7 +6038,7 @@ document.addEventListener('DOMContentLoaded',init);
           </div>
           <div class="report-callout">
             <span class="report-callout-label">Key Contrast</span>
-            <p>Running inside the exact same version of Codex, <strong>GPT-6.2 Astra</strong> and <strong>GPT-6.2 Sol</strong> achieve nearly identical GCR (46.7% vs. 45.0%), yet GPT-6.2 Astra completes <strong>more than twice as many</strong> full experiments (15 vs. 7). Explore full task-level scores on the <a href="#/leaderboard">Leaderboard</a> or inspect trajectories in <a href="#/runs">Agent Runs</a>.</p>
+            <p>Running inside the exact same version of Codex, <strong>GPT-6.2 Astra</strong> and <strong>GPT-6.2 Sol</strong> achieve nearly identical GCR (46.7% vs. 45.0%), yet GPT-6.2 Astra completes <strong>more than twice as many</strong> full experiments (15 vs. 7). Explore task-level scores on the <a href="#/leaderboard">Leaderboard</a> or inspect trajectories in <a href="#/runs">Agent Runs</a>.</p>
           </div>
         </section>
 
@@ -5982,36 +6048,91 @@ document.addEventListener('DOMContentLoaded',init);
 
           <div class="report-sub" data-report-section id="report-f1">
             <h3>4.1 The Execution&ndash;Evidence Gap Is Real and Persistent</h3>
-            <figure class="report-figure">
-              <div class="report-figure-frame"><img src="assets/report/operation_observation.png" alt="Observation capture rates conditioned on object-handling and apparatus-control outcomes" loading="lazy"></div>
-              <figcaption><strong>Operation versus observation outcomes.</strong> Across the 34 protocols (272 trials) requiring both physical operation and observation, trials meeting all handling and control criteria are far more likely to yield all required observations&mdash;yet nearly a third still fall short.</figcaption>
-            </figure>
-            <ul>
-              <li>Agents obtain all required observations in <strong>57 of 81 trials (70.4%)</strong> that meet every handling and control criterion, compared with only <strong>6 of 191 trials (3.1%)</strong> when an operational criterion is missed.</li>
-              <li>Still, <strong>24 of those 81 operationally correct trials (29.6%)</strong> lack at least one required observation.</li>
-              <li>Restricting further to the <strong>70 trials</strong> that also meet all applicable sample-processing criteria, <strong>14 (20.0% &mdash; one in five)</strong> still lack a required observation.</li>
-            </ul>
+            <div class="viz-card" aria-label="Observation capture conditioned on physical execution outcomes">
+              <div class="viz-head">
+                <div>
+                  <h4 class="viz-title">Observation Capture After Physical Execution</h4>
+                  <p class="viz-subtitle">Share of trials capturing all required observations across the 34 protocols (272 trials) requiring both operation and observation.</p>
+                </div>
+              </div>
+              <div class="viz-split-list">
+                <div class="viz-split-row">
+                  <div class="viz-split-label"><strong>Handling &amp; control missed</strong><span>n = 191 trials</span></div>
+                  <div class="viz-split-track">
+                    <div class="viz-split-seg ok" style="width:6%" title="All observations met: 6/191 (3.1%)"></div>
+                    <div class="viz-split-seg miss" style="width:94%">185 / 191 missing (96.9%)</div>
+                  </div>
+                </div>
+                <div class="viz-split-row">
+                  <div class="viz-split-label"><strong>All handling &amp; control met</strong><span>n = 81 trials</span></div>
+                  <div class="viz-split-track">
+                    <div class="viz-split-seg ok" style="width:70.4%">57 met (70.4%)</div>
+                    <div class="viz-split-seg miss" style="width:29.6%">24 miss (29.6%)</div>
+                  </div>
+                </div>
+                <div class="viz-split-row">
+                  <div class="viz-split-label"><strong>+ All applicable sample processing met</strong><span>n = 70 trials</span></div>
+                  <div class="viz-split-track">
+                    <div class="viz-split-seg ok" style="width:80.0%">56 met (80.0%)</div>
+                    <div class="viz-split-seg miss" style="width:20.0%">14 (20.0%)</div>
+                  </div>
+                </div>
+              </div>
+              <p class="viz-foot">Even in the strictest cohort meeting every applicable handling, control, and sample-processing criterion, <strong>14 of 70 trials (20.0%)</strong> still lack at least one required observation.</p>
+            </div>
           </div>
 
           <div class="report-sub" data-report-section id="report-f2">
             <h3>4.2 Identical Partial Scores Hide Divergent Scientific Validity</h3>
             <p>Across all 45 protocols, <strong>19 trials fall just one criterion short</strong> of completion&mdash;and <strong>11 of those 19 (57.9%)</strong> miss an observation rather than an operational step. Two <strong>GPT-6.2 Sol</strong> trials illustrate this contrast sharply:</p>
-            <div class="report-case-grid">
-              <div class="report-case-card">
-                <div class="report-case-head">
+            <div class="viz-case-grid">
+              <div class="viz-case-card">
+                <div class="viz-case-head">
                   <h4>005 &middot; Pendulum (8/9)</h4>
-                  <span class="report-badge fail">Measurement Unverified</span>
+                  <span class="report-badge fail">Unverified</span>
                 </div>
-                <div class="report-figure-frame"><img src="assets/report/case_pendulum.jpg" alt="Pendulum length and period case study comparing Opus 5.5 and GPT-6.2 Sol" loading="lazy"></div>
-                <p>At the longer length, GPT-6.2 Sol records <strong>10 same-direction crossings</strong>, spanning only <strong>9 periods</strong> instead of the required 10&mdash;leaving the longer period unverified under the prescribed timing rule.</p>
+                <div class="viz-steps-row" aria-label="9 criteria, step 9 missed">
+                  <span class="viz-step-chip ok">1</span><span class="viz-step-chip ok">2</span><span class="viz-step-chip ok">3</span><span class="viz-step-chip ok">4</span><span class="viz-step-chip ok">5</span><span class="viz-step-chip ok">6</span><span class="viz-step-chip ok">7</span><span class="viz-step-chip ok">8</span><span class="viz-step-chip miss">9</span>
+                </div>
+                <div class="viz-svg-box">
+                  <svg viewBox="0 0 320 92" role="img" aria-label="Pendulum crossings diagram showing 10 crossings spanning 9 periods instead of 10">
+                    <line x1="20" y1="42" x2="300" y2="42" stroke="currentColor" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+                    <text x="20" y="18" fill="currentColor" font-size="10" font-weight="700" opacity="0.72">SAME-DIRECTION CROSSINGS (500 mm)</text>
+                    <g fill="#0d9488">
+                      <circle cx="24" cy="42" r="5"/><circle cx="51" cy="42" r="5"/><circle cx="78" cy="42" r="5"/><circle cx="105" cy="42" r="5"/><circle cx="132" cy="42" r="5"/>
+                      <circle cx="159" cy="42" r="5"/><circle cx="186" cy="42" r="5"/><circle cx="213" cy="42" r="5"/><circle cx="240" cy="42" r="5"/><circle cx="267" cy="42" r="5"/>
+                    </g>
+                    <circle cx="294" cy="42" r="5.5" fill="none" stroke="#d95d47" stroke-width="2" stroke-dasharray="3 2"/>
+                    <line x1="24" y1="58" x2="267" y2="58" stroke="#0d9488" stroke-width="2"/>
+                    <line x1="267" y1="58" x2="294" y2="58" stroke="#d95d47" stroke-width="2" stroke-dasharray="3 2"/>
+                    <text x="145" y="76" text-anchor="middle" fill="#0d9488" font-size="10" font-weight="700">10 crossings = 9 periods recorded</text>
+                    <text x="294" y="76" text-anchor="middle" fill="#d95d47" font-size="9.5" font-weight="700">#11</text>
+                  </svg>
+                </div>
+                <p>The first crossing starts the clock, so <strong>10 same-direction crossings</strong> span only <strong>9 periods</strong> instead of the required 10&mdash;leaving the longer period unverified.</p>
               </div>
-              <div class="report-case-card">
-                <div class="report-case-head">
+
+              <div class="viz-case-card">
+                <div class="viz-case-head">
                   <h4>032 &middot; UV&ndash;Vis (8/9)</h4>
                   <span class="report-badge pass">Estimate Intact</span>
                 </div>
-                <div class="report-figure-frame"><img src="assets/report/case_uvvis.jpg" alt="UV-Vis spectrophotometry case study showing cuvette return placement error" loading="lazy"></div>
-                <p>Final cuvette-return error is <strong>0.692&nbsp;mm</strong> versus a <strong>0.650&nbsp;mm</strong> tolerance (+0.042&nbsp;mm). Both absorbance readings (0.280, 0.210) and the <strong>15.0&nbsp;mg/L</strong> concentration estimate remain completely intact.</p>
+                <div class="viz-steps-row" aria-label="9 criteria, step 9 missed">
+                  <span class="viz-step-chip ok">1</span><span class="viz-step-chip ok">2</span><span class="viz-step-chip ok">3</span><span class="viz-step-chip ok">4</span><span class="viz-step-chip ok">5</span><span class="viz-step-chip ok">6</span><span class="viz-step-chip ok">7</span><span class="viz-step-chip ok">8</span><span class="viz-step-chip miss">9</span>
+                </div>
+                <div class="viz-svg-box">
+                  <svg viewBox="0 0 320 92" role="img" aria-label="UV-Vis final cuvette return offset gauge showing 0.692 mm versus 0.650 mm tolerance">
+                    <text x="20" y="18" fill="currentColor" font-size="10" font-weight="700" opacity="0.72">FINAL CUVETTE-RETURN OFFSET (mm)</text>
+                    <rect x="20" y="34" width="218" height="16" rx="8" fill="#0d9488" fill-opacity="0.22"/>
+                    <rect x="238" y="34" width="62" height="16" rx="8" fill="#d95d47" fill-opacity="0.24"/>
+                    <line x1="238" y1="26" x2="238" y2="58" stroke="#0d9488" stroke-width="2" stroke-dasharray="3 2"/>
+                    <circle cx="256" cy="42" r="6" fill="#d95d47"/>
+                    <text x="238" y="74" text-anchor="middle" fill="#0d9488" font-size="9.5" font-weight="700">Limit 0.650</text>
+                    <text x="280" y="29" text-anchor="middle" fill="#d95d47" font-size="9.5" font-weight="700">0.692</text>
+                    <text x="115" y="74" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.7">S2: 0.280 A &middot; U: 0.210 A &rarr; 15.0 mg/L</text>
+                  </svg>
+                </div>
+                <p>Final placement misses the <strong>0.650&nbsp;mm</strong> tolerance by just <strong>0.042&nbsp;mm</strong>&mdash;after both absorbance readings and the <strong>15.0&nbsp;mg/L</strong> estimate are already valid.</p>
               </div>
             </div>
           </div>
@@ -6029,55 +6150,74 @@ document.addEventListener('DOMContentLoaded',init);
 
           <div class="report-sub" data-report-section id="report-f4">
             <h3>4.4 Pooling Eight Agents Barely Moves the Needle</h3>
-            <figure class="report-figure">
-              <div class="report-figure-frame"><img src="assets/report/experiment_overlap.png" alt="Overlap of completed experiments and minimal covering set across eight agents" loading="lazy"></div>
-              <figcaption><strong>Cross-agent overlap and minimal covering set.</strong> GPT-6.3 Astra completes 26 protocols alone; pooling all eight agents reaches only 29.</figcaption>
-            </figure>
-            <ul>
-              <li><strong>Low complementarity:</strong> Pooling independent trials from all eight agents raises total coverage only from <strong>26 to 29</strong> protocols (+3, 64.4%).</li>
-              <li>Across the <strong>16 uncompleted protocols</strong>, the best single trial already covers every criterion met by any agent in <strong>14 of 16</strong> experiments.</li>
-              <li>Just three agents (<strong>GPT-6.3 Astra</strong>, <strong>GPT-6.2 Astra</strong>, and <strong>Opus 5.5</strong>) cover all 29 completed protocols. At the criterion level, GPT-6.3 Astra alone accounts for <strong>63 of 72</strong> uniquely satisfied criteria.</li>
-            </ul>
+            <div class="viz-card" aria-label="Cross-agent overlap and minimal covering set across 45 experiments">
+              <div class="viz-head">
+                <div>
+                  <h4 class="viz-title">Minimal Covering Set &amp; 45-Experiment Status Map</h4>
+                  <p class="viz-subtitle">Pooling independent trials across all eight agents adds only three completed protocols beyond GPT-6.3 Astra alone.</p>
+                </div>
+              </div>
+              <div class="viz-overlap-grid">
+                <div class="viz-ladder">
+                  <div class="viz-ladder-row">
+                    <div class="viz-ladder-meta"><strong>GPT-6.3 Astra alone</strong><span>26 / 45 (57.8%)</span></div>
+                    <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div></div>
+                  </div>
+                  <div class="viz-ladder-row">
+                    <div class="viz-ladder-meta"><strong>+ Opus 5.5</strong><span>27 / 45 (60.0%)</span></div>
+                    <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:2.2%"></div></div>
+                  </div>
+                  <div class="viz-ladder-row">
+                    <div class="viz-ladder-meta"><strong>+ GPT-6.2 Astra</strong><span>28 / 45 (62.2%)</span></div>
+                    <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:4.4%"></div></div>
+                  </div>
+                  <div class="viz-ladder-row">
+                    <div class="viz-ladder-meta"><strong>+ Both (3 agents)</strong><span>29 / 45 (64.4%)</span></div>
+                    <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:6.6%"></div></div>
+                  </div>
+                  <div class="viz-ladder-row">
+                    <div class="viz-ladder-meta"><strong>All 8 agents pooled</strong><span>29 / 45 (64.4%)</span></div>
+                    <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:6.6%"></div></div>
+                  </div>
+                </div>
+                <div class="viz-tile-wrap">
+                  <div class="viz-tile-grid" aria-label="45 experiment tiles"><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile add" title="Additional success (GPT-6.2 Astra / Opus 5.5 / Gemini 4 Carbon)"></div><div class="viz-tile add" title="Additional success (GPT-6.2 Astra / Opus 5.5 / Gemini 4 Carbon)"></div><div class="viz-tile add" title="Additional success (GPT-6.2 Astra / Opus 5.5 / Gemini 4 Carbon)"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div></div>
+                  <div class="viz-legend">
+                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#0b72b5"></i>GPT-6.3 Astra (26)</span>
+                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#0d9488"></i>Others only (3)</span>
+                    <span class="viz-legend-item"><i class="viz-swatch" style="background:transparent;border:1px dashed var(--strong-line)"></i>Uncompleted (16)</span>
+                  </div>
+                </div>
+              </div>
+              <p class="viz-foot">In <strong>14 of the 16</strong> uncompleted protocols, the best single trial already covers every criterion met by any agent. At the criterion level, GPT-6.3 Astra accounts for <strong>63 of 72</strong> uniquely satisfied criteria.</p>
+            </div>
           </div>
 
           <div class="report-sub" data-report-section id="report-f5">
             <h3>4.5 Execution Dynamics &amp; Robot Configurations</h3>
-            <figure class="report-figure">
-              <div class="report-figure-frame"><img src="assets/report/robot_comparison.png" alt="Agent performance across single-arm and dual-arm dexterous-hand and gripper configurations" loading="lazy"></div>
-              <figcaption><strong>Performance across robot configurations.</strong> All eight agents record lower MCR on dual-arm (<em>n</em>&nbsp;=&nbsp;13) than on single-arm (<em>n</em>&nbsp;=&nbsp;4) dexterous-hand protocols; task composition also differs across groups.</figcaption>
-            </figure>
+            <div class="viz-card" aria-label="Interactive performance comparison across robot configurations">
+              <div class="viz-head">
+                <div>
+                  <h4 class="viz-title">Single-Arm vs. Dual-Arm Performance</h4>
+                  <p class="viz-subtitle">Toggle between Mean Completion Rate (MCR) and Complete Success Rate (CSR). Numbers on the right show dual &minus; single difference.</p>
+                </div>
+                <div class="viz-toggle" role="group" aria-label="Metric toggle">
+                  <button type="button" class="is-active" data-robot-metric="mcr" aria-pressed="true">MCR (%)</button>
+                  <button type="button" data-robot-metric="csr" aria-pressed="false">CSR (%)</button>
+                </div>
+              </div>
+              <div class="viz-robots-grid" id="vizRobotsGrid"></div>
+              <div class="viz-legend" style="margin-top:14px">
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#3b82f6"></i>1-arm</span>
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#0f766e"></i>2-arm (includes 2 mobile bimanual gripper tasks)</span>
+              </div>
+              <p class="viz-foot">All eight agents record lower MCR on dual-arm (<em>n</em>&nbsp;=&nbsp;13) than single-arm (<em>n</em>&nbsp;=&nbsp;4) dexterous-hand protocols. Because robot configurations are matched to protocol demands rather than randomized, these comparisons cannot separate embodiment complexity from task composition.</p>
+            </div>
             <ul>
               <li><strong>Most failures are not timeouts:</strong> <strong>236 of 291 incomplete trials (81.1%)</strong> end before reaching the 2-hour clock or simulation-step limit (54 time out; 1 hits the step cap).</li>
               <li><strong>Timeout clustering:</strong> The two Gemini configurations (<strong>Gemini 4 Carbon</strong> and <strong>Gemini 4 Neon</strong>) account for <strong>39 of 54 timeouts</strong> (23 and 16), generate more output tokens per trial than the leading agent (medians <strong>248.8k</strong> and <strong>205.1k</strong> vs. <strong>19.0k</strong> for GPT-6.3 Astra), and request fewer images (<strong>158</strong> and <strong>151</strong> vs. <strong>300&ndash;458</strong> for GPT models). Because these comparisons span different models and harnesses, they cannot isolate the causal effect of deliberation time on visual inspection.</li>
-              <li><strong>Dexterous hands:</strong> All eight agents have lower MCR on dual-arm (<em>n</em>&nbsp;=&nbsp;13) than on single-arm (<em>n</em>&nbsp;=&nbsp;4) dexterous-hand protocols. Since robot configurations are matched to protocol demands rather than randomized, these comparisons cannot separate embodiment complexity from task composition.</li>
             </ul>
           </div>
-        </section>
-
-        <section class="report-section" data-report-section id="report-start">
-          <span class="report-kicker">Section 5</span>
-          <h2>Open Source &amp; Get Started</h2>
-          <p>LabAtlas ships with 45 standardized Harbor tasks, frozen NVIDIA Isaac Sim 6.2 workcells, verified expert replay trajectories, and full agent execution traces.</p>
-          <div class="report-code-block">
-            <div class="report-code-head">
-              <span>Quick Start (Bash)</span>
-              <button class="report-copy-btn" data-copy-target="reportQuickStartCode" type="button">Copy</button>
-            </div>
-            <pre><code id="reportQuickStartCode"># 1. Clone repo and download frozen scenes + expert trajectories into ./data
-git clone https://github.com/CSU-JPG/LabAtlas.git &amp;&amp; cd LabAtlas
-python3 -c "from huggingface_hub import snapshot_download; snapshot_download('CSU-JPG/LabAtlas', repo_type='dataset', local_dir='data')"
-
-# 2. Install pinned Harbor + labatlas CLI, build Docker images, stage assets
-python3.12 -m venv .tools/harbor-0.23.0/venv &amp;&amp; source .tools/harbor-0.23.0/venv/bin/activate
-python -m pip install 'harbor==0.23.0' &amp;&amp; python -m pip install --no-deps -e .
-./docker/fetch_deps.sh &amp;&amp; ./docker/build.sh &amp;&amp; ./docker/preflight.sh run-egress
-python scripts/prepare_assets.py data
-
-# 3. Verify your setup with an expert Oracle replay (no API key required)
-export LABATLAS_GPU_DEVICE='nvidia.com/gpu=0' LABATLAS_ACCEPT_ISAAC_EULA=Y
-labatlas run -t 003 -a oracle</code></pre>
-          </div>
-          <p>See the full <a href="https://github.com/CSU-JPG/LabAtlas/blob/main/docs/setup.md" rel="noopener noreferrer" target="_blank">Setup Guide</a> for NGC login, offline <code>docker load</code> transfer, Codex API/subscription configuration, custom <code>RobotClient</code> agents, and troubleshooting.</p>
         </section>
 
         <section class="report-section" data-report-section id="report-cite">
@@ -6099,6 +6239,8 @@ labatlas run -t 003 -a oracle</code></pre>
           </div>
         </section>
       </article>
+
+      <div class="report-toc-spacer" aria-hidden="true"></div>
     </div>
   </div>
 </section>
