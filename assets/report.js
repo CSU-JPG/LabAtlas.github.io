@@ -372,11 +372,25 @@
             btn.classList.remove('is-copied');
           }, 1600);
         } catch {
-          const range = document.createRange();
-          range.selectNodeContents(target);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.pointerEvents = 'none';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            const orig = btn.textContent;
+            btn.textContent = getI18n().copied;
+            btn.classList.add('is-copied');
+            setTimeout(() => {
+              btn.textContent = orig;
+              btn.classList.remove('is-copied');
+            }, 1600);
+          } catch {}
+          document.body.removeChild(ta);
         }
       });
     });

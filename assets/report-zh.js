@@ -657,19 +657,19 @@
           <div class="report-chapter-head">
             <h2>探索与引用</h2>
           </div>
-          <div class="report-institutions">
-            本研究由<strong>中南大学</strong>、<strong>华盛顿大学</strong>、<strong>慕尼黑大学</strong>、<strong>鹏城实验室</strong>、<strong>新加坡-麻省理工学院研究与技术联盟（SMART）</strong>及<strong>新加坡国立大学</strong>联合构建。
-          </div>
           <div class="report-code-block">
             <div class="report-code-head">
               <span>BibTeX</span>
               <button class="report-copy-btn" data-copy-target="reportBibtex" type="button">复制</button>
             </div>
-            <pre><code id="reportBibtex">@article&#123;fu2026labatlas,
-  title   = &#123;Measuring progress in embodied &#123;AI&#125; for autonomous scientific experimentation&#125;,
-  author  = &#123;Fu, Yuming and Luo, Yiming and Zeng, Lirong and Tang, Jiahao and Chen, Feifei and Ye, Yixuan and Li, Linjie and Yang, Bai and Han, Haochen and Xin, Wenci and Tian, Xuehao and Wu, Weijia and Wang, Alex Jinpeng&#125;,
-  journal = &#123;arXiv preprint arXiv:2612.35038&#125;,
-  year    = &#123;2026&#125;
+            <pre><code id="reportBibtex">@misc&#123;fu2026measuringprogressembodiedai,
+  title         = &#123;Measuring progress in embodied &#123;AI&#125; for autonomous scientific experimentation&#125;,
+  author        = &#123;Yuming Fu and Yiming Luo and Lirong Zeng and Feifei Chen and Jiahao Tang and Yixuan Ye and Linjie Li and Yang Bai and Haochen Han and Wenci Xin and Xuehao Tian and Weijia Wu and Alex Jinpeng Wang&#125;,
+  year          = &#123;2026&#125;,
+  eprint        = &#123;2612.35038&#125;,
+  archivePrefix = &#123;arXiv&#125;,
+  primaryClass  = &#123;cs.RO&#125;,
+  url           = &#123;https://arxiv.org/abs/2612.35038&#125;
 &#125;</code></pre>
           </div>
         </section>
