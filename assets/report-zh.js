@@ -5,20 +5,20 @@
     '<div class="viz-tile open" title="8 个智能体均未完成"></div>'.repeat(16);
 
   const tocItems = `
-          <li><a href="#/report?lang=zh&section=report-motivation" data-report-target="report-motivation">01 研究动机</a></li>
-          <li><a href="#/report?lang=zh&section=report-design" data-report-target="report-design">02 基准设计</a></li>
+          <li><a href="#/report?lang=zh&section=report-motivation" data-report-target="report-motivation">研究动机</a></li>
+          <li><a href="#/report?lang=zh&section=report-design" data-report-target="report-design">基准设计</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-apparatus" data-report-target="report-apparatus">实验装置与工作单元</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-protocol" data-report-target="report-protocol">评测协议与计分</a></li>
-          <li><a href="#/report?lang=zh&section=report-results" data-report-target="report-results">03 核心结果</a></li>
+          <li><a href="#/report?lang=zh&section=report-results" data-report-target="report-results">核心结果</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-partial" data-report-target="report-partial">部分完成与完整成功</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-modalities" data-report-target="report-modalities">模态与科学目标</a></li>
-          <li><a href="#/report?lang=zh&section=report-findings" data-report-target="report-findings">04 关键发现</a></li>
+          <li><a href="#/report?lang=zh&section=report-findings" data-report-target="report-findings">关键发现</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-f1" data-report-target="report-f1">发现 1 &middot; 证据鸿沟</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-f2" data-report-target="report-f2">发现 2 &middot; 同分异质</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-f3" data-report-target="report-f3">发现 3 &middot; 阶段瓶颈</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-f4" data-report-target="report-f4">发现 4 &middot; 能力重叠</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-f5" data-report-target="report-f5">发现 5 &middot; 执行动态</a></li>
-          <li><a href="#/report?lang=zh&section=report-discussion" data-report-target="report-discussion">05 讨论与局限</a></li>
+          <li><a href="#/report?lang=zh&section=report-discussion" data-report-target="report-discussion">讨论与局限</a></li>
           <li><a href="#/report?lang=zh&section=report-cite" data-report-target="report-cite">探索与引用</a></li>`;
 
   const html = `
@@ -95,7 +95,6 @@
         <!-- ======================= 01 研究动机 ======================= -->
         <section class="report-section" data-report-section id="report-motivation">
           <div class="report-chapter-head">
-            <span class="report-chapter-num">01</span>
             <h2>研究动机</h2>
           </div>
           <p>当前人工智能推动科学发现主要沿着两条相对独立的路径演进。<strong>计算型 AI 科学家</strong>能够提出假设、编写数据分析代码并撰写论文手稿，但始终不曾触碰真实实验仪器；而<strong>自动化实验室（Self-Driving Labs）</strong>虽能将硬件执行与自适应规划结合，却仍高度依赖面向特定狭窄流程定制的专用仪器与软件系统。</p>
@@ -132,7 +131,6 @@
         <!-- ======================= 02 基准设计 ======================= -->
         <section class="report-section" data-report-section id="report-design">
           <div class="report-chapter-head">
-            <span class="report-chapter-num">02</span>
             <h2>基准设计</h2>
           </div>
           <p>LabAtlas 涵盖 <strong>45 项可复现的物理仿真实验</strong>，取材自权威科学文献（包括发表于 <em>Nature</em> 与 <em>Science</em> 的经典原理）、高校实验课程、教科书、<em>Journal of Chemical Education</em>、公开实验示范视频及仪器厂商操作手册。我们将每项原始流程转化为结构化协议，明确规定仪器初始状态、科学干预、受控变量及预期可观测现象——并将全部规划与机器人执行留给智能体独立完成。</p>
@@ -265,7 +263,6 @@
         <!-- ======================= 03 核心结果 ======================= -->
         <section class="report-section" data-report-section id="report-results">
           <div class="report-chapter-head">
-            <span class="report-chapter-num">03</span>
             <h2>前沿智能体评测结果</h2>
           </div>
           <p>我们在全部 45 项实验上评测了 <strong>8 个前沿编码智能体</strong>，每个智能体在每项实验上运行 1 次，共计 <strong>360 次评测</strong>。每个配置均将基础模型设置为 <strong>High</strong> 推理强度，并搭配对应的编码智能体框架（Harness）。跨模型家族的对比同时反映了基础模型与框架的组合表现；共用 Codex 的模型则提供了框架内受控对照。</p>
@@ -372,7 +369,6 @@
         <!-- ======================= 04 关键发现 ======================= -->
         <section class="report-section" data-report-section id="report-findings">
           <div class="report-chapter-head">
-            <span class="report-chapter-num">04</span>
             <h2>关键发现</h2>
           </div>
           <p>超越单一排行榜总分，我们将实证分析凝练为五项核心发现。每项发现均配以原生可视化图表及可展开的适用范围说明，严谨标注统计口径与混杂因素。</p>
@@ -508,7 +504,7 @@
                 <div class="viz-stage-row"><strong>状态观测</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:69.4%"></div></div><span class="viz-stage-val">69.4%</span></div>
                 <div class="viz-stage-row"><strong>前期准备</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:49.2%"></div></div><span class="viz-stage-val">49.2%</span></div>
               </div>
-              <p class="viz-foot">从绝对数量看，<strong>精细操作</strong>贡献了全部未满足标准的最大份额（<strong>1,881 条中的 880 条，占 46.8%</strong>）。在十类细分操作中，所有智能体失分率最高的均集中在<strong>定量加样与移液转移</strong>（28.6&ndash;100%）、<strong>混合与搅拌</strong>（33.3&ndash;100%）或两者兼有——而这正是第 03 节所述湿化学实验的核心环节。</p>
+              <p class="viz-foot">从绝对数量看，<strong>精细操作</strong>贡献了全部未满足标准的最大份额（<strong>1,881 条中的 880 条，占 46.8%</strong>）。在十类细分操作中，所有智能体失分率最高的均集中在<strong>定量加样与移液转移</strong>（28.6&ndash;100%）、<strong>混合与搅拌</strong>（33.3&ndash;100%）或两者兼有——而这正是前文结果部分所述湿化学实验的核心环节。</p>
             </div>
             <details class="report-scope">
               <summary>查看全部 16 项未完成协议（最佳单次 vs. 8 智能体合并）</summary>
@@ -644,7 +640,6 @@
         <!-- ======================= 05 讨论与局限 ======================= -->
         <section class="report-section" data-report-section id="report-discussion">
           <div class="report-chapter-head">
-            <span class="report-chapter-num">05</span>
             <h2>讨论与局限</h2>
           </div>
           <p>对八个前沿编码智能体在 LabAtlas 上的系统评测，为构建自主科学智能体指明了三项优先方向：</p>
@@ -660,7 +655,6 @@
         <!-- ======================= 探索与引用 ======================= -->
         <section class="report-section" data-report-section id="report-cite">
           <div class="report-chapter-head">
-            <span class="report-chapter-num">&nbsp;</span>
             <h2>探索与引用</h2>
           </div>
           <div class="report-institutions">
