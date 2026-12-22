@@ -78,7 +78,7 @@
 
 /* ---- Centered editorial hero (EFE-inspired clean typography, zero pill) ---- */
 .report-hero {
-  max-width: 820px;
+  max-width: 980px;
   margin: 0 auto 38px;
   text-align: center;
 }
@@ -113,12 +113,22 @@
 .report-title {
   margin: 0 auto 18px;
   font-family: var(--display, 'Manrope', var(--sans), sans-serif);
-  font-size: clamp(2.15rem, 4.1vw, 3.25rem);
+  font-size: clamp(1.72rem, 3.05vw, 2.62rem);
   font-weight: 800;
-  line-height: 1.09;
-  letter-spacing: -0.04em;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
   color: var(--graphite);
-  text-wrap: balance;
+  text-wrap: unset;
+}
+
+.report-title-line {
+  display: block;
+}
+
+@media (min-width: 860px) {
+  .report-title-line {
+    white-space: nowrap;
+  }
 }
 
 .report-title-sub {
@@ -1612,4 +1622,219 @@ body[data-theme="dark"] .viz-pair-fill.dual {
   .viz-card {
     padding: 18px 16px;
   }
+}
+
+/* ---- Single shared Light/Dark icon button (overrides index.html !important pill) ---- */
+.site-header .theme-toggle {
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  border: 1px solid var(--hairline) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--deep) !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+}
+
+.site-header .theme-toggle:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 8%, transparent) !important;
+}
+
+body[data-theme="dark"] .site-header .theme-toggle {
+  border-color: rgba(159, 162, 192, 0.28) !important;
+  color: #e6e8f2 !important;
+  background: transparent !important;
+}
+
+body[data-theme="dark"] .site-header .theme-toggle:hover {
+  border-color: rgba(165, 157, 255, 0.55) !important;
+  background: rgba(165, 157, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+.site-header .theme-toggle-track {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.site-header .theme-knob {
+  display: none !important;
+}
+
+.site-header .theme-toggle .theme-icon {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: 17px !important;
+  height: 17px !important;
+  color: currentColor !important;
+  transition: opacity 0.2s ease, transform 0.22s ease !important;
+}
+
+body:not([data-theme="dark"]) .site-header .theme-toggle .sun-icon {
+  opacity: 1 !important;
+  transform: scale(1) rotate(0deg) !important;
+}
+
+body:not([data-theme="dark"]) .site-header .theme-toggle .moon-icon {
+  opacity: 0 !important;
+  transform: scale(0.55) rotate(-25deg) !important;
+}
+
+body[data-theme="dark"] .site-header .theme-toggle .sun-icon {
+  opacity: 0 !important;
+  transform: scale(0.55) rotate(25deg) !important;
+}
+
+body[data-theme="dark"] .site-header .theme-toggle .moon-icon {
+  opacity: 1 !important;
+  transform: scale(1) rotate(0deg) !important;
+}
+
+/* ---- Report hero top bar & EN/ZH language switch ---- */
+.report-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.report-hero-top .report-eyebrow {
+  margin-bottom: 0;
+}
+
+.report-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgb(var(--shade) / 0.04);
+}
+
+.report-lang-btn {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.report-lang-btn:hover {
+  color: var(--deep);
+}
+
+.report-lang-btn.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+body[data-theme="dark"] .report-lang-btn.is-active {
+  color: #0b1120;
+}
+
+/* ---- Justified body prose inside Report article ---- */
+.report-article p,
+.report-article li {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  hyphens: auto;
+}
+
+/* Keep short cards, captions, formulas, and table cells left/center aligned */
+.report-article .viz-paradigm-card p,
+.report-article .report-step-card p,
+.report-article .viz-case-card p,
+.report-article .report-fig-caption,
+.report-article .viz-subtitle,
+.report-article .viz-foot,
+.report-article .report-table td,
+.report-article .report-table th,
+.report-article .report-formula,
+.report-article .report-callout p {
+  hyphens: none;
+}
+
+.report-article .viz-paradigm-card p,
+.report-article .report-step-card p,
+.report-article .viz-case-card p,
+.report-article .report-fig-caption,
+.report-article .viz-subtitle,
+.report-article .viz-foot,
+.report-article .report-table td,
+.report-article .report-table th {
+  text-align: left;
+}
+
+.report-article .report-table th.num,
+.report-article .report-table td.num {
+  text-align: right;
+}
+
+.report-article .report-formula {
+  text-align: center;
+}
+
+.report-article .report-institutions {
+  text-align: center;
+  hyphens: none;
+}
+
+.report-article .report-callout p {
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+/* ---- Chinese edition typography refinements ---- */
+#reportPage[data-report-lang="zh"] {
+  font-family: var(--sans, 'DM Sans'), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+#reportPage[data-report-lang="zh"] .report-title {
+  font-family: var(--display, 'Manrope'), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+  font-size: clamp(1.68rem, 3.0vw, 2.55rem);
+}
+
+#reportPage[data-report-lang="zh"] .report-title-sub {
+  font-size: clamp(1.02rem, 1.55vw, 1.28rem);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+#reportPage[data-report-lang="zh"] .report-article {
+  line-height: 1.88;
 }

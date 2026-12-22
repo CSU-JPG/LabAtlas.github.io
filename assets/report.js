@@ -2,13 +2,144 @@
   const page = document.getElementById('reportPage');
   if (!page) return;
 
-  const tocLinks = Array.from(page.querySelectorAll('[data-report-target]'));
-  const sections = Array.from(page.querySelectorAll('[data-report-section]'));
-  const progressBar = document.getElementById('reportProgressBar');
-  const mobileToc = page.querySelector('.report-toc-mobile');
+  // Snapshot hydrated [data-resource] links from initial DOM so swaps keep live URLs.
+  const resourceLinkMap = new Map();
+  page.querySelectorAll('[data-resource]').forEach((el) => {
+    const key = el.dataset.resource;
+    if (!key) return;
+    resourceLinkMap.set(key, {
+      href: el.getAttribute('href'),
+      target: el.getAttribute('target'),
+      rel: el.getAttribute('rel'),
+    });
+  });
 
-  let activeId = sections[0]?.id || '';
+  const enHtml = page.innerHTML;
+  const enI18n = {
+    copied: 'Copied',
+    heatmap: {
+      category: 'Category',
+      noAgent: 'No<br>agent',
+      groups: ['Experimental modality', 'Scientific objective'],
+      rows: {
+        'Physical apparatus': 'Physical apparatus',
+        'Wet laboratory': 'Wet laboratory',
+        'Instrumental analysis': 'Instrumental analysis',
+        'Controlled comparison': 'Controlled comparison',
+        'Law verification': 'Law verification',
+        'Phenomenon observation': 'Phenomenon observation',
+        'Quantitative meas.': 'Quantitative meas.',
+        'Sample preparation': 'Sample preparation',
+      },
+    },
+    resources: {
+      time: { unit: ' min', note: 'Median charged time per trial (2-hour limit = 120 min; excludes rendering outside active model requests).' },
+      tokens: { unit: 'k', note: 'Median output tokens per trial (thousands). Gemini 4 Neon covers completed model responses only.' },
+      frames: { unit: '', note: 'Median visual image frames requested per trial across fixed and free-camera views.' },
+    },
+    robots: {
+      dexTitle: 'Dexterous Hands',
+      dexMeta: '1-arm (n=4) vs 2-arm (n=13)',
+      gripTitle: 'Grippers',
+      gripMeta: '1-arm (n=9) vs 2-arm (n=19)',
+      singleTip: 'Single-arm',
+      dualTip: 'Dual-arm',
+    },
+  };
+
+  let currentLang = 'en';
+  let currentResMetric = 'time';
+  let currentRobotMetric = 'mcr';
+
+  let tocLinks = [];
+  let sections = [];
+  let progressBar = null;
+  let mobileToc = null;
+  let activeId = '';
   let ticking = false;
+  let vidObserver = null;
+  let showcaseVideos = [];
+
+  // Static datasets (identical across EN and ZH)
+  const showcaseIds = ['003', '012', '017', '018', '021', '026', '029', '027', '040'];
+
+  const heatmapGroups = [
+    {
+      rows: [
+        { name: 'Physical apparatus',     n: 18, vals: [12, 10, 4, 6, 5, 4, 0, 1], none: 4 },
+        { name: 'Wet laboratory',         n: 21, vals: [8, 3, 2, 0, 1, 2, 0, 0],   none: 12 },
+        { name: 'Instrumental analysis',  n: 6,  vals: [6, 2, 1, 1, 0, 1, 0, 0],   none: 0 },
+      ],
+    },
+    {
+      rows: [
+        { name: 'Controlled comparison',  n: 20, vals: [15, 7, 4, 4, 3, 3, 0, 0], none: 4 },
+        { name: 'Law verification',       n: 6,  vals: [4, 5, 2, 2, 2, 2, 0, 0],  none: 1 },
+        { name: 'Phenomenon observation', n: 6,  vals: [4, 1, 1, 1, 0, 2, 0, 1],  none: 2 },
+        { name: 'Quantitative meas.',     n: 6,  vals: [2, 2, 0, 0, 1, 0, 0, 0],  none: 3 },
+        { name: 'Sample preparation',     n: 7,  vals: [1, 0, 0, 0, 0, 0, 0, 0],  none: 6 },
+      ],
+    },
+  ];
+  const hmCols = ['GPT-6.3<br>Astra', 'GPT-6.2<br>Astra', 'GPT-6.2<br>Sol', 'Opus<br>5.5', 'Gemini 4<br>Carbon', 'Gemini 4<br>Neon', 'Kimi<br>3.1 Pro', 'DeepSeek<br>V4.1'];
+
+  const resData = [
+    { name: 'GPT-6.3 Astra',       time: 22.3,  tokens: 19.0,  frames: 300 },
+    { name: 'GPT-6.2 Astra',       time: 49.2,  tokens: 43.9,  frames: 323 },
+    { name: 'GPT-6.2 Sol',         time: 53.6,  tokens: 93.0,  frames: 458 },
+    { name: 'Opus 5.5',            time: 55.5,  tokens: 138.6, frames: 214 },
+    { name: 'DeepSeek V4.1 Flash', time: 72.7,  tokens: 247.0, frames: 221 },
+    { name: 'Kimi 3.1 Pro',        time: 88.7,  tokens: 53.0,  frames: 154 },
+    { name: 'Gemini 4 Neon',       time: 114.7, tokens: 205.1, frames: 151 },
+    { name: 'Gemini 4 Carbon',     time: 120.0, tokens: 248.8, frames: 158 },
+  ];
+  const resMax = { time: 125, tokens: 265, frames: 480 };
+
+  const robotData = [
+    { name: 'GPT-6.3 Astra',       dex1: { mcr: 89.1, csr: 75.0 }, dex2: { mcr: 78.4, csr: 61.5 }, grip1: { mcr: 79.9, csr: 66.7 }, grip2: { mcr: 71.7, csr: 47.4 } },
+    { name: 'GPT-6.2 Astra',       dex1: { mcr: 75.0, csr: 75.0 }, dex2: { mcr: 49.3, csr: 30.8 }, grip1: { mcr: 42.1, csr: 11.1 }, grip2: { mcr: 58.1, csr: 36.8 } },
+    { name: 'GPT-6.2 Sol',         dex1: { mcr: 58.3, csr: 25.0 }, dex2: { mcr: 35.0, csr: 0.0  }, grip1: { mcr: 48.0, csr: 11.1 }, grip2: { mcr: 57.8, csr: 26.3 } },
+    { name: 'Opus 5.5',            dex1: { mcr: 54.2, csr: 50.0 }, dex2: { mcr: 35.9, csr: 7.7  }, grip1: { mcr: 42.6, csr: 11.1 }, grip2: { mcr: 26.7, csr: 15.8 } },
+    { name: 'Gemini 4 Neon',       dex1: { mcr: 54.2, csr: 25.0 }, dex2: { mcr: 32.7, csr: 15.4 }, grip1: { mcr: 35.2, csr: 11.1 }, grip2: { mcr: 27.8, csr: 15.8 } },
+    { name: 'Gemini 4 Carbon',     dex1: { mcr: 41.7, csr: 25.0 }, dex2: { mcr: 22.4, csr: 15.4 }, grip1: { mcr: 21.7, csr: 0.0  }, grip2: { mcr: 29.0, csr: 15.8 } },
+    { name: 'DeepSeek V4.1 Flash', dex1: { mcr: 50.0, csr: 25.0 }, dex2: { mcr: 11.4, csr: 0.0  }, grip1: { mcr: 5.3,  csr: 0.0  }, grip2: { mcr: 13.0, csr: 0.0  } },
+    { name: 'Kimi 3.1 Pro',        dex1: { mcr: 12.5, csr: 0.0  }, dex2: { mcr: 10.8, csr: 0.0  }, grip1: { mcr: 5.0,  csr: 0.0  }, grip2: { mcr: 6.1,  csr: 0.0  } },
+  ];
+
+  function getI18n() {
+    if (currentLang === 'zh' && window.LABATLAS_REPORT_ZH && window.LABATLAS_REPORT_ZH.i18n) {
+      return window.LABATLAS_REPORT_ZH.i18n;
+    }
+    return enI18n;
+  }
+
+  function buildHash(sectionId) {
+    const params = new URLSearchParams();
+    if (currentLang === 'zh') params.set('lang', 'zh');
+    if (sectionId) params.set('section', sectionId);
+    const qs = params.toString();
+    return qs ? `#/report?${qs}` : '#/report';
+  }
+
+  function applyHydratedResourceLinks() {
+    // Refresh snapshot in case configureResourceLinks() updated any link after our initial read.
+    const cfg = window.LAB_CONFIG || {};
+    page.querySelectorAll('[data-resource]').forEach((el) => {
+      const key = el.dataset.resource;
+      const cfgDest = cfg[key + 'Url'];
+      if (typeof cfgDest === 'string' && /^https:\/\//i.test(cfgDest)) {
+        el.href = cfgDest;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        return;
+      }
+      const saved = resourceLinkMap.get(key);
+      if (!saved) return;
+      if (saved.href) el.setAttribute('href', saved.href);
+      if (saved.target) el.setAttribute('target', saved.target);
+      if (saved.rel) el.setAttribute('rel', saved.rel);
+    });
+  }
 
   function setActive(id) {
     if (!id) return;
@@ -49,87 +180,12 @@
     target.scrollIntoView({ behavior, block: 'start' });
     setActive(id);
     if (mobileToc && mobileToc.open) mobileToc.open = false;
-    const nextHash = `#/report?section=${encodeURIComponent(id)}`;
+    const nextHash = buildHash(id);
     if (location.hash !== nextHash) {
       history.replaceState(null, '', nextHash);
     }
   }
 
-  for (const link of tocLinks) {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const id = link.dataset.reportTarget;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      scrollToSection(id, reduce ? 'instant' : 'smooth');
-    });
-  }
-
-  window.addEventListener('scroll', () => {
-    if (page.hidden || ticking) return;
-    ticking = true;
-    requestAnimationFrame(updateScrollState);
-  }, { passive: true });
-
-  window.addEventListener('resize', () => {
-    if (!page.hidden) updateScrollState();
-  }, { passive: true });
-
-  // Copy buttons
-  page.querySelectorAll('[data-copy-target]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const target = document.getElementById(btn.dataset.copyTarget);
-      if (!target) return;
-      const text = target.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied';
-        btn.classList.add('is-copied');
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.classList.remove('is-copied');
-        }, 1600);
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(target);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }
-    });
-  });
-
-  // ---- Figure 1: 3x3 Live Expert Showcase Grid (from window.LAB_TASKS) ----
-  const showcaseMount = document.getElementById('reportShowcaseGrid');
-  const showcaseIds = ['003', '012', '017', '018', '021', '026', '029', '027', '040'];
-  const showcaseVideos = [];
-
-  function initShowcase() {
-    if (!showcaseMount || !Array.isArray(window.LAB_TASKS)) return;
-    const byAtlas = new Map(window.LAB_TASKS.map((t) => [String(t.atlasId || ''), t]));
-    const cards = showcaseIds.map((aid) => {
-      const t = byAtlas.get(aid);
-      if (!t) return '';
-      const poster = t.demoPoster || '';
-      const video = t.demoVideo || '';
-      return `
-        <a class="report-vid-card" href="#/tasks?task=${encodeURIComponent(t.id)}">
-          <div class="report-vid-media">
-            <video muted loop playsinline preload="none" data-src="${video}" poster="${poster}"></video>
-          </div>
-          <div class="report-vid-caption">
-            <strong>${t.title}</strong>
-            <span>${t.discipline} · ${t.robotModel || ''}</span>
-          </div>
-        </a>`;
-    }).join('');
-    showcaseMount.innerHTML = cards;
-    showcaseVideos.length = 0;
-    showcaseVideos.push(...showcaseMount.querySelectorAll('video'));
-    observeShowcaseVideos();
-  }
-
-  let vidObserver = null;
   function pauseAllShowcase() {
     for (const v of showcaseVideos) {
       v.pause();
@@ -159,85 +215,70 @@
     for (const v of showcaseVideos) vidObserver.observe(v);
   }
 
-  new MutationObserver(() => {
-    if (page.hidden) pauseAllShowcase();
-  }).observe(page, { attributes: true, attributeFilter: ['hidden'] });
-
-  // ---- Figure 4: Modality & Objective Heatmap (exact paper Table 2) ----
-  const heatmapMount = document.getElementById('vizHeatmap');
-  const heatmapGroups = [
-    {
-      label: 'Experimental modality',
-      rows: [
-        { name: 'Physical apparatus',     n: 18, vals: [12, 10, 4, 6, 5, 4, 0, 1], none: 4 },
-        { name: 'Wet laboratory',         n: 21, vals: [8, 3, 2, 0, 1, 2, 0, 0],   none: 12 },
-        { name: 'Instrumental analysis',  n: 6,  vals: [6, 2, 1, 1, 0, 1, 0, 0],   none: 0 },
-      ],
-    },
-    {
-      label: 'Scientific objective',
-      rows: [
-        { name: 'Controlled comparison',  n: 20, vals: [15, 7, 4, 4, 3, 3, 0, 0], none: 4 },
-        { name: 'Law verification',       n: 6,  vals: [4, 5, 2, 2, 2, 2, 0, 0],  none: 1 },
-        { name: 'Phenomenon observation', n: 6,  vals: [4, 1, 1, 1, 0, 2, 0, 1],  none: 2 },
-        { name: 'Quantitative meas.',     n: 6,  vals: [2, 2, 0, 0, 1, 0, 0, 0],  none: 3 },
-        { name: 'Sample preparation',     n: 7,  vals: [1, 0, 0, 0, 0, 0, 0, 0],  none: 6 },
-      ],
-    },
-  ];
-  const hmCols = ['GPT-6.3<br>Astra', 'GPT-6.2<br>Astra', 'GPT-6.2<br>Sol', 'Opus<br>5.5', 'Gemini 4<br>Carbon', 'Gemini 4<br>Neon', 'Kimi<br>3.1 Pro', 'DeepSeek<br>V4.1'];
+  function initShowcase() {
+    const showcaseMount = document.getElementById('reportShowcaseGrid');
+    if (!showcaseMount || !Array.isArray(window.LAB_TASKS)) return;
+    const byAtlas = new Map(window.LAB_TASKS.map((t) => [String(t.atlasId || ''), t]));
+    const cards = showcaseIds.map((aid) => {
+      const t = byAtlas.get(aid);
+      if (!t) return '';
+      const poster = t.demoPoster || '';
+      const video = t.demoVideo || '';
+      return `
+        <a class="report-vid-card" href="#/tasks?task=${encodeURIComponent(t.id)}">
+          <div class="report-vid-media">
+            <video muted loop playsinline preload="none" data-src="${video}" poster="${poster}"></video>
+          </div>
+          <div class="report-vid-caption">
+            <strong>${t.title}</strong>
+            <span>${t.discipline} · ${t.robotModel || ''}</span>
+          </div>
+        </a>`;
+    }).join('');
+    showcaseMount.innerHTML = cards;
+    showcaseVideos = Array.from(showcaseMount.querySelectorAll('video'));
+    observeShowcaseVideos();
+  }
 
   function renderHeatmap() {
+    const heatmapMount = document.getElementById('vizHeatmap');
     if (!heatmapMount) return;
-    const header = `<thead><tr><th class="row-label">Category</th><th>n</th>${hmCols.map((c) => `<th>${c}</th>`).join('')}<th>No<br>agent</th></tr></thead>`;
-    const body = heatmapGroups.map((g) => {
-      const gRow = `<tr class="group-row"><td colspan="11">${g.label}</td></tr>`;
+    const t = getI18n().heatmap;
+    const header = `<thead><tr><th class="row-label">${t.category}</th><th>n</th>${hmCols.map((c) => `<th>${c}</th>`).join('')}<th>${t.noAgent}</th></tr></thead>`;
+    const body = heatmapGroups.map((g, gi) => {
+      const gRow = `<tr class="group-row"><td colspan="11">${t.groups[gi]}</td></tr>`;
       const rows = g.rows.map((r) => {
+        const displayName = t.rows[r.name] || r.name;
         const cells = r.vals.map((v) => {
           const frac = v / r.n;
           const alpha = v === 0 ? 0.04 : (0.12 + frac * 0.78).toFixed(2);
           const color = frac >= 0.58 ? '#ffffff' : 'var(--deep)';
-          return `<td class="hm-cell" style="background:rgba(13,148,136,${alpha});color:${color}" title="${r.name}: ${v}/${r.n} (${(frac * 100).toFixed(1)}%)">${v}</td>`;
+          return `<td class="hm-cell" style="background:rgba(13,148,136,${alpha});color:${color}" title="${displayName}: ${v}/${r.n} (${(frac * 100).toFixed(1)}%)">${v}</td>`;
         }).join('');
-        return `<tr><td class="name-cell">${r.name}</td><td class="n-cell">${r.n}</td>${cells}<td class="hm-none">${r.none}</td></tr>`;
+        return `<tr><td class="name-cell">${displayName}</td><td class="n-cell">${r.n}</td>${cells}<td class="hm-none">${r.none}</td></tr>`;
       }).join('');
       return gRow + rows;
     }).join('');
     heatmapMount.innerHTML = `<table class="viz-heatmap-table">${header}<tbody>${body}</tbody></table>`;
   }
 
-  // ---- Finding 5a: Interactive Resource Accounting Chart (exact paper Table D.7) ----
-  const resData = [
-    { name: 'GPT-6.3 Astra',       time: 22.3,  tokens: 19.0,  frames: 300, cls: 'good' },
-    { name: 'GPT-6.2 Astra',       time: 49.2,  tokens: 43.9,  frames: 323, cls: '' },
-    { name: 'GPT-6.2 Sol',         time: 53.6,  tokens: 93.0,  frames: 458, cls: 'good' },
-    { name: 'Opus 5.5',            time: 55.5,  tokens: 138.6, frames: 214, cls: '' },
-    { name: 'DeepSeek V4.1 Flash', time: 72.7,  tokens: 247.0, frames: 221, cls: '' },
-    { name: 'Kimi 3.1 Pro',        time: 88.7,  tokens: 53.0,  frames: 154, cls: '' },
-    { name: 'Gemini 4 Neon',       time: 114.7, tokens: 205.1, frames: 151, cls: 'warn' },
-    { name: 'Gemini 4 Carbon',     time: 120.0, tokens: 248.8, frames: 158, cls: 'warn' },
-  ];
-  const resMeta = {
-    time:   { max: 125, unit: ' min', note: 'Median charged time per trial (2-hour limit = 120 min; excludes rendering outside active model requests).' },
-    tokens: { max: 265, unit: 'k',    note: 'Median output tokens per trial (thousands). Gemini 4 Neon covers completed model responses only.' },
-    frames: { max: 480, unit: '',     note: 'Median visual image frames requested per trial across fixed and free-camera views.' },
-  };
-  const resMount = document.getElementById('vizResourcesChart');
-  const resNote = document.getElementById('vizResourcesFoot');
-  const resBtns = Array.from(page.querySelectorAll('[data-res-metric]'));
-
-  function renderResources(metric = 'time') {
+  function renderResources(metric = currentResMetric) {
+    currentResMetric = metric;
+    const resMount = document.getElementById('vizResourcesChart');
+    const resNote = document.getElementById('vizResourcesFoot');
+    const resBtns = Array.from(page.querySelectorAll('[data-res-metric]'));
     if (!resMount) return;
-    const cfg = resMeta[metric];
+    const cfg = getI18n().resources[metric];
+    const maxVal = resMax[metric];
     const sorted = [...resData].sort((a, b) => metric === 'frames' ? b[metric] - a[metric] : a[metric] - b[metric]);
     resMount.innerHTML = sorted.map((d) => {
       const val = d[metric];
-      const pct = Math.min(100, (val / cfg.max) * 100);
-      const isGeminiWarn = (d.name.startsWith('Gemini') && (metric === 'time' || metric === 'tokens' || metric === 'frames'));
+      const pct = Math.min(100, (val / maxVal) * 100);
+      const isGeminiWarn = d.name.startsWith('Gemini') && (metric === 'time' || metric === 'tokens' || metric === 'frames');
       const cls = metric === 'frames'
         ? (val >= 300 ? 'good' : isGeminiWarn ? 'warn' : '')
         : (metric === 'time' && d.name.startsWith('Gemini') ? 'warn' : metric === 'tokens' && val >= 200 ? 'warn' : d.name === 'GPT-6.3 Astra' ? 'good' : '');
-      const label = metric === 'frames' ? `${val}` : `${val.toFixed(1)}${cfg.unit}`;
+      const label = metric === 'frames' ? `${val}${cfg.unit}` : `${val.toFixed(1)}${cfg.unit}`;
       return `
         <div class="viz-res-row">
           <span class="model-name">${d.name}</span>
@@ -252,26 +293,8 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     }
   }
-  for (const btn of resBtns) {
-    btn.addEventListener('click', () => renderResources(btn.dataset.resMetric));
-  }
 
-  // ---- Finding 5b: Interactive Robot Configuration Chart (exact paper Table 4) ----
-  const robotData = [
-    { name: 'GPT-6.3 Astra',       dex1: { mcr: 89.1, csr: 75.0 }, dex2: { mcr: 78.4, csr: 61.5 }, grip1: { mcr: 79.9, csr: 66.7 }, grip2: { mcr: 71.7, csr: 47.4 } },
-    { name: 'GPT-6.2 Astra',       dex1: { mcr: 75.0, csr: 75.0 }, dex2: { mcr: 49.3, csr: 30.8 }, grip1: { mcr: 42.1, csr: 11.1 }, grip2: { mcr: 58.1, csr: 36.8 } },
-    { name: 'GPT-6.2 Sol',         dex1: { mcr: 58.3, csr: 25.0 }, dex2: { mcr: 35.0, csr: 0.0  }, grip1: { mcr: 48.0, csr: 11.1 }, grip2: { mcr: 57.8, csr: 26.3 } },
-    { name: 'Opus 5.5',            dex1: { mcr: 54.2, csr: 50.0 }, dex2: { mcr: 35.9, csr: 7.7  }, grip1: { mcr: 42.6, csr: 11.1 }, grip2: { mcr: 26.7, csr: 15.8 } },
-    { name: 'Gemini 4 Neon',       dex1: { mcr: 54.2, csr: 25.0 }, dex2: { mcr: 32.7, csr: 15.4 }, grip1: { mcr: 35.2, csr: 11.1 }, grip2: { mcr: 27.8, csr: 15.8 } },
-    { name: 'Gemini 4 Carbon',     dex1: { mcr: 41.7, csr: 25.0 }, dex2: { mcr: 22.4, csr: 15.4 }, grip1: { mcr: 21.7, csr: 0.0  }, grip2: { mcr: 29.0, csr: 15.8 } },
-    { name: 'DeepSeek V4.1 Flash', dex1: { mcr: 50.0, csr: 25.0 }, dex2: { mcr: 11.4, csr: 0.0  }, grip1: { mcr: 5.3,  csr: 0.0  }, grip2: { mcr: 13.0, csr: 0.0  } },
-    { name: 'Kimi 3.1 Pro',        dex1: { mcr: 12.5, csr: 0.0  }, dex2: { mcr: 10.8, csr: 0.0  }, grip1: { mcr: 5.0,  csr: 0.0  }, grip2: { mcr: 6.1,  csr: 0.0  } },
-  ];
-
-  const robotMount = document.getElementById('vizRobotsGrid');
-  const metricBtns = Array.from(page.querySelectorAll('[data-robot-metric]'));
-
-  function renderPanel(title, meta, keySingle, keyDual, metric) {
+  function renderRobotPanel(title, meta, keySingle, keyDual, metric, labels) {
     const rows = robotData.map((d) => {
       const a = d[keySingle][metric];
       const b = d[keyDual][metric];
@@ -284,12 +307,12 @@
             <span>${d.name}</span>
             <b class="${cls}">${sign}${diff.toFixed(1)} pp</b>
           </div>
-          <div class="viz-pair-bar" title="Single-arm: ${a.toFixed(1)}%">
+          <div class="viz-pair-bar" title="${labels.singleTip}: ${a.toFixed(1)}%">
             <span>1</span>
             <div class="viz-pair-track"><div class="viz-pair-fill single" style="width:${a}%"></div></div>
             <span class="viz-pair-val">${a.toFixed(1)}</span>
           </div>
-          <div class="viz-pair-bar" title="Dual-arm: ${b.toFixed(1)}%">
+          <div class="viz-pair-bar" title="${labels.dualTip}: ${b.toFixed(1)}%">
             <span>2</span>
             <div class="viz-pair-track"><div class="viz-pair-fill dual" style="width:${b}%"></div></div>
             <span class="viz-pair-val">${b.toFixed(1)}</span>
@@ -303,11 +326,15 @@
       </div>`;
   }
 
-  function renderRobots(metric = 'mcr') {
+  function renderRobots(metric = currentRobotMetric) {
+    currentRobotMetric = metric;
+    const robotMount = document.getElementById('vizRobotsGrid');
+    const metricBtns = Array.from(page.querySelectorAll('[data-robot-metric]'));
     if (!robotMount) return;
+    const labels = getI18n().robots;
     robotMount.innerHTML =
-      renderPanel('Dexterous Hands', '1-arm (n=4) vs 2-arm (n=13)', 'dex1', 'dex2', metric) +
-      renderPanel('Grippers', '1-arm (n=9) vs 2-arm (n=19)', 'grip1', 'grip2', metric);
+      renderRobotPanel(labels.dexTitle, labels.dexMeta, 'dex1', 'dex2', metric, labels) +
+      renderRobotPanel(labels.gripTitle, labels.gripMeta, 'grip1', 'grip2', metric, labels);
     for (const btn of metricBtns) {
       const active = btn.dataset.robotMetric === metric;
       btn.classList.toggle('is-active', active);
@@ -315,20 +342,152 @@
     }
   }
 
-  for (const btn of metricBtns) {
-    btn.addEventListener('click', () => renderRobots(btn.dataset.robotMetric));
+  function bindReportControls() {
+    tocLinks = Array.from(page.querySelectorAll('[data-report-target]'));
+    sections = Array.from(page.querySelectorAll('[data-report-section]'));
+    progressBar = document.getElementById('reportProgressBar');
+    mobileToc = page.querySelector('.report-toc-mobile');
+
+    for (const link of tocLinks) {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const id = link.dataset.reportTarget;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollToSection(id, reduce ? 'instant' : 'smooth');
+      });
+    }
+
+    page.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        const text = target.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = getI18n().copied;
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('is-copied');
+          }, 1600);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      });
+    });
+
+    page.querySelectorAll('[data-res-metric]').forEach((btn) => {
+      btn.addEventListener('click', () => renderResources(btn.dataset.resMetric));
+    });
+
+    page.querySelectorAll('[data-robot-metric]').forEach((btn) => {
+      btn.addEventListener('click', () => renderRobots(btn.dataset.robotMetric));
+    });
+
+    page.querySelectorAll('[data-report-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.dataset.reportLangBtn;
+        if (targetLang !== currentLang) {
+          applyLang(targetLang, { preserveScroll: true, updateHash: true });
+        }
+      });
+    });
   }
 
+  function applyLang(lang, { preserveScroll = false, updateHash = true } = {}) {
+    const normalized = lang === 'zh' && window.LABATLAS_REPORT_ZH ? 'zh' : 'en';
+    const prevActive = activeId;
+    const prevScrollY = window.scrollY;
+
+    if (vidObserver) {
+      vidObserver.disconnect();
+      vidObserver = null;
+    }
+    showcaseVideos = [];
+
+    currentLang = normalized;
+    page.dataset.reportLang = normalized;
+    try { localStorage.setItem('labatlas_report_lang', normalized); } catch {}
+
+    page.innerHTML = normalized === 'zh' ? window.LABATLAS_REPORT_ZH.html : enHtml;
+    applyHydratedResourceLinks();
+    bindReportControls();
+    initShowcase();
+    renderHeatmap();
+    renderResources(currentResMetric);
+    renderRobots(currentRobotMetric);
+
+    if (prevActive && document.getElementById(prevActive)) {
+      setActive(prevActive);
+    } else if (sections.length) {
+      setActive(sections[0].id);
+    }
+
+    if (preserveScroll) {
+      window.scrollTo({ top: prevScrollY, behavior: 'instant' });
+    }
+    updateScrollState();
+
+    if (updateHash && /^#\/(report|blog)(?:\?|$)/.test(location.hash)) {
+      const nextHash = buildHash(prevActive && prevScrollY > 240 ? prevActive : '');
+      if (location.hash !== nextHash) {
+        history.replaceState(null, '', nextHash);
+      }
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (page.hidden || ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateScrollState);
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    if (!page.hidden) updateScrollState();
+  }, { passive: true });
+
+  new MutationObserver(() => {
+    if (page.hidden) pauseAllShowcase();
+  }).observe(page, { attributes: true, attributeFilter: ['hidden'] });
+
+  // Initial language resolution: URL ?lang= takes precedence, then localStorage, default 'en'.
+  function resolveInitialLang() {
+    try {
+      const qMatch = location.hash.match(/\?(.*)$/);
+      if (qMatch) {
+        const ql = new URLSearchParams(qMatch[1]).get('lang');
+        if (ql === 'zh' || ql === 'en') return ql;
+      }
+      const saved = localStorage.getItem('labatlas_report_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch {}
+    return 'en';
+  }
+
+  const initLang = resolveInitialLang();
+  page.dataset.reportLang = 'en';
+  bindReportControls();
   initShowcase();
   renderHeatmap();
   renderResources('time');
   renderRobots('mcr');
-
   if (sections.length) setActive(sections[0].id);
 
+  if (initLang === 'zh' && window.LABATLAS_REPORT_ZH) {
+    applyLang('zh', { preserveScroll: false, updateHash: false });
+  }
+
   window.LabAtlasReport = {
-    syncFromRoute(sectionId) {
+    syncFromRoute(sectionId, langParam) {
       requestAnimationFrame(() => {
+        if ((langParam === 'zh' || langParam === 'en') && langParam !== currentLang) {
+          applyLang(langParam, { preserveScroll: false, updateHash: false });
+        }
         if (!showcaseVideos.length) initShowcase();
         if (sectionId && document.getElementById(sectionId)) {
           scrollToSection(sectionId, 'instant');
@@ -336,6 +495,9 @@
           updateScrollState();
         }
       });
+    },
+    setLang(lang) {
+      applyLang(lang, { preserveScroll: false, updateHash: true });
     },
   };
 })();
