@@ -19,7 +19,8 @@
           <li><a class="is-sub" href="#/report?lang=zh&section=report-f4" data-report-target="report-f4">发现 4 &middot; 能力重叠</a></li>
           <li><a class="is-sub" href="#/report?lang=zh&section=report-f5" data-report-target="report-f5">发现 5 &middot; 执行动态</a></li>
           <li><a href="#/report?lang=zh&section=report-discussion" data-report-target="report-discussion">讨论与局限</a></li>
-          <li><a href="#/report?lang=zh&section=report-cite" data-report-target="report-cite">探索与引用</a></li>`;
+          <li><a href="#/report?lang=zh&section=report-references" data-report-target="report-references">参考文献</a></li>
+          <li><a href="#/report?lang=zh&section=report-cite" data-report-target="report-cite">引用</a></li>`;
 
   const html = `
 <section class="report-shell">
@@ -39,42 +40,37 @@
       </h1>
       <div class="report-meta">
         <span>2026 年 12 月</span>
-        <span>&middot;</span>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
         <span>45 项实验</span>
-        <span>&middot;</span>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
         <span>8 个学科</span>
-        <span>&middot;</span>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
         <span>360 次评测</span>
-      </div>
-      <div class="report-actions">
-        <a class="report-action-btn primary" href="#/leaderboard">实时排行榜</a>
-        <a class="report-action-btn" data-resource="repo" href="#/github">GitHub 代码</a>
-        <a class="report-action-btn" data-resource="dataset" href="#/github">数据集</a>
-        <a class="report-action-btn" data-resource="paper" href="#/arxiv">论文 (arXiv)</a>
-        <a class="report-action-btn" href="#/runs">运行轨迹</a>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
+        <a class="report-paper-link" data-resource="paper" href="https://arxiv.org/abs/2612.35038" target="_blank" rel="noopener noreferrer">论文 (arXiv:2612.35038) ↗</a>
       </div>
     </header>
 
-    <p class="report-lead-stat">45 项可复现实验。8 个科学学科。10 类机器人平台。353 条独立验收标准。</p>
+    <p class="report-lead-stat">45 项可复现实验 &middot; 8 个科学学科 &middot; 10 类机器人平台 &middot; 353 条独立验收标准</p>
 
     <div class="report-trio">
       <div class="report-trio-card">
-        <h3>编码智能体能完成哪些科学实验？</h3>
-        <p>从杠杆平衡、惠斯通电桥到氨气喷泉、紫外-可见分光光度法与钟罩通风——智能体通过编写并持续修订 Python 代码，操控单臂、双臂、灵巧手及移动双臂机器人完成操作。</p>
+        <h3>为何科学实验不同于常规操作？</h3>
+        <p>科学结论依赖可独立核验的物理证据。即便机械臂准确完成了搬运或开关动作，只要缺乏受控条件与有效观测，仍无法回答对应的科学问题。</p>
       </div>
       <div class="report-trio-card">
-        <h3>在怎样的物理约束下运行？</h3>
-        <p>每次评测均在基于 NVIDIA Isaac Sim 6.2 的隔离 Harbor 容器中执行。智能体仅获取书面实验方案与多视角 RGB-D 传感器画面——禁止瞬移、禁止人工吸附，也无法访问私有评分标准。</p>
+        <h3>我们如何度量这一鸿沟？</h3>
+        <p>全部试次运行于隔离的 Harbor 容器与 NVIDIA Isaac Sim 6.2 工作单元内。智能体仅接收书面协议与多视角 RGB-D 画面，无法访问私有评分标准。</p>
       </div>
       <div class="report-trio-card">
-        <h3>它们真正卡在了哪里？</h3>
-        <p>即便表现最优的智能体也仅完整通过 57.8% 的实验（26/45）；在满足全部适用操作、控制与样品处理条件的试次中，仍有五分之一缺失至少一项必需观测。本站公开全部运行轨迹供查阅。</p>
+        <h3>前沿智能体的真实表现如何？</h3>
+        <p>表现最优的系统亦仅完整通过 57.8% 的实验（26/45）；在满足全部适用操作与样品处理要求的试次中，仍有 20.0% 缺失至少一项必需观测。</p>
       </div>
     </div>
 
     <div class="report-showcase" aria-label="代表性专家示范">
       <div class="report-showcase-grid" id="reportShowcaseGrid"></div>
-      <p class="report-fig-caption"><strong>图 1. LabAtlas 中的九项代表性实验。</strong>每段视频均在 NVIDIA Isaac Sim 6.2 中回放通过完整校验的专家参考轨迹，涵盖力学、流体力学、光学、电磁学、热物理、分析化学与实验生物学。点击任意卡片可查看完整实验方案及智能体运行记录。</p>
+      <p class="report-fig-caption"><strong>图 1. LabAtlas 代表性实验。</strong>九段视频均在 NVIDIA Isaac Sim 6.2 中回放经完整校验的专家参考轨迹，涵盖力学、流体力学、光学、电磁学、分析化学与实验生物学。点击卡片可查看对应协议与运行记录。</p>
     </div>
 
     <div class="report-layout">
@@ -92,54 +88,55 @@
           </ul>
         </details>
 
-        <!-- ======================= 01 研究动机 ======================= -->
+        <!-- ======================= 研究动机 ======================= -->
         <section class="report-section" data-report-section id="report-motivation">
           <div class="report-chapter-head">
             <h2>研究动机</h2>
           </div>
-          <p>当前人工智能推动科学发现主要沿着两条相对独立的路径演进。<strong>计算型 AI 科学家</strong>能够提出假设、编写数据分析代码并撰写论文手稿，但始终不曾触碰真实实验仪器；而<strong>自动化实验室（Self-Driving Labs）</strong>虽能将硬件执行与自适应规划结合，却仍高度依赖面向特定狭窄流程定制的专用仪器与软件系统。</p>
-          <p>通用具身智能有望打通这两条路径，使智能体能够感知标准实验工作空间、操作为人类设计的通用科学仪器，并依据实时物理反馈动态调整策略。由此引出一个直接的实证问题：<strong>具身智能距离自主科学实验究竟还有多远？</strong></p>
+          <p>人工智能介入科学发现长期沿着两条分离的轨道推进：以大语言模型为代表的计算型 AI 科学家在文献检索、假设生成与代码分析上进展迅速，却始终脱离物理仪器<a class="report-cite-ref" href="#ref-1" data-ref-target="ref-1">[1–4]</a>；而自动化实验室（self-driving laboratories）将硬件执行与自适应规划耦合，却高度依赖面向特定流程定制的专用设备与软件<a class="report-cite-ref" href="#ref-5" data-ref-target="ref-5">[5–8]</a>。</p>
+          <p>通用具身智能为弥合上述割裂提供了可能：使智能体感知标准实验环境、操控人类设计的通用仪器，并依据实时物理反馈闭环调整。由此引出一个核心实证问题：<strong>具身智能距离自主科学实验还有多远？</strong></p>
 
-          <div class="viz-paradigm" aria-label="AI 辅助科学发现的三类范式">
+          <div class="viz-paradigm" aria-label="科学发现中的三类 AI 范式">
             <div class="viz-paradigm-card">
-              <span class="viz-paradigm-tag">路径 A</span>
+              <span class="viz-paradigm-tag">计算范式</span>
               <h4>计算型 AI 科学家</h4>
-              <p>在软件环境中检索文献、提出假设并分析既有数据表。擅长纯数字工作流，但与物理仪器及现场测量误差完全脱节。</p>
+              <p>基于文献、代码与既有表格开展推理和撰写。擅长数字闭环，但与真实装置误差及物理测量脱节<a class="report-cite-ref" href="#ref-1" data-ref-target="ref-1">[1–4]</a>。</p>
             </div>
             <div class="viz-paradigm-card">
-              <span class="viz-paradigm-tag">路径 B</span>
+              <span class="viz-paradigm-tag">专用自动化</span>
               <h4>定制化自动实验室</h4>
-              <p>依托专用设备、固定移液平台与预编程脚本自动化化学或材料流程。吞吐量高，但难以迁移至通用实验器具。</p>
+              <p>依托固定移液平台与专用工作站实现高通量合成与表征，但在通用实验器具间迁移受限<a class="report-cite-ref" href="#ref-5" data-ref-target="ref-5">[5–8]</a>。</p>
             </div>
             <div class="viz-paradigm-card is-highlight">
               <span class="viz-paradigm-tag">LabAtlas</span>
               <h4>具身编码智能体</h4>
-              <p>阅读科学实验方案，通过 RGB-D 相机感知冻结的仿真工作单元，编写代码控制通用机器人操作仪器，并产出可独立验证的物理证据。</p>
+              <p>理解书面科学协议，借助 RGB-D 感知操控通用机器人执行实验，并接受独立的物理状态证据核验。</p>
             </div>
           </div>
 
-          <p>更为关键的是，<strong>科学实验并非简单地把机器人抓取与操作搬进实验室</strong>。除非周围的操作流程严格保障实验有效性，否则单纯移动物体或拨动开关并不能产生科学知识。以检验<strong>蠕动泵（peristaltic pump）</strong>转速对液体输送量的影响为例：收集到的液量变大，既可能源于转速提高，也可能源于运行时间更长或泼洒更少。要孤立转速的效应，必须对齐量筒、保持管路几何结构与运行时长一致，并对比实测体积。在物理科学中，测量结果唯有与产生它的过程控制及现场观测相结合，才具有科学意义。</p>
+          <p>科学实验并非单纯发生在实验室场景中的机器人抓取。除非操作流程严格维持实验有效性，否则动作本身不会产生科学知识。以检验<strong>蠕动泵</strong>转速对输液量影响为例<a class="report-cite-ref" href="#ref-9" data-ref-target="ref-9">[9]</a>：收集体积增大，既可能源自转速提升，也可能源自运行更久或泼洒减少。只有对齐量筒、固定管路几何与时长并对比实测液量，观测读数才构成可靠证据。</p>
 
           <div class="report-callout">
-            <span class="report-callout-label">实验证据（Experimental Evidence）的定义</span>
-            <p>在 LabAtlas 中，我们将<strong>实验证据</strong>定义为实验方案所要求的、可由物理状态直接核验的结果——例如持续稳定的颜色变化，或在受控条件下取得的成对读数。验证器直接从仿真器底层状态判定这些结果是否发生；至于智能体是否在文本输出中正确识别并解释了它们，则属于另一独立问题。</p>
+            <span class="report-callout-label">实验证据的界定</span>
+            <p>在 LabAtlas 中，<strong>实验证据</strong>指实验方案明确要求、且可由底层物理状态直接核验的结果——例如持续稳定的显色反应，或在受控条件下获取的成对读数。至于智能体是否在文本输出中正确识别并阐释这些现象，属于另一独立层面。</p>
           </div>
 
-          <p>现有评测往往将认知推理与物理执行割裂开来，未能度量二者的耦合：科学推理基准考察文献推断与代码分析，却不含物理交互；机器人操作基准聚焦家居或桌面抓放，不涉及受控实验协议。近期出现的实验室仿真环境虽引入了功能性仪器与机器人流程，但通用编码智能体能否在完整实验中同时兼顾过程控制、定量精度与有效观测仍未得到检验。LabAtlas 正是为量化这一鸿沟而构建。</p>
+          <p>现有评测体系多将认知与执行拆分：科学推理基准考察文献理解与数据分析，不涉及物理交互<a class="report-cite-ref" href="#ref-10" data-ref-target="ref-10">[10, 11]</a>；桌面与家居操作基准聚焦抓放与技能泛化，不要求受控实验验证<a class="report-cite-ref" href="#ref-12" data-ref-target="ref-12">[12–14]</a>。近期数字实验室仿真环境显著推进了仪器保真度<a class="report-cite-ref" href="#ref-15" data-ref-target="ref-15">[15–17]</a>，面向编码智能体的具身评测亦开始兴起<a class="report-cite-ref" href="#ref-18" data-ref-target="ref-18">[18]</a>，但通用编码智能体能否同时维系过程控制、定量精度与有效观测仍缺乏系统度量。</p>
         </section>
 
-        <!-- ======================= 02 基准设计 ======================= -->
+        <!-- ======================= 基准设计 ======================= -->
         <section class="report-section" data-report-section id="report-design">
           <div class="report-chapter-head">
             <h2>基准设计</h2>
           </div>
-          <p>LabAtlas 涵盖 <strong>45 项可复现的物理仿真实验</strong>，取材自权威科学文献（包括发表于 <em>Nature</em> 与 <em>Science</em> 的经典原理）、高校实验课程、教科书、<em>Journal of Chemical Education</em>、公开实验示范视频及仪器厂商操作手册。我们将每项原始流程转化为结构化协议，明确规定仪器初始状态、科学干预、受控变量及预期可观测现象——并将全部规划与机器人执行留给智能体独立完成。</p>
+          <p>LabAtlas 收录 <strong>45 项可复现仿真实验</strong>，源自权威期刊文献（含 <em>Nature</em> 与 <em>Science</em> 经典原理）、高校实验课程、教科书、<em>Journal of Chemical Education</em>、公开示范录像与仪器手册。每项流程均被重构为结构化协议，明确初始状态、实验干预、受控变量及预期观测现象，规划与执行完全交由智能体独立完成。</p>
 
-          <div class="viz-card" aria-label="LabAtlas 45 项实验的构成分布">
+          <div class="viz-card" aria-label="LabAtlas 45 项实验的维度构成">
             <div class="viz-head">
               <div>
-                <h4 class="viz-title">图 2. 45 项实验的维度构成与范围</h4>
-                <p class="viz-subtitle">每条横向分段条均按对应维度对全部 45 项实验进行一次完整划分（总计 353 条独立验收标准）。</p>
+                <span class="viz-kicker">Figure 2 &middot; 基准构成</span>
+                <h4 class="viz-title">45 项实验在四个正交维度上的分布</h4>
+                <p class="viz-subtitle">每条分段条均按对应维度对全部 45 项实验完成一次划分（累计 353 条独立验收标准）。</p>
               </div>
             </div>
             <div class="viz-scope-list">
@@ -220,52 +217,52 @@
           </div>
 
           <div class="report-sub no-rule" data-report-section id="report-apparatus">
-            <h3>Real-to-Sim 实验装置与冻结工作单元</h3>
-            <p>每台仪器均依据厂商照片、技术图纸及操作手册进行三维重建，融合基于物理的材质、碰撞几何体与铰接运动机构。机器人可以按压移液枪柱塞、旋动滴定管活塞、调节夹具、拨动开关并读取数字显示屏。耦合的物理-化学过程模型将操作直接映射到可观测现象——包括液体体积守恒、溶解动力学、气体定律以及光的发射与吸收。</p>
-            <p>我们将经校验的仪器、家具及机器人组装为相互隔离的工作单元，以匹配各任务的工作空间、精度与双手协同需求，并借助 <strong>NVIDIA Isaac Sim 6.2 的 RTX Real-Time 2.0</strong> 渲染玻璃与液面界面的反射和折射。通过稳定性、可达性与碰撞检查后，每个工作单元均冻结为可复现的初始状态。我们将代表性仿真输出与解析物理关系对比以验证模型内部一致性（同时指出：量化与真实物理仪器的一致性仍需独立的实验室实测）。</p>
-            <p>每项实验由冻结的工作单元初始状态、书面科学实验方案、统一机器人交互接口以及一组独立验收标准共同构成。专家参考轨迹通过验证驱动的 Planner&ndash;Executor&ndash;Verifier 闭环合成，严格受仿真动力学约束——不使用瞬移、人工吸附或放宽标准——并在全部 45 项实验上通过完整回放取得 100% 满分验证。</p>
+            <h3>实验装置与冻结工作单元</h3>
+            <p>每台仪器均依厂商资料、工程图纸与操作手册重建，融合基于物理的材质、碰撞几何与铰接机构。机械臂可按压移液枪柱塞、旋动滴定管活塞、调节夹具、拨动开关并读取显示屏。耦合过程模型将操作直接映射至液体守恒、溶解动力学、气体定律及光学吸收与发射等可观测响应。</p>
+            <p>经校验的仪器与机器人按任务的工作空间、精度与双手协同需求装配为独立工作单元，并基于 <strong>NVIDIA Isaac Sim 6.2</strong> 的 RTX Real-Time 2.0 管线渲染玻璃与液面界面的反射和折射<a class="report-cite-ref" href="#ref-19" data-ref-target="ref-19">[19]</a>。通过稳定性、可达性与碰撞校验后，每个单元均冻结为可复现的初始状态，并与解析物理关系比对以检验内部一致性（注：与真实物理仪器的定量偏差仍需独立实测）。</p>
+            <p>每项实验由冻结初始状态、书面科学协议、统一机器人交互接口与独立验收标准集合组成。专家参考轨迹通过验证驱动的 Planner&ndash;Executor&ndash;Verifier 闭环在纯动力学约束下合成——禁止瞬移、人工吸附与放宽容差——并在全部 45 项实验上回放通过满分校验。</p>
           </div>
 
           <div class="report-sub" data-report-section id="report-protocol">
-            <h3>评测协议、预算与评价指标</h3>
+            <h3>评测协议、预算与计分</h3>
             <div class="report-steps">
               <div class="report-step-card">
                 <span class="report-step-num">步骤 01</span>
                 <h4>隔离的 Harbor 沙盒</h4>
-                <p>智能体容器（8 CPU、4 GB 内存、10 GB 磁盘）与仿真器容器（16 CPU、32 GB 内存）完全隔离运行。评分标准与仿真真值状态始终对智能体保密。</p>
+                <p>借助 Harbor 容器框架<a class="report-cite-ref" href="#ref-20" data-ref-target="ref-20">[20]</a>隔离智能体（8 CPU / 4 GB 内存）与仿真器（16 CPU / 32 GB 内存），私有标准与底层真值始终保密。</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">步骤 02</span>
                 <h4>统一编程接口</h4>
-                <p>智能体编写并迭代修订 Python 程序，调用 RobotClient 获取运动学控制、本体状态反馈、固定视角 RGB-D 帧与自由视角巡检快照。</p>
+                <p>智能体编写并修订 Python 程序，调用 RobotClient 获取运动学控制、本体状态反馈、固定视角 RGB-D 帧与自由视角快照。</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">步骤 03</span>
-                <h4>公平的渲染感知预算</h4>
-                <p>标准上限为：2 小时计费墙钟时间、1,600 张图像（1,500 张固定视角 + 100 张自由视角）、按协议设定的仿真步数上限及最多 2 次重置。模型思考期间仿真自动暂停。</p>
+                <h4>渲染感知预算</h4>
+                <p>标准上限为 2 小时计费墙钟时间、1,600 张图像（1,500 固定 + 100 自由视角）、仿真步数上限及最多 2 次重置，思考期间仿真暂停。</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">步骤 04</span>
-                <h4>私有状态独立校验</h4>
-                <p>事件、状态与持续时间谓词直接基于仿真器底层状态，核验几何容差、持续物理条件、物质转移量以及仪器定量读数。</p>
+                <h4>独立状态核验</h4>
+                <p>事件、状态与持续时间谓词直接读取仿真器底层状态，核验几何容差、持续物理条件、物质转移量及仪器定量读数。</p>
               </div>
             </div>
-            <p>为避免将活跃模型请求之外的仿真渲染耗时算入智能体预算，墙钟计费会自动扣除所有发生在模型请求之外的渲染时长。换言之，只有当渲染与活跃的模型请求发生重叠时，才计入两小时时间预算。</p>
-            <p>评分方面，我们围绕全部 45 项实验与 353 条验收标准报告三项互补的百分比指标：</p>
+            <p>为避免将活跃模型请求之外的仿真渲染耗时计入智能体预算，墙钟计费会自动扣除所有发生在模型请求之外的渲染时长。换言之，只有当渲染与活跃模型请求发生重叠时，才计入两小时时间预算。</p>
+            <p>围绕全部 45 项实验与 353 条验收标准，我们报告三项互补指标：</p>
             <ul>
-              <li><strong>CSR（完整成功率，Complete Success Rate）：</strong>45 项实验中满足全部验收标准的比例。</li>
-              <li><strong>GCR（全局完成率，Global Completion Rate）：</strong>所有已满足标准总数除以基准全部 353 条标准（每条标准权重相同）。</li>
-              <li><strong>MCR（平均完成率，Mean Completion Rate）：</strong>各项实验各自达标比例在 45 项实验上的等权平均。</li>
+              <li><strong>CSR（完整成功率）：</strong>45 项实验中满足全部验收标准的比例。</li>
+              <li><strong>GCR（全局完成率）：</strong>已满足标准总数除以全部 353 条标准，每条标准等权。</li>
+              <li><strong>MCR（平均完成率）：</strong>各项实验各自达标比例在 45 项实验上的等权平均。</li>
             </ul>
           </div>
         </section>
 
-        <!-- ======================= 03 核心结果 ======================= -->
+        <!-- ======================= 核心结果 ======================= -->
         <section class="report-section" data-report-section id="report-results">
           <div class="report-chapter-head">
             <h2>前沿智能体评测结果</h2>
           </div>
-          <p>我们在全部 45 项实验上评测了 <strong>8 个前沿编码智能体</strong>，每个智能体在每项实验上运行 1 次，共计 <strong>360 次评测</strong>。每个配置均将基础模型设置为 <strong>High</strong> 推理强度，并搭配对应的编码智能体框架（Harness）。跨模型家族的对比同时反映了基础模型与框架的组合表现；共用 Codex 的模型则提供了框架内受控对照。</p>
+          <p>我们在全部 45 项实验上评测了 <strong>8 个前沿编码智能体</strong>，每项实验运行 1 次，共计 <strong>360 次评测</strong>。各配置均采用 <strong>High</strong> 推理强度并搭配对应编码框架（Harness）。跨家族对比同时反映模型与框架组合；共用 Codex 的模型提供框架内受控对照。</p>
 
           <div class="report-table-wrap">
             <table class="report-table">
@@ -338,40 +335,41 @@
               </tbody>
             </table>
           </div>
-          <p><strong>GPT-6.3 Astra</strong> 大幅领先，完整通过了 26 项实验（57.8% CSR、73.7% GCR、76.8% MCR），是唯一完成过半基准任务的智能体。在全部 360 次试次中，共有 69 次（19.2%）完整通过，覆盖 29 项独立实验，仍有 <strong>16 项协议未被任何智能体完成</strong>。你可以在<a href="#/leaderboard">排行榜</a>浏览每项任务的得分，或在<a href="#/runs">运行轨迹</a>查阅执行录像。</p>
+          <p><strong>GPT-6.3 Astra</strong> 显著领先，完整通过 26 项实验（57.8% CSR、73.7% GCR、76.8% MCR），是唯一完成过半任务的智能体。360 次试次中共 69 次（19.2%）完整通过，覆盖 29 项独立实验，仍有 <strong>16 项协议未被任何智能体完成</strong>。</p>
 
           <div class="report-sub" data-report-section id="report-partial">
-            <h3>部分进展鲜能转化为完整成功</h3>
-            <p>绝大多数未完成试次并非毫无进展。在 <strong>291 次未完成试次中，186 次（63.9%）</strong>至少满足了 1 条标准，<strong>54 次</strong>达到至少一半标准，<strong>19 次</strong>仅差最后 1 条标准。然而，相近的部分完成度在完整成功率上却可能大幅分化。</p>
+            <h3>部分完成鲜能转化为完整成功</h3>
+            <p>绝大多数未完成试次并非毫无进展：<strong>291 次未完成试次中有 186 次（63.9%）</strong>至少满足 1 条标准，<strong>54 次</strong>达到半数以上标准，<strong>19 次</strong>仅差最后 1 条标准。但相近的部分完成度在完整成功率上却显著分化。</p>
             <div class="report-callout">
-              <span class="report-callout-label">同框架对照 &middot; 同一 Codex 版本</span>
-              <p><strong>GPT-6.2 Astra</strong> 与 <strong>GPT-6.2 Sol</strong> 取得了几乎一致的全局完成率（<strong>46.7% vs. 45.0% GCR</strong>，即 353 条中满足 165 vs. 159 条），且两者均在 23 项实验上达到至少一半标准。但 GPT-6.2 Astra 完整通过了 <strong>15 项实验</strong>（仅 2 次差一步完成），而 GPT-6.2 Sol 仅通过 <strong>7 项</strong>，另有 7 项恰好差 1 条标准。反观 GPT-6.2 Sol，尽管满足的标准总数显著更多，其完整成功数（7 项）却仅与 Opus 5.5 和 Gemini 4 Neon 持平。</p>
+              <span class="report-callout-label">同框架对照 &middot; Codex 0.177.1</span>
+              <p><strong>GPT-6.2 Astra</strong> 与 <strong>GPT-6.2 Sol</strong> 全局完成率几乎相同（<strong>46.7% vs. 45.0% GCR</strong>，即 165 vs. 159/353），且均在 23 项实验上达标过半。但 GPT-6.2 Astra 完整通过 <strong>15 项</strong>（仅 2 次差一步完成），GPT-6.2 Sol 仅通过 <strong>7 项</strong>（另有 7 次差 1 条标准）；后者尽管满足标准总数远高于 Opus 5.5 与 Gemini 4 Neon，完整成功数却与二者持平。</p>
             </div>
-            <p>随着协议长度增加，这一“最后一公里”落差急剧放大。从中等长度协议（7&ndash;9 条标准）过渡到长协议（&ge;10 条标准）时，平均标准完成率下降逾半（<strong>37.7% &rarr; 15.1% MCR</strong>），而完整成功率则从 <strong>18.8% 骤降至 2.8% CSR</strong>——72 次试次中仅 2 次完整通过。</p>
+            <p>随着协议长度增加，“最后一公里”落差急剧扩大：从中长协议（7&ndash;9 条标准）转向长协议（&ge;10 条标准）时，平均标准完成率下降逾半（<strong>37.7% &rarr; 15.1% MCR</strong>），完整成功率从 <strong>18.8% 骤降至 2.8% CSR</strong>（72 次中仅 2 次通过）。</p>
           </div>
 
           <div class="report-sub" data-report-section id="report-modalities">
-            <h3>不同实验模态与科学目标下的完成情况</h3>
+            <h3>实验模态与科学目标分层表现</h3>
             <div class="viz-card" aria-label="按实验模态与科学目标统计的完整通过数">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">图 3. 不同模态与科学目标的完整通过实验数</h4>
-                  <p class="viz-subtitle">单元格显示类别规模 <em>n</em> 中完整通过的实验数。青色越深代表完成率越高；右侧珊瑚色标示 8 个智能体均未攻克的实验数。</p>
+                  <span class="viz-kicker">Figure 3 &middot; 分层热力图</span>
+                  <h4 class="viz-title">不同模态与科学目标的完整通过实验数</h4>
+                  <p class="viz-subtitle">数字为类别规模 <em>n</em> 中完整通过的实验数；色阶反映通过比例，珊瑚色列标示无人完成的任务数。</p>
                 </div>
               </div>
-              <div style="overflow-x:auto" id="vizHeatmap"></div>
-              <p class="viz-foot">在全部 <strong>16 项未完成实验</strong>中，湿化学实验占了 <strong>12 项</strong>。在长度相近的子集（5&ndash;10 条标准）内，物理装置实验的等权 CSR 仍达 <strong>25.7%</strong>，而湿化学实验仅为 <strong>9.0%</strong>。</p>
+              <div id="vizHeatmap"></div>
+              <p class="viz-foot">全部 <strong>16 项未完成实验</strong>中，湿化学实验占 <strong>12 项</strong>。在长度匹配子集（5&ndash;10 条标准）内，物理装置实验等权 CSR 为 <strong>25.7%</strong>，湿化学实验仅为 <strong>9.0%</strong>。</p>
             </div>
-            <p>湿化学实验的成功案例中有一半来自 GPT-6.3 Astra（21 项中完成 8 项），其他任何智能体最多仅完成 3 项，另有 3 个智能体为零。仪器分析整体居中（22.9%，48 次试次中通过 11 次），其中 GPT-6.3 Astra 全部通过 6 项，其余智能体均不超过 2 项。按科学目标看，受控对照贡献了前两名之间 11 项差距中的 8 项（15 vs. 7）；而 GPT-6.2 Astra 在定律验证上略占优势（5/6 vs. 4/6）。</p>
+            <p>湿化学成功案例中半数来自 GPT-6.3 Astra（8/21），其余智能体均不超过 3 项，另有 3 个智能体为零。仪器分析总体居中（22.9%，11/48），GPT-6.3 Astra 独揽全部 6 项，其余均不超过 2 项。按科学目标看，受控对照贡献了前两名 11 项差距中的 8 项（15 vs. 7），而 GPT-6.2 Astra 在定律验证上略占优势（5/6 vs. 4/6）。</p>
           </div>
         </section>
 
-        <!-- ======================= 04 关键发现 ======================= -->
+        <!-- ======================= 关键发现 ======================= -->
         <section class="report-section" data-report-section id="report-findings">
           <div class="report-chapter-head">
             <h2>关键发现</h2>
           </div>
-          <p>超越单一排行榜总分，我们将实证分析凝练为五项核心发现。每项发现均配以原生可视化图表及可展开的适用范围说明，严谨标注统计口径与混杂因素。</p>
+          <p>超越单一排行榜总分，我们将实证分析凝练为五项发现，每项均配以原生可视化图表及适用范围说明。</p>
 
           <!-- Finding 1 -->
           <div class="report-sub no-rule" data-report-section id="report-f1">
@@ -381,7 +379,8 @@
             <div class="viz-card" aria-label="物理执行结果与观测获取率对比">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">图 4. 操作达标后的必需观测捕获率</h4>
+                  <span class="viz-kicker">Figure 4 &middot; 执行—证据分离</span>
+                  <h4 class="viz-title">操作达标后的必需观测捕获率</h4>
                   <p class="viz-subtitle">基于同一组 34 项同时包含操作与观测标准的协议（272 次试次）。</p>
                 </div>
               </div>
@@ -408,13 +407,17 @@
                   </div>
                 </div>
               </div>
+              <div class="viz-legend" style="margin-top:12px">
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#12766e"></i>捕获全部必需观测</span>
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#c2553f"></i>缺失至少一项必需观测</span>
+              </div>
             </div>
             <p>但在满足全部操控与控制标准的 81 次试次中，仍有 <strong>24 次（29.6%）</strong>缺失至少一项必需观测。为排除样品处理未完成的影响，进一步限定至同时满足全部适用样品处理标准的 <strong>70 次试次</strong>，其中仍有 <strong>14 次（20.0%）</strong>缺失观测；在多智能体均达标的 17 项协议中，<strong>8 项</strong>出现观测捕获分化。</p>
-            <p>智能体汇总数据同样印证了这种分离：<strong>GPT-6.2 Sol</strong> 满足的操控与控制标准多于 <strong>GPT-6.2 Astra</strong>（106 vs. 96，共 191 条），但捕获的定量读数却明显更少（18 vs. 28，共 54 条）。</p>
+            <p>智能体汇总统计同样印证了这一分离：<strong>GPT-6.2 Sol</strong> 满足的操控与控制标准多于 <strong>GPT-6.2 Astra</strong>（106 vs. 96/191），捕获的定量读数却明显更少（18 vs. 28/54）。</p>
             <details class="report-scope">
               <summary>适用范围与说明</summary>
               <div class="report-scope-body">
-                <p>81 次与 70 次两个子集均来自完全相同的 34 项协议（至少包含一条操控/控制标准和至少一条必需观测）。由于同一试次内的各项标准共享同一条物理轨迹，上述统计属于描述性对比，而非因果干预结论。</p>
+                <p>81 次与 70 次两个子集均取自同一组 34 项协议（至少含一条操控/控制标准与一条必需观测）。由于同一试次内各标准共享同一物理轨迹，上述对比属描述性统计而非因果干预结论。</p>
               </div>
             </details>
           </div>
@@ -436,20 +439,20 @@
                 </div>
                 <div class="viz-svg-box">
                   <svg viewBox="0 0 320 92" role="img" aria-label="单摆同向过零点示意图：10 次过零点仅覆盖 9 个完整周期">
-                    <line x1="20" y1="42" x2="300" y2="42" stroke="currentColor" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="20" y1="42" x2="300" y2="42" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.8" stroke-linecap="round"/>
                     <text x="20" y="18" fill="currentColor" font-size="9.5" font-weight="700" opacity="0.72">同向通过平衡位置（摆长 500 mm）</text>
-                    <g fill="#0d9488">
-                      <circle cx="24" cy="42" r="5"/><circle cx="51" cy="42" r="5"/><circle cx="78" cy="42" r="5"/><circle cx="105" cy="42" r="5"/><circle cx="132" cy="42" r="5"/>
-                      <circle cx="159" cy="42" r="5"/><circle cx="186" cy="42" r="5"/><circle cx="213" cy="42" r="5"/><circle cx="240" cy="42" r="5"/><circle cx="267" cy="42" r="5"/>
+                    <g fill="#12766e">
+                      <circle cx="24" cy="42" r="4.5"/><circle cx="51" cy="42" r="4.5"/><circle cx="78" cy="42" r="4.5"/><circle cx="105" cy="42" r="4.5"/><circle cx="132" cy="42" r="4.5"/>
+                      <circle cx="159" cy="42" r="4.5"/><circle cx="186" cy="42" r="4.5"/><circle cx="213" cy="42" r="4.5"/><circle cx="240" cy="42" r="4.5"/><circle cx="267" cy="42" r="4.5"/>
                     </g>
-                    <circle cx="294" cy="42" r="5.5" fill="none" stroke="#d95d47" stroke-width="2" stroke-dasharray="3 2"/>
-                    <line x1="24" y1="58" x2="267" y2="58" stroke="#0d9488" stroke-width="2"/>
-                    <line x1="267" y1="58" x2="294" y2="58" stroke="#d95d47" stroke-width="2" stroke-dasharray="3 2"/>
-                    <text x="145" y="76" text-anchor="middle" fill="#0d9488" font-size="10" font-weight="700">10 次过零点 = 仅记录 9 个周期</text>
-                    <text x="294" y="76" text-anchor="middle" fill="#d95d47" font-size="9.5" font-weight="700">缺 #11</text>
+                    <circle cx="294" cy="42" r="5" fill="none" stroke="#c2553f" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <line x1="24" y1="58" x2="267" y2="58" stroke="#12766e" stroke-width="2"/>
+                    <line x1="267" y1="58" x2="294" y2="58" stroke="#c2553f" stroke-width="2" stroke-dasharray="3 2"/>
+                    <text x="145" y="76" text-anchor="middle" fill="#12766e" font-size="10" font-weight="700">10 次过零点 = 仅记录 9 个周期</text>
+                    <text x="294" y="76" text-anchor="middle" fill="#c2553f" font-size="9.5" font-weight="700">缺 #11</text>
                   </svg>
                 </div>
-                <p>由于第一次过零点用于启动计时，<strong>10 次同向通过</strong>仅跨过长摆长下所要求的 10 个周期中的 <strong>9 个</strong>——导致长摆长周期未按规定计时规则得到验证。</p>
+                <p>由于首次过零点用于启动计时，<strong>10 次同向通过</strong>仅跨过长摆长下所要求 10 个周期中的 <strong>9 个</strong>，导致长摆长周期未按规定计时规则验证。</p>
               </div>
 
               <div class="viz-case-card">
@@ -463,24 +466,24 @@
                 <div class="viz-svg-box">
                   <svg viewBox="0 0 320 92" role="img" aria-label="比色皿归位误差仪表：0.692 mm 对 0.650 mm 容差">
                     <text x="20" y="18" fill="currentColor" font-size="9.5" font-weight="700" opacity="0.72">末步比色皿归位偏差（mm）</text>
-                    <rect x="20" y="34" width="218" height="16" rx="8" fill="#0d9488" fill-opacity="0.22"/>
-                    <rect x="238" y="34" width="62" height="16" rx="8" fill="#d95d47" fill-opacity="0.24"/>
-                    <line x1="238" y1="26" x2="238" y2="58" stroke="#0d9488" stroke-width="2" stroke-dasharray="3 2"/>
-                    <circle cx="256" cy="42" r="6" fill="#d95d47"/>
-                    <text x="238" y="74" text-anchor="middle" fill="#0d9488" font-size="9.5" font-weight="700">上限 0.650</text>
-                    <text x="280" y="29" text-anchor="middle" fill="#d95d47" font-size="9.5" font-weight="700">0.692</text>
-                    <text x="115" y="74" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.7">S2: 0.280 A &middot; U: 0.210 A &rarr; 15.0 mg/L</text>
+                    <rect x="20" y="34" width="218" height="14" rx="3" fill="#12766e" fill-opacity="0.22"/>
+                    <rect x="238" y="34" width="62" height="14" rx="3" fill="#c2553f" fill-opacity="0.24"/>
+                    <line x1="238" y1="26" x2="238" y2="56" stroke="#12766e" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <circle cx="256" cy="41" r="5.5" fill="#c2553f"/>
+                    <text x="238" y="74" text-anchor="middle" fill="#12766e" font-size="9.5" font-weight="700">上限 0.650</text>
+                    <text x="280" y="29" text-anchor="middle" fill="#c2553f" font-size="9.5" font-weight="700">0.692</text>
+                    <text x="115" y="74" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.72">S2: 0.280 A &middot; U: 0.210 A &rarr; 15.0 mg/L</text>
                   </svg>
                 </div>
-                <p>末步比色皿归位偏差略超容差（<strong>0.692 mm vs. 0.650 mm</strong>，仅超 +0.042 mm），且发生在两次吸光度测量完成之后，因此两项读数及 <strong>15.0 mg/L</strong> 浓度估值均完好保留。</p>
+                <p>末步比色皿归位偏差略超容差（<strong>0.692 mm vs. 0.650 mm</strong>，仅超 +0.042 mm），且发生于两次吸光度测量之后，两项读数与 <strong>15.0 mg/L</strong> 估值均完好保留。</p>
               </div>
             </div>
             <details class="report-scope">
               <summary>更多成对测量与焰色反应实例</summary>
               <div class="report-scope-body">
                 <ul>
-                  <li><strong>成对测量：</strong>在太阳能电池对比实验中，GPT-6.2 Sol 测得了 60&deg; 下的 2.35 V，却未获取 0&deg; 参照电压；在粘度测量与体视显微镜实验中，GPT-6.2 Astra 与 GPT-6.2 Sol 均遗漏了一项成对读数；唯有 GPT-6.3 Astra 在全部三项成对对比中同时获得了两项观测。</li>
-                  <li><strong>焰色反应（029）：</strong>Opus 5.5 与 GPT-6.2 Sol 均得 5/6 分且观察到黄色火焰，但失败原因截然相反：Opus 5.5 完成了经核验的清洗循环，却未达到 1.25 s 连续钠焰发射窗口；而 GPT-6.2 Sol 满足了发射窗口要求，却缺失经核验的清洗记录。</li>
+                  <li><strong>成对测量：</strong>在太阳能电池对比中，GPT-6.2 Sol 测得 60&deg; 下的 2.35 V，却缺失 0&deg; 参照电压；在粘度测量与体视显微镜实验中，GPT-6.2 Astra 与 Sol 均遗漏一项成对读数；唯有 GPT-6.3 Astra 在全部三项对比中完整取得成对观测。</li>
+                  <li><strong>焰色反应（029）：</strong>Opus 5.5 与 GPT-6.2 Sol 均得 5/6 分且呈黄色火焰，但成因相反：前者完成清洗循环却未满足 1.25 s 连续钠焰发射窗口，后者满足发射窗口却缺乏经核验的清洗记录。</li>
                 </ul>
               </div>
             </details>
@@ -490,12 +493,13 @@
           <div class="report-sub" data-report-section id="report-f3">
             <span class="report-finding-kicker">发现 3</span>
             <h3>在 16 项无人完成的协议中，有 14 项的最佳单次试次已涵盖所有智能体满足过的全部标准。</h3>
-            <p>我们分析智能体在 <strong>16 项均未完成的实验（共 149 条标准）</strong>上是否频繁卡在相同瓶颈。这些协议上，单个最佳试次可覆盖 <strong>76 条标准（51.0%）</strong>；而将全部 8 个智能体的成果合并后，仅新增 3 条（79/149），仍有 <strong>70 条标准（47.0%）</strong>无任何智能体满足。合并仅在两项实验中带来增量：缓冲液配制（8 &rarr; 9/9，即每条标准均可被个别攻克）与淀粉碘检验（7 &rarr; 9/10）。</p>
+            <p>我们考察智能体在 <strong>16 项均未完成的实验（共 149 条标准）</strong>上是否集中受阻于相同步骤。这些协议上，单个最佳试次可覆盖 <strong>76 条标准（51.0%）</strong>；合并全部 8 个智能体后仅新增 3 条（79/149），仍有 <strong>70 条（47.0%）</strong>无人满足。合并仅在缓冲液配制（8 &rarr; 9/9）与淀粉碘检验（7 &rarr; 9/10）两项实验中产生增量。</p>
             <div class="viz-card" aria-label="45 项实验按执行阶段统计的未达标率">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">图 5. 各执行阶段的标准未达标率</h4>
-                  <p class="viz-subtitle">汇总全部 45 项实验。后续阶段未达标可能反映该步骤本身较难，也可能源于前序失败阻断了后续流程。</p>
+                  <span class="viz-kicker">Figure 5 &middot; 阶段瓶颈</span>
+                  <h4 class="viz-title">各执行阶段的标准未达标率</h4>
+                  <p class="viz-subtitle">汇总全部 45 项实验；后续阶段未达标可能反映步骤难度，亦可能源于前序失败阻断流程。</p>
                 </div>
               </div>
               <div class="viz-stage-list">
@@ -503,8 +507,9 @@
                 <div class="viz-stage-row"><strong>精细操作</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:70.1%"></div></div><span class="viz-stage-val">70.1% (880/1,255)</span></div>
                 <div class="viz-stage-row"><strong>状态观测</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:69.4%"></div></div><span class="viz-stage-val">69.4%</span></div>
                 <div class="viz-stage-row"><strong>前期准备</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:49.2%"></div></div><span class="viz-stage-val">49.2%</span></div>
+                <div class="viz-axis-row is-stage" aria-hidden="true"><span></span><div class="viz-axis-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div>
               </div>
-              <p class="viz-foot">从绝对数量看，<strong>精细操作</strong>贡献了全部未满足标准的最大份额（<strong>1,881 条中的 880 条，占 46.8%</strong>）。在十类细分操作中，所有智能体失分率最高的均集中在<strong>定量加样与移液转移</strong>（28.6&ndash;100%）、<strong>混合与搅拌</strong>（33.3&ndash;100%）或两者兼有——而这正是前文结果部分所述湿化学实验的核心环节。</p>
+              <p class="viz-foot">按数量计，<strong>精细操作</strong>占据全部未满足标准的最大份额（<strong>880/1,881，46.8%</strong>）。在十类细分操作中，各智能体失分率最高的均集中于<strong>定量加样与移液转移</strong>（28.6&ndash;100%）或<strong>混合与搅拌</strong>（33.3&ndash;100%）——即前文结果部分所述湿化学实验的核心环节。</p>
             </div>
             <details class="report-scope">
               <summary>查看全部 16 项未完成协议（最佳单次 vs. 8 智能体合并）</summary>
@@ -544,7 +549,8 @@
             <div class="viz-card" aria-label="跨智能体能力重叠与 45 项实验最小覆盖集">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">图 6. 最小覆盖集与 45 项实验状态分布</h4>
+                  <span class="viz-kicker">Figure 6 &middot; 覆盖重叠</span>
+                  <h4 class="viz-title">最小覆盖集与 45 项实验状态分布</h4>
                   <p class="viz-subtitle">汇总各智能体独立试次，每项完整通过的实验仅计一次。</p>
                 </div>
               </div>
@@ -559,7 +565,7 @@
                     <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:2.2%"></div></div>
                   </div>
                   <div class="viz-ladder-row">
-                    <div class="viz-ladder-meta"><strong>+ GPT-6.2 Astra（气体体积 / 玻意耳定律）</strong><span>28 / 45 (62.2%)</span></div>
+                    <div class="viz-ladder-meta"><strong>+ GPT-6.2 Astra（玻意耳定律）</strong><span>28 / 45 (62.2%)</span></div>
                     <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:4.4%"></div></div>
                   </div>
                   <div class="viz-ladder-row">
@@ -570,17 +576,18 @@
                     <div class="viz-ladder-meta"><strong>全部 8 个智能体合并</strong><span>29 / 45 (64.4%)</span></div>
                     <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:6.6%"></div></div>
                   </div>
+                  <div class="viz-axis-ticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
                 </div>
                 <div class="viz-tile-wrap">
                   <div class="viz-tile-grid" aria-label="45 项实验方块图">${tilesHtml}</div>
                   <div class="viz-legend">
-                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#0b72b5"></i>GPT-6.3 Astra 完成（26）</span>
-                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#0d9488"></i>仅其他智能体完成（3）</span>
+                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#1b3a5c"></i>GPT-6.3 Astra 完成（26）</span>
+                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#12766e"></i>仅其他智能体完成（3）</span>
                     <span class="viz-legend-item"><i class="viz-swatch" style="background:transparent;border:1px dashed var(--strong-line)"></i>均未完成（16）</span>
                   </div>
                 </div>
               </div>
-              <p class="viz-foot">在全部 353 条标准中，共有 72 条仅被单一智能体独自满足——其中 <strong>GPT-6.3 Astra 独占 63 条（87.5%）</strong>，包括那 16 项无人完成协议上 38 条独占标准中的 30 条。</p>
+              <p class="viz-foot">在全部 353 条标准中，72 条仅被单一智能体独自满足——其中 <strong>GPT-6.3 Astra 独占 63 条（87.5%）</strong>，含 16 项未完成协议上 38 条独占标准中的 30 条。</p>
             </div>
           </div>
 
@@ -589,13 +596,14 @@
             <span class="report-finding-kicker">发现 5</span>
             <h3>多数未完成试次在超时前即已终止，且全部 8 个智能体在双臂灵巧手协议上均得分更低。</h3>
             <p>总体来看，超时并非大多数失败的主因：291 次未完成试次中，<strong>236 次（81.1%）</strong>在 2 小时限时或仿真步数上限前已结束（54 次超时，仅 1 次耗尽步数）；186 次未完成试次用尽了 2 次重置机会仍未恢复。</p>
-            <p>超时高度集中在两个配置中：<strong>Gemini 4 Carbon</strong> 与 <strong>Gemini 4 Neon</strong> 合计占据了 <strong>54 次超时中的 39 次</strong>（分别为 23 次与 16 次），单次试次输出 token 数显著高于领先智能体（中位数 248.8k 与 205.1k vs. GPT-6.3 Astra 的 19.0k），同时请求的视觉图像帧数相对较少（158 与 151 vs. GPT 系列的 300&ndash;458 帧）。</p>
+            <p>超时高度集中在两个配置：<strong>Gemini 4 Carbon</strong> 与 <strong>Gemini 4 Neon</strong> 合计占 <strong>54 次超时中的 39 次</strong>（23 次与 16 次），单次输出 token 显著高于领先智能体（中位数 248.8k 与 205.1k vs. GPT-6.3 Astra 的 19.0k），而请求的视觉图像帧数更少（158 与 151 vs. GPT 系列的 300&ndash;458 帧）。</p>
 
             <div class="viz-card" aria-label="8 个智能体资源消耗交互对比图">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">图 7. 八个智能体的资源消耗对比</h4>
-                  <p class="viz-subtitle">各配置在 45 次评分试次上的记录中位数。</p>
+                  <span class="viz-kicker">Figure 7 &middot; 资源消耗</span>
+                  <h4 class="viz-title">八个智能体的中位资源消耗</h4>
+                  <p class="viz-subtitle">各配置在 45 次评分试次上的记录中位数，支持按耗时、输出与视觉帧数切换。</p>
                 </div>
                 <div class="viz-toggle" role="group" aria-label="资源指标切换">
                   <button type="button" class="is-active" data-res-metric="time" aria-pressed="true">耗时（分钟）</button>
@@ -610,8 +618,9 @@
             <div class="viz-card" aria-label="不同机器人构型的交互性能对比图">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">图 8. 单臂与双臂机器人构型性能对比</h4>
-                  <p class="viz-subtitle">切换查看平均完成率（MCR）与完整成功率（CSR）；角标显示“双臂 &minus; 单臂”的百分点差值。</p>
+                  <span class="viz-kicker">Figure 8 &middot; 机器人构型</span>
+                  <h4 class="viz-title">单臂与双臂机器人构型性能对比</h4>
+                  <p class="viz-subtitle">切换查看平均完成率（MCR）与完整成功率（CSR）；角标为“双臂 &minus; 单臂”百分点差值。</p>
                 </div>
                 <div class="viz-toggle" role="group" aria-label="机器人指标切换">
                   <button type="button" class="is-active" data-robot-metric="mcr" aria-pressed="true">MCR (%)</button>
@@ -620,8 +629,8 @@
               </div>
               <div class="viz-robots-grid" id="vizRobotsGrid"></div>
               <div class="viz-legend" style="margin-top:14px">
-                <span class="viz-legend-item"><i class="viz-swatch" style="background:#3b82f6"></i>单臂</span>
-                <span class="viz-legend-item"><i class="viz-swatch" style="background:#0f766e"></i>双臂（含 2 项移动双臂夹爪任务）</span>
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#2c6aa0"></i>单臂</span>
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#12766e"></i>双臂（含 2 项移动双臂夹爪任务）</span>
               </div>
             </div>
 
@@ -629,33 +638,62 @@
               <summary>适用范围与混杂因素说明</summary>
               <div class="report-scope-body">
                 <ul>
-                  <li><strong>模型与框架耦合：</strong>资源消耗对比跨越不同基础模型及其对应编码框架，因此无法单独剥离“思考时长”对“视觉巡检”的因果效应。</li>
-                  <li><strong>构型与任务组成混杂：</strong>机器人构型依据各实验的工作空间、精度与协同需求匹配，而非随机分配。湿化学任务在单臂夹爪协议中占 6/9，在双臂夹爪协议中占 10/19，因此跨组差异无法完全将本体复杂度与任务组成区分开来。</li>
+                  <li><strong>模型与框架耦合：</strong>资源消耗对比跨越不同基础模型及其对应编码框架，无法单独剥离“思考时长”对“视觉巡检”的因果效应。</li>
+                  <li><strong>构型与任务组成混杂：</strong>机器人构型依据工作空间、精度与协同需求匹配而非随机分配。湿化学任务在单臂夹爪协议中占 6/9，在双臂夹爪中占 10/19，跨组差异无法完全将本体复杂度与任务构成剥离。</li>
                 </ul>
               </div>
             </details>
           </div>
         </section>
 
-        <!-- ======================= 05 讨论与局限 ======================= -->
+        <!-- ======================= 讨论与局限 ======================= -->
         <section class="report-section" data-report-section id="report-discussion">
           <div class="report-chapter-head">
             <h2>讨论与局限</h2>
           </div>
-          <p>对八个前沿编码智能体在 LabAtlas 上的系统评测，为构建自主科学智能体指明了三项优先方向：</p>
+          <p>上述实证结果为自主科学智能体的研究指明了三项优先方向：</p>
           <ol>
-            <li><strong>将认识论验证嵌入控制闭环。</strong>智能体应主动核验稳态窗口、成对基线以及无遮挡读数是否真实成立，而非默认某一驱动动作执行后即告成功。</li>
-            <li><strong>研究推理思考与视觉巡检之间的时间分配。</strong>超时最多的两个配置同时表现出更高的文本输出量与更少的图像请求次数——这提示有必要在固定时间预算下开展关于“思考 vs. 巡检”比例分配的受控实验。</li>
-            <li><strong>超越刚体抓取与放置。</strong>真正桥接计算型 AI 科学家与物理实验室，要求智能体掌握针对流体、颗粒物、玻璃器皿以及双臂协同操作的闭环控制能力。</li>
+            <li><strong>将认识论核验嵌入控制闭环。</strong>智能体应主动检验稳态窗口、成对基线与无遮挡读数是否真正成立，而非假设驱动动作完成即代表实验成立。</li>
+            <li><strong>厘清推理与视觉巡检的时间配比。</strong>超时最多的两个配置兼具更高文本输出与更少图像请求，提示有必要在固定预算下开展受控的时间分配实验。</li>
+            <li><strong>超越刚体抓取与放置。</strong>连接计算型 AI 科学家与物理实验室，核心在于流体、颗粒物、玻璃器皿及双臂协同操作的闭环稳定性。</li>
           </ol>
-          <p><strong>研究局限。</strong>尽管 LabAtlas 覆盖 8 个学科的 45 项实验协议，当前规模仍使部分细分统计组样本偏小。由于基准直接给定科学问题与书面方案，且每个智能体在每项协议上仅运行 1 次，本评测刻画的是单次执行能力，而非开放式实验设计或多次运行的随机方差。跨家族对比耦合了模型与框架，机器人构型按任务匹配而非随机指派，且仿真工作单元尚不能完全还原真实实验室中的标定漂移、接触不确定性、传感器噪声与复杂化学过程。</p>
-          <p><strong>未来展望。</strong>将 LabAtlas 扩展至更多学科、引入重复试次与开放式实验设计任务，并在真实物理仪器上开展受控对照验证，将直接检验具身科学智能体在真实实验噪声下的 Sim-to-Real 迁移能力。</p>
+          <p><strong>研究局限。</strong>尽管覆盖 8 个学科的 45 项实验，部分细分统计组样本规模仍偏小。基准直接给定科学问题与书面协议，且每个智能体每项实验仅运行 1 次，反映单次执行能力而非开放式实验设计或跨次随机方差。跨家族对比耦合了模型与框架，构型按任务匹配而非随机指派，仿真工作单元亦无法完全再现真实实验室中的标定漂移、接触不确定性与噪声。</p>
+          <p><strong>未来展望。</strong>扩展学科覆盖、引入重复试次与开放式设计任务，并在真实物理仪器上开展对照验证，将直接检验具身科学智能体在真实噪声下的 Sim-to-Real 泛化能力。</p>
         </section>
 
-        <!-- ======================= 探索与引用 ======================= -->
+        <!-- ======================= 参考文献 ======================= -->
+        <section class="report-section" data-report-section id="report-references">
+          <div class="report-chapter-head">
+            <h2>参考文献</h2>
+          </div>
+          <ol class="report-ref-list">
+            <li id="ref-1"><span class="ref-num">[1]</span><span class="ref-body">C. Lu, C. Lu, R. T. Lange, J. Foerster, J. Clune, and D. Ha. <em>The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery.</em> <span class="ref-venue">arXiv:2408.06292, 2024.</span></span></li>
+            <li id="ref-2"><span class="ref-num">[2]</span><span class="ref-body">Y. Yamada, R. T. Lange, C. Lu, S. Hu, C. Lu, J. Foerster, J. Clune, and D. Ha. <em>The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search.</em> <span class="ref-venue">arXiv:2504.08066, 2025.</span></span></li>
+            <li id="ref-3"><span class="ref-num">[3]</span><span class="ref-body">D. A. Boiko, R. MacKnight, B. Kline, and G. Gomes. <em>Autonomous Chemical Research with Large Language Models.</em> <span class="ref-venue">Nature, 2023.</span></span></li>
+            <li id="ref-4"><span class="ref-num">[4]</span><span class="ref-body">A. M. Bran, S. Cox, O. Schilter, C. Baldassari, A. D. White, and P. Schwaller. <em>Augmenting Large Language Models with Chemistry Tools.</em> <span class="ref-venue">Nature Machine Intelligence, 2024.</span></span></li>
+            <li id="ref-5"><span class="ref-num">[5]</span><span class="ref-body">B. Burger, P. M. Maffettone, V. V. Gusev, C. M. Aitchison, Y. Bai, et al. <em>A Mobile Robotic Chemist.</em> <span class="ref-venue">Nature, 2020.</span></span></li>
+            <li id="ref-6"><span class="ref-num">[6]</span><span class="ref-body">B. P. MacLeod, F. G. L. Parlane, T. D. Morrissey, F. H&auml;se, L. M. Roch, K. E. Dettelbach, et al. <em>Self-Driving Laboratory for Accelerated Discovery of Thin-Film Materials.</em> <span class="ref-venue">Science Advances, 2020.</span></span></li>
+            <li id="ref-7"><span class="ref-num">[7]</span><span class="ref-body">N. J. Szymanski, B. Rendy, Y. Fei, R. E. Kumar, T. He, et al. <em>An Autonomous Laboratory for the Accelerated Synthesis of Inorganic Materials.</em> <span class="ref-venue">Nature, 2023.</span></span></li>
+            <li id="ref-8"><span class="ref-num">[8]</span><span class="ref-body">G. Tom, S. P. Schmid, S. G. Baird, Y. Cao, K. Darvish, et al. <em>Self-Driving Laboratories for Chemistry and Materials Science.</em> <span class="ref-venue">Chemical Reviews, 2024.</span></span></li>
+            <li id="ref-9"><span class="ref-num">[9]</span><span class="ref-body">M. R. Behrens, H. C. Fuller, E. R. Swist, J. Wu, M. M. Islam, Z. Long, W. C. Ruder, and R. Steward Jr. <em>Open-source, 3D-printed peristaltic pumps for small volume point-of-care liquid handling.</em> <span class="ref-venue">Scientific Reports, 2020.</span></span></li>
+            <li id="ref-10"><span class="ref-num">[10]</span><span class="ref-body">J. M. Laurent, J. D. Janizek, M. Ruzo, M. M. Hinks, M. J. Hammerling, et al. <em>LAB-Bench: Measuring Capabilities of Language Models for Biology Research.</em> <span class="ref-venue">arXiv:2407.10362, 2024.</span></span></li>
+            <li id="ref-11"><span class="ref-num">[11]</span><span class="ref-body">Z. Chen, S. Chen, Y. Ning, et al. <em>ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery.</em> <span class="ref-venue">ICLR, 2025.</span></span></li>
+            <li id="ref-12"><span class="ref-num">[12]</span><span class="ref-body">S. James, Z. Ma, D. R. Arrojo, and A. J. Davison. <em>RLBench: The Robot Learning Benchmark and Learning Environment.</em> <span class="ref-venue">IEEE RA-L, 2020.</span></span></li>
+            <li id="ref-13"><span class="ref-num">[13]</span><span class="ref-body">B. Liu, Y. Zhu, C. Gao, Y. Feng, Q. Liu, Y. Zhu, and P. Stone. <em>LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning.</em> <span class="ref-venue">NeurIPS, 2023.</span></span></li>
+            <li id="ref-14"><span class="ref-num">[14]</span><span class="ref-body">C. Li, R. Zhang, J. Wong, C. Gokmen, S. Srivastava, et al. <em>BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation.</em> <span class="ref-venue">CoRL, 2023.</span></span></li>
+            <li id="ref-15"><span class="ref-num">[15]</span><span class="ref-body">R. Li, Z. Hu, W. Qu, J. Zhang, Z. Yin, S. Zhang, et al. <em>LabUtopia: High-Fidelity Simulation and Hierarchical Benchmark for Scientific Embodied Agents.</em> <span class="ref-venue">NeurIPS, 2025.</span></span></li>
+            <li id="ref-16"><span class="ref-num">[16]</span><span class="ref-body">Z. Lan, Y. Jiang, R. Wang, X. Xie, R. Zhang, Y. Zhu, et al. <em>AutoBio: A Simulation and Benchmark for Robotic Automation in Digital Biology Laboratory.</em> <span class="ref-venue">ICLR, 2026.</span></span></li>
+            <li id="ref-17"><span class="ref-num">[17]</span><span class="ref-body">X. Wu, Y. Shi, Y. Yang, Y. Wang, Z. Wan, et al. <em>DexBioLab: Benchmarking Dexterous Manipulation with Dynamic Experimental Phenomena in Realistic Laboratories.</em> <span class="ref-venue">arXiv:2610.13643, 2026.</span></span></li>
+            <li id="ref-18"><span class="ref-num">[18]</span><span class="ref-body">K. Wang, Q. Wang, C. Chen, P. Zhang, C. Gui, F. Wang, et al. <em>Embodied First Exam.</em> <span class="ref-venue">arXiv:2611.12177, 2026.</span></span></li>
+            <li id="ref-19"><span class="ref-num">[19]</span><span class="ref-body">NVIDIA. <em>Isaac Sim 6.2.</em> <span class="ref-venue">Robotics simulation software, 2026.</span></span></li>
+            <li id="ref-20"><span class="ref-num">[20]</span><span class="ref-body">Harbor Framework Team. <em>Harbor: A Framework for Evaluating and Optimizing Agents and Models in Container Environments.</em> <span class="ref-venue">Zenodo (doi:10.5281/zenodo.20953922), 2026.</span></span></li>
+          </ol>
+        </section>
+
+        <!-- ======================= 引用 ======================= -->
         <section class="report-section" data-report-section id="report-cite">
           <div class="report-chapter-head">
-            <h2>探索与引用</h2>
+            <h2>引用</h2>
           </div>
           <div class="report-code-block">
             <div class="report-code-head">
@@ -685,6 +723,9 @@
     heatmap: {
       category: '类别',
       noAgent: '无人<br>完成',
+      scaleLow: '0%',
+      scaleMid: '完成率',
+      scaleHigh: '100%',
       groups: ['实验模态', '科学目标'],
       rows: {
         'Physical apparatus': '物理装置实验',
@@ -698,9 +739,21 @@
       },
     },
     resources: {
-      time: { unit: ' 分钟', note: '单次试次计费耗时中位数（上限 2 小时 = 120 分钟；不含活跃模型请求之外的渲染耗时）。' },
-      tokens: { unit: 'k', note: '单次试次输出 token 中位数（千）。Gemini 4 Neon 仅统计已完成的模型响应。' },
-      frames: { unit: ' 帧', note: '单次试次请求的视觉图像帧数中位数（涵盖固定视角与自由视角）。' },
+      time: {
+        unit: ' 分钟',
+        ticks: ['0', '30', '60', '90', '120 分'],
+        note: '单次试次计费耗时中位数（上限 2 小时 = 120 分钟；不含活跃模型请求之外的渲染耗时）。',
+      },
+      tokens: {
+        unit: 'k',
+        ticks: ['0', '65', '130', '195', '260k'],
+        note: '单次试次输出 token 中位数（千）。Gemini 4 Neon 仅统计已完成的模型响应。',
+      },
+      frames: {
+        unit: ' 帧',
+        ticks: ['0', '120', '240', '360', '480 帧'],
+        note: '单次试次请求的视觉图像帧数中位数（涵盖固定视角与自由视角）。',
+      },
     },
     robots: {
       dexTitle: '灵巧手',

@@ -3452,7 +3452,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <link rel="stylesheet" href="assets/atlas-workflow.css"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
-<link rel="stylesheet" href="assets/report.css?v=20261222d"/>
+<link rel="stylesheet" href="assets/report.css?v=20261222e"/>
 <style>
 .hf-short {display:none!important}
 .hf-icon {font:1.08em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -3477,8 +3477,8 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <script src="run-trace.js"></script>
 <script defer src="assets/atlas-explore.js?rank-filters"></script>
 <script defer src="assets/lever-case.js"></script>
-<script defer src="assets/report-zh.js?v=20261222d"></script>
-<script defer src="assets/report.js?v=20261222d"></script>
+<script defer src="assets/report-zh.js?v=20261222e"></script>
+<script defer src="assets/report.js?v=20261222e"></script>
 <script>
 window.LAB_CONFIG = {contactEmail:'awinyimgprocess@gmail.com', paperUrl:'https://arxiv.org/abs/2612.35038', repoUrl:'https://github.com/CSU-JPG/LabAtlas', datasetUrl:'https://huggingface.co/datasets/CSU-JPG/LabAtlas'};
 window.LAB_CONTRIBUTORS = [
@@ -5761,42 +5761,37 @@ document.addEventListener('DOMContentLoaded',init);
       </h1>
       <div class="report-meta">
         <span>December 2026</span>
-        <span>&middot;</span>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
         <span>45 experiments</span>
-        <span>&middot;</span>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
         <span>8 disciplines</span>
-        <span>&middot;</span>
-        <span>360 evaluation trials</span>
-      </div>
-      <div class="report-actions">
-        <a class="report-action-btn primary" href="#/leaderboard">Live Leaderboard</a>
-        <a class="report-action-btn" data-resource="repo" href="#/github">GitHub Code</a>
-        <a class="report-action-btn" data-resource="dataset" href="#/github">Dataset</a>
-        <a class="report-action-btn" data-resource="paper" href="#/arxiv">Paper (arXiv)</a>
-        <a class="report-action-btn" href="#/runs">Agent Runs</a>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
+        <span>360 trials</span>
+        <span class="report-meta-dot" aria-hidden="true">&middot;</span>
+        <a class="report-paper-link" data-resource="paper" href="https://arxiv.org/abs/2612.35038" target="_blank" rel="noopener noreferrer">Paper (arXiv:2612.35038) ↗</a>
       </div>
     </header>
 
-    <p class="report-lead-stat">45 reproducible experiments. 8 scientific disciplines. 10 robotic platforms. 353 verification criteria.</p>
+    <p class="report-lead-stat">45 reproducible experiments &middot; 8 scientific disciplines &middot; 10 robotic platforms &middot; 353 verification criteria</p>
 
     <div class="report-trio">
       <div class="report-trio-card">
-        <h3>What scientific experiments can coding agents run?</h3>
-        <p>From lever balances and Wheatstone bridges to ammonia fountains, UV&ndash;Vis spectrophotometry, and bell-jar ventilation&mdash;agents control single-arm, dual-arm, dexterous-hand, and mobile bimanual robots by writing and revising Python code.</p>
+        <h3>Why is experimentation not just manipulation?</h3>
+        <p>Scientific claims rest on physically verifiable evidence. Accurately moving objects or toggling instruments produces no knowledge without procedural controls and valid observations.</p>
       </div>
       <div class="report-trio-card">
-        <h3>Under what physical-world constraints?</h3>
-        <p>Every trial runs in an isolated Harbor container backed by NVIDIA Isaac Sim 6.2. Agents receive only the written protocol and multi-view RGB-D sensors&mdash;zero teleportation, zero artificial attachment, and no access to private verification criteria.</p>
+        <h3>How do we measure the gap?</h3>
+        <p>Every trial runs in an isolated Harbor sandbox backed by NVIDIA Isaac Sim 6.2. Agents receive only the written protocol and multi-view RGB-D sensors; scoring states remain private.</p>
       </div>
       <div class="report-trio-card">
-        <h3>Where do they actually fall short?</h3>
-        <p>Even the leading agent completes only 57.8% of protocols (26/45), and 1 in 5 trials meeting every applicable handling, control, and sample-processing check still misses a required observation. Every run trace is browsable on this site.</p>
+        <h3>Where do frontier agents stand?</h3>
+        <p>The leading system completes 57.8% of protocols (26/45). Among trials satisfying all applicable handling, control, and sample-processing checks, 20.0% still lack a required observation.</p>
       </div>
     </div>
 
     <div class="report-showcase" aria-label="Representative expert demonstrations">
       <div class="report-showcase-grid" id="reportShowcaseGrid"></div>
-      <p class="report-fig-caption"><strong>Figure 1. Nine representative experiments from LabAtlas.</strong> Each clip replays an oracle-verified expert trajectory rendered in NVIDIA Isaac Sim 6.2 across mechanics, fluid mechanics, optics, electromagnetism, thermophysics, analytical chemistry, and experimental biology. Click any card to inspect its full protocol and agent runs.</p>
+      <p class="report-fig-caption"><strong>Figure 1. Representative LabAtlas experiments.</strong> Nine oracle-verified reference trajectories rendered in NVIDIA Isaac Sim 6.2 spanning mechanics, fluid mechanics, optics, electromagnetism, analytical chemistry, and experimental biology. Select any tile to inspect the protocol and recorded agent traces.</p>
     </div>
 
     <div class="report-layout">
@@ -5818,8 +5813,9 @@ document.addEventListener('DOMContentLoaded',init);
           <li><a class="is-sub" href="#/report?section=report-f4" data-report-target="report-f4">Finding 4 &middot; Overlap</a></li>
           <li><a class="is-sub" href="#/report?section=report-f5" data-report-target="report-f5">Finding 5 &middot; Dynamics</a></li>
           <li><a href="#/report?section=report-discussion" data-report-target="report-discussion">Discussion</a></li>
+          <li><a href="#/report?section=report-references" data-report-target="report-references">References</a></li>
           <li><a href="#/report?section=report-cite" data-report-target="report-cite">Cite</a></li>
-</ul>
+        </ul>
       </aside>
 
       <article class="report-article">
@@ -5840,58 +5836,60 @@ document.addEventListener('DOMContentLoaded',init);
           <li><a class="is-sub" href="#/report?section=report-f4" data-report-target="report-f4">Finding 4 &middot; Overlap</a></li>
           <li><a class="is-sub" href="#/report?section=report-f5" data-report-target="report-f5">Finding 5 &middot; Dynamics</a></li>
           <li><a href="#/report?section=report-discussion" data-report-target="report-discussion">Discussion</a></li>
+          <li><a href="#/report?section=report-references" data-report-target="report-references">References</a></li>
           <li><a href="#/report?section=report-cite" data-report-target="report-cite">Cite</a></li>
-</ul>
+          </ul>
         </details>
 
-        <!-- ======================= 01 MOTIVATION ======================= -->
+        <!-- ======================= MOTIVATION ======================= -->
         <section class="report-section" data-report-section id="report-motivation">
           <div class="report-chapter-head">
             <h2>Motivation</h2>
           </div>
-          <p>Artificial intelligence is advancing scientific discovery along two largely separate tracks. <strong>Computational AI scientists</strong> generate hypotheses, write data-analysis code, and draft research manuscripts&mdash;yet never touch a physical instrument. Meanwhile, <strong>self-driving laboratories</strong> couple automated hardware with adaptive planning, but still rely heavily on bespoke instrumentation and custom software tailored to narrow workflows.</p>
-          <p>General-purpose embodied AI promises to unite these tracks by letting agents perceive standard workspaces, operate human-designed apparatus, and adapt to live feedback. This raises a direct empirical question: <strong>how close is embodied AI to autonomous experimentation?</strong></p>
+          <p>Artificial intelligence is advancing scientific discovery along two largely decoupled tracks. Computational AI scientists synthesize literature, formulate hypotheses, and write data-analysis code, yet never interact with a physical instrument<a class="report-cite-ref" href="#ref-1" data-ref-target="ref-1">[1–4]</a>. Self-driving laboratories couple automated hardware with adaptive planning, but remain tightly bound to bespoke instrumentation and custom pipelines<a class="report-cite-ref" href="#ref-5" data-ref-target="ref-5">[5–8]</a>.</p>
+          <p>General-purpose embodied AI promises to bridge these tracks by enabling agents to perceive standard workspaces, operate human-designed apparatus, and adapt to live physical feedback. This raises a direct empirical question: <strong>how close is embodied AI to autonomous experimentation?</strong></p>
 
           <div class="viz-paradigm" aria-label="Three paradigms for AI in scientific discovery">
             <div class="viz-paradigm-card">
-              <span class="viz-paradigm-tag">Track A</span>
-              <h4>Computational AI Scientists</h4>
-              <p>Reason over literature, generate hypotheses, and analyze existing tables in software. Strong on digital workflows, disconnected from physical apparatus and live measurement errors.</p>
+              <span class="viz-paradigm-tag">Computational</span>
+              <h4>AI Scientists</h4>
+              <p>Reason over literature, code, and archival tables in software. Strong on digital workflows, detached from physical error modes<a class="report-cite-ref" href="#ref-1" data-ref-target="ref-1">[1–4]</a>.</p>
             </div>
             <div class="viz-paradigm-card">
-              <span class="viz-paradigm-tag">Track B</span>
-              <h4>Bespoke Self-Driving Labs</h4>
-              <p>Automate specialized chemistry or materials pipelines using custom rigs, fixed liquid handlers, and pre-programmed scripts. High throughput, limited transfer to general laboratory tools.</p>
+              <span class="viz-paradigm-tag">Bespoke Automation</span>
+              <h4>Self-Driving Labs</h4>
+              <p>Execute specialized synthesis or materials pipelines on fixed liquid handlers with high throughput, but narrow transfer across general apparatus<a class="report-cite-ref" href="#ref-5" data-ref-target="ref-5">[5–8]</a>.</p>
             </div>
             <div class="viz-paradigm-card is-highlight">
               <span class="viz-paradigm-tag">LabAtlas</span>
               <h4>Embodied Coding Agents</h4>
-              <p>Read a scientific protocol, perceive a frozen simulated workcell via RGB-D cameras, program general-purpose robots to operate instruments, and produce verifiable physical evidence.</p>
+              <p>Interpret written protocols, control general-purpose robots from RGB-D perception, and submit outcomes to independent physical verification.</p>
             </div>
           </div>
 
-          <p>Crucially, <strong>scientific experimentation is not simply robotic manipulation in a laboratory setting</strong>. Moving an object or actuating a switch produces no scientific knowledge unless the surrounding procedure preserves experimental validity. Consider testing how the rotor speed of a <strong>peristaltic pump</strong> affects liquid delivery. A larger collected volume could reflect higher speed, longer timing, or reduced spillage. Isolating the effect of speed requires aligning the cylinders, holding tubing geometry and duration constant, and comparing measured volumes. In physical science, a measurement carries meaning only together with the procedural controls and live observations that produced it.</p>
+          <p>Scientific experimentation is not simply robotic manipulation placed inside a laboratory. Actuating a switch or transporting glassware yields no scientific evidence unless the surrounding procedure preserves experimental validity. Consider testing how the rotor speed of a <strong>peristaltic pump</strong> affects liquid delivery<a class="report-cite-ref" href="#ref-9" data-ref-target="ref-9">[9]</a>: a larger collected volume could reflect higher speed, longer duration, or reduced spillage. Isolating speed requires aligning cylinders, holding tubing geometry and duration constant, and comparing measured volumes.</p>
 
           <div class="report-callout">
             <span class="report-callout-label">Defining Experimental Evidence</span>
-            <p>In LabAtlas, we define <strong>experimental evidence</strong> as the physically verifiable outcomes a protocol requires&mdash;such as a sustained color change or paired readings taken under controlled conditions. The verifier checks directly from simulator states whether these outcomes occur. Whether the agent verbally recognizes and correctly interprets them is a separate question.</p>
+            <p>In LabAtlas, <strong>experimental evidence</strong> denotes the physically verifiable outcomes prescribed by a protocol&mdash;such as a sustained color change or paired readings taken under controlled conditions. Whether an agent verbally recognizes and correctly interprets those outcomes in text is a distinct question.</p>
           </div>
 
-          <p>Existing evaluations leave this coupling unmeasured by separating cognition from actuation. Scientific reasoning benchmarks probe literature inference and code-based analysis without physical interaction, whereas robotics benchmarks evaluate perception, planning, and manipulation on household or tabletop chores. Recent laboratory simulators narrow the divide with functional apparatus and robotic workflows, yet whether general-purpose coding agents can jointly maintain procedural control, quantitative accuracy, and valid observation across complete experiments remains unknown. LabAtlas was built to measure exactly that gap.</p>
+          <p>Prior evaluations leave this coupling unmeasured by separating reasoning from execution. Scientific reasoning suites test literature inference and analysis code without physical interaction<a class="report-cite-ref" href="#ref-10" data-ref-target="ref-10">[10, 11]</a>, whereas robotics benchmarks emphasize tabletop or household manipulation without experimental controls<a class="report-cite-ref" href="#ref-12" data-ref-target="ref-12">[12–14]</a>. Digital laboratory simulators raise apparatus fidelity<a class="report-cite-ref" href="#ref-15" data-ref-target="ref-15">[15–17]</a>, and agentic robotics exams test coding agents under physical constraints<a class="report-cite-ref" href="#ref-18" data-ref-target="ref-18">[18]</a>, yet whether general-purpose coding agents jointly sustain procedural control, quantitative precision, and valid observation remains unquantified.</p>
         </section>
 
-        <!-- ======================= 02 BENCHMARK DESIGN ======================= -->
+        <!-- ======================= BENCHMARK DESIGN ======================= -->
         <section class="report-section" data-report-section id="report-design">
           <div class="report-chapter-head">
             <h2>Benchmark Design</h2>
           </div>
-          <p>LabAtlas spans <strong>45 reproducible simulated experiments</strong> drawn from established scientific literature (including classic principles published in <em>Nature</em> and <em>Science</em>), university laboratory courses, textbooks, the <em>Journal of Chemical Education</em>, recorded demonstrations, and manufacturer operating manuals. We adapt each source procedure into a structured protocol specifying initial apparatus state, scientific interventions, controlled variables, and expected observable outcomes&mdash;while leaving planning and robotic execution entirely to the agent.</p>
+          <p>LabAtlas comprises <strong>45 reproducible simulated experiments</strong> adapted from archival scientific literature (including foundational principles in <em>Nature</em> and <em>Science</em>), university laboratory curricula, textbooks, the <em>Journal of Chemical Education</em>, recorded demonstrations, and instrument manuals. Each source procedure is formalized into a structured protocol specifying initial state, scientific interventions, controlled variables, and required observable outcomes&mdash;leaving all planning and execution to the agent.</p>
 
           <div class="viz-card" aria-label="LabAtlas benchmark composition across 45 experiments">
             <div class="viz-head">
               <div>
-                <h4 class="viz-title">Figure 2. Scope and Composition Across 45 Experiments</h4>
-                <p class="viz-subtitle">Each horizontal bar partitions all 45 experiments once per dimension (353 total verification criteria).</p>
+                <span class="viz-kicker">Figure 2 &middot; Composition</span>
+                <h4 class="viz-title">Scope Across Four Orthogonal Benchmark Dimensions</h4>
+                <p class="viz-subtitle">Each segmented bar partitions all 45 experiments once per dimension (353 total verification criteria).</p>
               </div>
             </div>
             <div class="viz-scope-list">
@@ -5973,9 +5971,9 @@ document.addEventListener('DOMContentLoaded',init);
 
           <div class="report-sub no-rule" data-report-section id="report-apparatus">
             <h3>Real-to-Sim Apparatus &amp; Frozen Workcells</h3>
-            <p>Each instrument is reconstructed from manufacturer photographs, technical drawings, and operating manuals combining physically based materials, collision geometry, and articulated mechanisms. Robots can depress pipette plungers, turn burette stopcocks, adjust clamps, throw switches, and read digital displays. Coupled process models link manipulation directly to observable phenomena&mdash;liquid conservation, dissolution kinetics, gas laws, and optical emission and absorption.</p>
-            <p>We assemble verified apparatus, furnishings, and robots into isolated workcells matched to each task&rsquo;s reach, precision, and coordination demands, and render them with <strong>RTX Real-Time 2.0 in NVIDIA Isaac Sim 6.2</strong> to capture reflection and refraction across glass and liquid interfaces. After stability, reachability, and collision checks, each workcell is frozen as a reproducible initial state. We compare representative simulation outputs against analytical relations to verify consistency with the specified models (while noting that quantifying agreement with real physical instruments would require independent laboratory measurements).</p>
-            <p>Every experiment pairs a frozen initial workcell state with a written scientific protocol, a standard robotic interaction interface, and an independent set of verification criteria. Expert reference trajectories are synthesized via a verification-driven Planner&ndash;Executor&ndash;Verifier loop governed purely by simulator dynamics&mdash;without teleportation, artificial attachment, or relaxed criteria&mdash;and validated by full oracle replay achieving 100% scores across all 45 experiments.</p>
+            <p>Each instrument is reconstructed from manufacturer documentation, technical drawings, and operating manuals, integrating physically based materials, collision geometry, and articulated mechanisms. Robots depress pipette plungers, turn burette stopcocks, adjust clamps, toggle switches, and read digital displays. Coupled process models tie manipulation directly to liquid conservation, dissolution kinetics, gas laws, and optical emission and absorption.</p>
+            <p>Verified apparatus and robots are assembled into isolated workcells matched to each task&rsquo;s reach, precision, and coordination demands, and rendered with RTX Real-Time 2.0 in <strong>NVIDIA Isaac Sim 6.2</strong><a class="report-cite-ref" href="#ref-19" data-ref-target="ref-19">[19]</a> to preserve glass and liquid interface optics. Following stability, reachability, and collision checks, each workcell is frozen as a reproducible initial state and compared against analytical relations for internal model consistency (noting that quantifying agreement with physical instruments requires independent laboratory measurements).</p>
+            <p>Every experiment pairs a frozen initial workcell state with a written scientific protocol, a standard robotic interaction interface, and an independent set of verification criteria. Reference trajectories are synthesized through a verification-driven Planner&ndash;Executor&ndash;Verifier loop governed strictly by simulator dynamics&mdash;without teleportation, artificial attachment, or relaxed tolerances&mdash;and replayed to full 100% validation across all 45 experiments.</p>
           </div>
 
           <div class="report-sub" data-report-section id="report-protocol">
@@ -5984,40 +5982,40 @@ document.addEventListener('DOMContentLoaded',init);
               <div class="report-step-card">
                 <span class="report-step-num">Step 01</span>
                 <h4>Isolated Harbor Sandboxes</h4>
-                <p>The agent container (8 CPUs, 4 GB RAM, 10 GB disk) and simulator container (16 CPUs, 32 GB RAM) run completely isolated. Scoring criteria and ground-truth simulator states remain private.</p>
+                <p>Built on the Harbor framework<a class="report-cite-ref" href="#ref-20" data-ref-target="ref-20">[20]</a>, agent (8 CPUs / 4 GB) and simulator (16 CPUs / 32 GB) containers run completely isolated while grading states remain private.</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">Step 02</span>
                 <h4>Common Programmatic Interface</h4>
-                <p>Agents write and revise Python programs calling RobotClient for kinematics, proprioceptive feedback, fixed-camera RGB-D frames, and free-camera inspection snapshots.</p>
+                <p>Agents write and revise Python programs calling RobotClient for kinematics, proprioception, fixed-camera RGB-D frames, and free-camera inspection snapshots.</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">Step 03</span>
-                <h4>Fair Rendering-Aware Budgets</h4>
-                <p>Standard caps: 2 hours of charged wall-clock time, 1,600 images (1,500 fixed + 100 free-camera views), a protocol-specific simulation-step limit, and up to 2 resets. Simulation pauses during deliberation.</p>
+                <h4>Rendering-Aware Budgets</h4>
+                <p>Standard caps: 2 hours charged wall-clock time, 1,600 images (1,500 fixed + 100 free-camera), protocol step limit, and 2 resets. Simulation pauses during deliberation.</p>
               </div>
               <div class="report-step-card">
                 <span class="report-step-num">Step 04</span>
-                <h4>Private State Verification</h4>
-                <p>Event, state, and duration predicates check geometric tolerances, sustained physical conditions, material transfer, and quantitative instrument readings directly from simulator states.</p>
+                <h4>Independent State Verification</h4>
+                <p>Event, state, and duration predicates read simulator state directly to verify geometric tolerances, sustained conditions, mass transfer, and quantitative readouts.</p>
               </div>
             </div>
             <p>To avoid penalizing agents for simulator rendering outside active thinking, wall-clock charging excludes rendering intervals with no model request in flight. Rendering time counts toward the two-hour limit <strong>only while a model request is active</strong>.</p>
             <p>We report three complementary percentage metrics across the 45 experiments and 353 total criteria:</p>
             <ul>
               <li><strong>CSR (Complete Success Rate):</strong> fraction of all 45 experiments in which every verification criterion is met.</li>
-              <li><strong>GCR (Global Completion Rate):</strong> total satisfied criteria divided by all 353 criteria across the benchmark (every criterion weighted equally).</li>
+              <li><strong>GCR (Global Completion Rate):</strong> total satisfied criteria divided by all 353 criteria across the benchmark (equal criterion weight).</li>
               <li><strong>MCR (Mean Completion Rate):</strong> each experiment&rsquo;s share of satisfied criteria averaged equally across all 45 experiments.</li>
             </ul>
           </div>
         </section>
 
-        <!-- ======================= 03 RESULTS ======================= -->
+        <!-- ======================= RESULTS ======================= -->
         <section class="report-section" data-report-section id="report-results">
           <div class="report-chapter-head">
-            <h2>Frontier Agent Results</h2>
+            <h2>Results</h2>
           </div>
-          <p>We evaluate <strong>eight frontier coding agents</strong> across all 45 experiments, running one trial per agent per experiment for <strong>360 trials in total</strong>. Each agent pairs a foundation model at <strong>High</strong> reasoning effort with its corresponding coding-agent harness. Across model families, comparisons reflect both the model and harness; models sharing Codex allow controlled within-harness comparisons.</p>
+          <p>We evaluate <strong>eight frontier coding agents</strong> across all 45 experiments, running one trial per agent per protocol for <strong>360 trials in total</strong>. Each configuration pairs a foundation model at <strong>High</strong> reasoning effort with its corresponding coding harness. Cross-family comparisons reflect both model and harness; models sharing Codex offer controlled within-harness comparisons.</p>
 
           <div class="report-table-wrap">
             <table class="report-table">
@@ -6090,14 +6088,14 @@ document.addEventListener('DOMContentLoaded',init);
               </tbody>
             </table>
           </div>
-          <p><strong>GPT-6.3 Astra</strong> leads by a wide margin, completing 26 of 45 experiments (57.8% CSR, 73.7% GCR, 76.8% MCR)&mdash;the only agent to solve more than half the benchmark. Across all 360 trials, agents complete 69 (19.2%) spanning 29 unique experiments, leaving <strong>16 protocols uncompleted by any agent</strong>. You can explore every task score on the <a href="#/leaderboard">Leaderboard</a> or inspect execution recordings in <a href="#/runs">Agent Runs</a>.</p>
+          <p><strong>GPT-6.3 Astra</strong> leads by a decisive margin, completing 26 of 45 experiments (57.8% CSR, 73.7% GCR, 76.8% MCR)&mdash;the sole configuration exceeding half the benchmark. Across all 360 trials, 69 (19.2%) complete all criteria, spanning 29 unique experiments and leaving <strong>16 protocols uncompleted by any agent</strong>.</p>
 
           <div class="report-sub" data-report-section id="report-partial">
             <h3>Partial Progress Rarely Converts Into Complete Success</h3>
-            <p>Most incomplete trials are not total failures. Agents satisfy at least one criterion in <strong>186 of the 291 incomplete trials (63.9%)</strong>, reach at least half the criteria in <strong>54</strong>, and fall only one criterion short in <strong>19</strong>. Yet similar partial progress can diverge sharply in complete success.</p>
+            <p>Most incomplete trials are not total failures. Agents satisfy at least one criterion in <strong>186 of the 291 incomplete trials (63.9%)</strong>, reach at least half in <strong>54</strong>, and fall only one criterion short in <strong>19</strong>. Yet comparable partial progress diverges sharply in complete success.</p>
             <div class="report-callout">
-              <span class="report-callout-label">Within-Harness Contrast &middot; Same Codex Version</span>
-              <p><strong>GPT-6.2 Astra</strong> and <strong>GPT-6.2 Sol</strong> achieve nearly identical global completion rates (<strong>46.7% vs. 45.0% GCR</strong>, or 165 vs. 159 of 353 criteria) and both meet at least half the criteria on 23 experiments. Yet GPT-6.2 Astra completes <strong>15 experiments</strong> (with only 2 near-complete trials), whereas GPT-6.2 Sol completes <strong>7</strong> and falls exactly one criterion short on 7 others. Conversely, GPT-6.2 Sol matches Opus 5.5 and Gemini 4 Neon in complete successes (7 each) despite meeting far more criteria overall.</p>
+              <span class="report-callout-label">Within-Harness Contrast &middot; Codex 0.177.1</span>
+              <p><strong>GPT-6.2 Astra</strong> and <strong>GPT-6.2 Sol</strong> post nearly identical global completion rates (<strong>46.7% vs. 45.0% GCR</strong>, 165 vs. 159/353) and both meet at least half the criteria on 23 protocols. Yet GPT-6.2 Astra completes <strong>15 experiments</strong> (only 2 near-misses), whereas GPT-6.2 Sol completes <strong>7</strong> and falls one criterion short on 7 others&mdash;matching Opus 5.5 and Gemini 4 Neon in complete wins despite higher total criterion coverage.</p>
             </div>
             <p>This last-mile gap widens sharply with length. From intermediate (7&ndash;9 criteria) to long protocols (&ge;10), mean completion drops by over half (<strong>37.7% &rarr; 15.1% MCR</strong>), and complete success falls from <strong>18.8% to 2.8% CSR</strong> (2 of 72 trials).</p>
           </div>
@@ -6107,18 +6105,19 @@ document.addEventListener('DOMContentLoaded',init);
             <div class="viz-card" aria-label="Completed experiments by modality and scientific objective">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">Figure 3. Completed Experiments by Modality &amp; Objective</h4>
-                  <p class="viz-subtitle">Counts of fully completed experiments out of category size <em>n</em>. Darker teal indicates a higher completion rate; coral marks protocols completed by no agent.</p>
+                  <span class="viz-kicker">Figure 3 &middot; Breakdown</span>
+                  <h4 class="viz-title">Completed Experiments by Modality &amp; Objective</h4>
+                  <p class="viz-subtitle">Fully completed experiments out of category size <em>n</em>. Darker teal marks higher completion rate; coral marks unsolved tasks.</p>
                 </div>
               </div>
-              <div style="overflow-x:auto" id="vizHeatmap"></div>
+              <div id="vizHeatmap"></div>
               <p class="viz-foot">Wet-laboratory protocols account for <strong>12 of the 16</strong> uncompleted experiments. Across matched lengths (5&ndash;10 criteria), equally weighted CSR remains <strong>25.7%</strong> for physical apparatus versus <strong>9.0%</strong> for wet-laboratory experiments.</p>
             </div>
             <p>GPT-6.3 Astra accounts for half of all wet-lab successes (8 of 21); no other agent exceeds 3, and three complete none. On instrumental analysis (22.9%, 11 of 48 trials), GPT-6.3 Astra solves all 6 protocols while others solve at most 2. Controlled comparisons drive 8 of the 11 tasks separating the top two agents (15 vs. 7), whereas GPT-6.2 Astra leads law verification (5 vs. 4).</p>
           </div>
         </section>
 
-        <!-- ======================= 04 FINDINGS ======================= -->
+        <!-- ======================= FINDINGS ======================= -->
         <section class="report-section" data-report-section id="report-findings">
           <div class="report-chapter-head">
             <h2>Findings</h2>
@@ -6129,11 +6128,12 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-sub no-rule" data-report-section id="report-f1">
             <span class="report-finding-kicker">Finding 1</span>
             <h3>One in five trials meeting all handling, control, and sample-processing requirements still lacks a required observation.</h3>
-            <p>We examine the <strong>34 protocols (272 trials)</strong> requiring both physical operation (object handling or apparatus control) and experimental observation (a process response or quantitative readout). Trials meeting all handling and control criteria are far more likely to yield all required observations: <strong>57 of 81 (70.4%)</strong> versus only <strong>6 of 191 (3.1%)</strong> when an operational criterion is missed.</p>
+            <p>We examine the <strong>34 protocols (272 trials)</strong> requiring both physical operation (object handling or apparatus control) and experimental observation (a process response or quantitative readout). Trials meeting all handling and control criteria yield all required observations far more often: <strong>57 of 81 (70.4%)</strong> versus <strong>6 of 191 (3.1%)</strong> when an operational criterion is missed.</p>
             <div class="viz-card" aria-label="Observation capture conditioned on physical execution outcomes">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">Figure 4. Observation Capture After Successful Operations</h4>
+                  <span class="viz-kicker">Figure 4 &middot; Execution&ndash;Evidence Split</span>
+                  <h4 class="viz-title">Observation Capture After Successful Operations</h4>
                   <p class="viz-subtitle">Same 34 protocols (272 trials) containing both operation and observation criteria.</p>
                 </div>
               </div>
@@ -6160,8 +6160,12 @@ document.addEventListener('DOMContentLoaded',init);
                   </div>
                 </div>
               </div>
+              <div class="viz-legend" style="margin-top:12px">
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#12766e"></i>All required observations captured</span>
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#c2553f"></i>At least one observation missing</span>
+              </div>
             </div>
-            <p>Of the 81 trials meeting all handling and control criteria, <strong>24 (29.6%)</strong> lack at least one required observation. To account for incomplete sample processing, we restrict the analysis to the <strong>70 trials</strong> that also meet all applicable sample-processing criteria. Of these, <strong>14 (20.0%)</strong> still lack a required observation. Across 17 protocols where multiple agents meet all operation and applicable sample-processing criteria, agents diverge on observation capture in <strong>8</strong>.</p>
+            <p>Of the 81 trials meeting all handling and control criteria, <strong>24 (29.6%)</strong> lack at least one required observation. Restricting further to the <strong>70 trials</strong> that also satisfy all applicable sample-processing criteria, <strong>14 (20.0%)</strong> still lack a required observation. Across 17 protocols where multiple agents satisfy all operation and applicable sample-processing criteria, agents diverge on observation capture in <strong>8</strong>.</p>
             <p>Agent totals reflect the same split: <strong>GPT-6.2 Sol</strong> meets more handling and control criteria than <strong>GPT-6.2 Astra</strong> (106 vs. 96 of 191), yet records fewer quantitative readouts (18 vs. 28 of 54).</p>
             <details class="report-scope">
               <summary>Scope &amp; caveats</summary>
@@ -6175,7 +6179,7 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-sub" data-report-section id="report-f2">
             <span class="report-finding-kicker">Finding 2</span>
             <h3>Identical partial scores can hide sharp differences in scientific validity.</h3>
-            <p>Across all 45 protocols, <strong>19 trials fall just one criterion short</strong> of completion. Eleven of these 19 (<strong>57.9%</strong>) miss an observation (7 process responses and 4 quantitative readouts), whereas 8 miss an operational or processing step (5 object handling, 2 sample processing, and 1 apparatus control).</p>
+            <p>Across all 45 protocols, <strong>19 trials fall just one criterion short</strong> of completion. Eleven (<strong>57.9%</strong>) miss an observation (7 process responses and 4 quantitative readouts), whereas 8 miss an operational or processing step (5 object handling, 2 sample processing, and 1 apparatus control).</p>
             <p>For example, <strong>GPT-6.2 Sol</strong> scores <strong>8 out of 9</strong> in both the pendulum and UV&ndash;Vis spectrophotometry experiments&mdash;yet only the latter yields both required measurements:</p>
             <div class="viz-case-grid">
               <div class="viz-case-card">
@@ -6188,20 +6192,20 @@ document.addEventListener('DOMContentLoaded',init);
                 </div>
                 <div class="viz-svg-box">
                   <svg viewBox="0 0 320 92" role="img" aria-label="Pendulum crossings diagram showing 10 crossings spanning 9 periods instead of 10">
-                    <line x1="20" y1="42" x2="300" y2="42" stroke="currentColor" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="20" y1="42" x2="300" y2="42" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.8" stroke-linecap="round"/>
                     <text x="20" y="18" fill="currentColor" font-size="9.5" font-weight="700" opacity="0.72">Same-direction crossings (500 mm)</text>
-                    <g fill="#0d9488">
-                      <circle cx="24" cy="42" r="5"/><circle cx="51" cy="42" r="5"/><circle cx="78" cy="42" r="5"/><circle cx="105" cy="42" r="5"/><circle cx="132" cy="42" r="5"/>
-                      <circle cx="159" cy="42" r="5"/><circle cx="186" cy="42" r="5"/><circle cx="213" cy="42" r="5"/><circle cx="240" cy="42" r="5"/><circle cx="267" cy="42" r="5"/>
+                    <g fill="#12766e">
+                      <circle cx="24" cy="42" r="4.5"/><circle cx="51" cy="42" r="4.5"/><circle cx="78" cy="42" r="4.5"/><circle cx="105" cy="42" r="4.5"/><circle cx="132" cy="42" r="4.5"/>
+                      <circle cx="159" cy="42" r="4.5"/><circle cx="186" cy="42" r="4.5"/><circle cx="213" cy="42" r="4.5"/><circle cx="240" cy="42" r="4.5"/><circle cx="267" cy="42" r="4.5"/>
                     </g>
-                    <circle cx="294" cy="42" r="5.5" fill="none" stroke="#d95d47" stroke-width="2" stroke-dasharray="3 2"/>
-                    <line x1="24" y1="58" x2="267" y2="58" stroke="#0d9488" stroke-width="2"/>
-                    <line x1="267" y1="58" x2="294" y2="58" stroke="#d95d47" stroke-width="2" stroke-dasharray="3 2"/>
-                    <text x="145" y="76" text-anchor="middle" fill="#0d9488" font-size="10" font-weight="700">10 crossings = 9 periods recorded</text>
-                    <text x="294" y="76" text-anchor="middle" fill="#d95d47" font-size="9.5" font-weight="700">#11</text>
+                    <circle cx="294" cy="42" r="5" fill="none" stroke="#c2553f" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <line x1="24" y1="58" x2="267" y2="58" stroke="#12766e" stroke-width="2"/>
+                    <line x1="267" y1="58" x2="294" y2="58" stroke="#c2553f" stroke-width="2" stroke-dasharray="3 2"/>
+                    <text x="145" y="76" text-anchor="middle" fill="#12766e" font-size="10" font-weight="700">10 crossings = 9 periods recorded</text>
+                    <text x="294" y="76" text-anchor="middle" fill="#c2553f" font-size="9.5" font-weight="700">#11</text>
                   </svg>
                 </div>
-                <p>The first crossing starts the clock, so <strong>ten same-direction crossings</strong> span only <strong>nine of the ten periods</strong> required at the longer length&mdash;leaving the longer period unverified under the prescribed timing rule.</p>
+                <p>The first crossing starts the clock, so <strong>ten same-direction crossings</strong> span only <strong>nine of the ten periods</strong> required&mdash;leaving the longer period unverified under the prescribed timing rule.</p>
               </div>
 
               <div class="viz-case-card">
@@ -6215,13 +6219,13 @@ document.addEventListener('DOMContentLoaded',init);
                 <div class="viz-svg-box">
                   <svg viewBox="0 0 320 92" role="img" aria-label="UV-Vis final cuvette return offset gauge showing 0.692 mm versus 0.650 mm tolerance">
                     <text x="20" y="18" fill="currentColor" font-size="9.5" font-weight="700" opacity="0.72">Final cuvette-return offset (mm)</text>
-                    <rect x="20" y="34" width="218" height="16" rx="8" fill="#0d9488" fill-opacity="0.22"/>
-                    <rect x="238" y="34" width="62" height="16" rx="8" fill="#d95d47" fill-opacity="0.24"/>
-                    <line x1="238" y1="26" x2="238" y2="58" stroke="#0d9488" stroke-width="2" stroke-dasharray="3 2"/>
-                    <circle cx="256" cy="42" r="6" fill="#d95d47"/>
-                    <text x="238" y="74" text-anchor="middle" fill="#0d9488" font-size="9.5" font-weight="700">Limit 0.650</text>
-                    <text x="280" y="29" text-anchor="middle" fill="#d95d47" font-size="9.5" font-weight="700">0.692</text>
-                    <text x="115" y="74" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.7">S2: 0.280 A &middot; U: 0.210 A &rarr; 15.0 mg/L</text>
+                    <rect x="20" y="34" width="218" height="14" rx="3" fill="#12766e" fill-opacity="0.22"/>
+                    <rect x="238" y="34" width="62" height="14" rx="3" fill="#c2553f" fill-opacity="0.24"/>
+                    <line x1="238" y1="26" x2="238" y2="56" stroke="#12766e" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <circle cx="256" cy="41" r="5.5" fill="#c2553f"/>
+                    <text x="238" y="74" text-anchor="middle" fill="#12766e" font-size="9.5" font-weight="700">Limit 0.650</text>
+                    <text x="280" y="29" text-anchor="middle" fill="#c2553f" font-size="9.5" font-weight="700">0.692</text>
+                    <text x="115" y="74" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.72">S2: 0.280 A &middot; U: 0.210 A &rarr; 15.0 mg/L</text>
                   </svg>
                 </div>
                 <p>Exceeding the final cuvette-return tolerance (<strong>0.692 mm vs. 0.650 mm</strong>, +0.042 mm) occurs after both readings, leaving both absorbances and the <strong>15.0 mg/L</strong> concentration estimate intact.</p>
@@ -6231,8 +6235,8 @@ document.addEventListener('DOMContentLoaded',init);
               <summary>More paired-measurement &amp; flame-color examples</summary>
               <div class="report-scope-body">
                 <ul>
-                  <li><strong>Paired measurements:</strong> On the solar cell comparison, GPT-6.2 Sol records 2.35 V at 60&deg; without obtaining a reference voltage at 0&deg;. On viscosity and stereo microscopy, both GPT-6.2 Astra and GPT-6.2 Sol miss one paired reading; only GPT-6.3 Astra obtains both observations in all three paired comparisons.</li>
-                  <li><strong>Flame colors (029):</strong> Both Opus 5.5 and GPT-6.2 Sol score 5/6 and display a yellow flame, yet for opposite reasons: Opus 5.5 completes a verified cleaning cycle but misses the 1.25 s continuous sodium emission window, while GPT-6.2 Sol satisfies the emission window but lacks a verified cleaning record.</li>
+                  <li><strong>Paired measurements:</strong> On the solar cell comparison, GPT-6.2 Sol records 2.35 V at 60&deg; without obtaining a reference voltage at 0&deg;. On viscosity and stereo microscopy, both GPT-6.2 Astra and GPT-6.2 Sol miss one paired reading; only GPT-6.3 Astra obtains both observations across all three paired comparisons.</li>
+                  <li><strong>Flame colors (029):</strong> Both Opus 5.5 and GPT-6.2 Sol score 5/6 and display a yellow flame for opposite reasons: Opus 5.5 completes a verified cleaning cycle but misses the 1.25 s continuous sodium emission window, while GPT-6.2 Sol satisfies the emission window without a verified cleaning record.</li>
                 </ul>
               </div>
             </details>
@@ -6242,12 +6246,13 @@ document.addEventListener('DOMContentLoaded',init);
           <div class="report-sub" data-report-section id="report-f3">
             <span class="report-finding-kicker">Finding 3</span>
             <h3>On 14 of the 16 uncompleted protocols, the best single trial covers every criterion met by any agent.</h3>
-            <p>We examine how often agents miss the same criteria across the <strong>16 experiments (149 criteria)</strong> that no agent completes. Across these protocols, the best single trial covers <strong>76 criteria (51.0%)</strong>, yet pooling all eight agents adds only three criteria (79 of 149), leaving <strong>70 criteria (47.0%)</strong> unmet by every agent. Pooling helps in only two protocols: buffer preparation (8 &rarr; 9 of 9, where every criterion is individually achievable) and the iodine test for starch (7 &rarr; 9 of 10).</p>
+            <p>Across the <strong>16 experiments (149 criteria)</strong> that no agent completes, the best single trial covers <strong>76 criteria (51.0%)</strong>, yet pooling all eight agents adds only three criteria (79 of 149), leaving <strong>70 criteria (47.0%)</strong> unmet by every agent. Pooling helps in only two protocols: buffer preparation (8 &rarr; 9 of 9, where every criterion is individually achievable) and the iodine test for starch (7 &rarr; 9 of 10).</p>
             <div class="viz-card" aria-label="Stage-level miss rates across all 45 experiments">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">Figure 5. Criterion Miss Rates by Execution Stage</h4>
-                  <p class="viz-subtitle">Grouped across all 45 experiments. An unmet later-stage criterion can reflect either step difficulty or an earlier failure that blocked access to it.</p>
+                  <span class="viz-kicker">Figure 5 &middot; Bottlenecks</span>
+                  <h4 class="viz-title">Criterion Miss Rates by Execution Stage</h4>
+                  <p class="viz-subtitle">Aggregated across all 45 experiments; an unmet later-stage criterion may reflect step difficulty or an earlier blocking failure.</p>
                 </div>
               </div>
               <div class="viz-stage-list">
@@ -6255,6 +6260,7 @@ document.addEventListener('DOMContentLoaded',init);
                 <div class="viz-stage-row"><strong>Manipulation</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:70.1%"></div></div><span class="viz-stage-val">70.1% (880/1,255)</span></div>
                 <div class="viz-stage-row"><strong>Observation</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:69.4%"></div></div><span class="viz-stage-val">69.4%</span></div>
                 <div class="viz-stage-row"><strong>Preparation</strong><div class="viz-stage-track"><div class="viz-stage-fill" style="width:49.2%"></div></div><span class="viz-stage-val">49.2%</span></div>
+                <div class="viz-axis-row is-stage" aria-hidden="true"><span></span><div class="viz-axis-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div>
               </div>
               <p class="viz-foot">By volume, <strong>manipulation</strong> accounts for the largest share of all unmet criteria (<strong>880 of 1,881, or 46.8%</strong>). Across ten operation types, every agent shows its highest miss rates in <strong>dosing and transfer</strong> (28.6&ndash;100%), <strong>mixing and stirring</strong> (33.3&ndash;100%), or both&mdash;operations central to the wet-laboratory protocols in the Results section.</p>
             </div>
@@ -6296,7 +6302,8 @@ document.addEventListener('DOMContentLoaded',init);
             <div class="viz-card" aria-label="Cross-agent overlap and minimal covering set across 45 experiments">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">Figure 6. Minimal Covering Set &amp; 45-Experiment Status Map</h4>
+                  <span class="viz-kicker">Figure 6 &middot; Coverage</span>
+                  <h4 class="viz-title">Minimal Covering Set &amp; 45-Experiment Status Map</h4>
                   <p class="viz-subtitle">Independent trials pooled across agents, counting each completed experiment once.</p>
                 </div>
               </div>
@@ -6311,7 +6318,7 @@ document.addEventListener('DOMContentLoaded',init);
                     <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:2.2%"></div></div>
                   </div>
                   <div class="viz-ladder-row">
-                    <div class="viz-ladder-meta"><strong>+ GPT-6.2 Astra (Gas vol., Boyle&rsquo;s law)</strong><span>28 / 45 (62.2%)</span></div>
+                    <div class="viz-ladder-meta"><strong>+ GPT-6.2 Astra (Boyle&rsquo;s law)</strong><span>28 / 45 (62.2%)</span></div>
                     <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:4.4%"></div></div>
                   </div>
                   <div class="viz-ladder-row">
@@ -6322,12 +6329,13 @@ document.addEventListener('DOMContentLoaded',init);
                     <div class="viz-ladder-meta"><strong>All 8 agents pooled</strong><span>29 / 45 (64.4%)</span></div>
                     <div class="viz-ladder-track"><div class="viz-ladder-base" style="width:57.8%"></div><div class="viz-ladder-gain" style="width:6.6%"></div></div>
                   </div>
+                  <div class="viz-axis-ticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
                 </div>
                 <div class="viz-tile-wrap">
                   <div class="viz-tile-grid" aria-label="45 experiment tiles"><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile lead" title="Completed by GPT-6.3 Astra"></div><div class="viz-tile add" title="Additional success (GPT-6.2 Astra / Opus 5.5 / Gemini 4 Carbon)"></div><div class="viz-tile add" title="Additional success (GPT-6.2 Astra / Opus 5.5 / Gemini 4 Carbon)"></div><div class="viz-tile add" title="Additional success (GPT-6.2 Astra / Opus 5.5 / Gemini 4 Carbon)"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div><div class="viz-tile open" title="Uncompleted by all 8 agents"></div></div>
                   <div class="viz-legend">
-                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#0b72b5"></i>GPT-6.3 Astra (26)</span>
-                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#0d9488"></i>Others only (3)</span>
+                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#1b3a5c"></i>GPT-6.3 Astra (26)</span>
+                    <span class="viz-legend-item"><i class="viz-swatch" style="background:#12766e"></i>Others only (3)</span>
                     <span class="viz-legend-item"><i class="viz-swatch" style="background:transparent;border:1px dashed var(--strong-line)"></i>Uncompleted (16)</span>
                   </div>
                 </div>
@@ -6346,7 +6354,8 @@ document.addEventListener('DOMContentLoaded',init);
             <div class="viz-card" aria-label="Interactive resource accounting chart across 8 agents">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">Figure 7. Resource Use Across All Eight Agents</h4>
+                  <span class="viz-kicker">Figure 7 &middot; Resource Use</span>
+                  <h4 class="viz-title">Resource Use Across All Eight Agents</h4>
                   <p class="viz-subtitle">Median recorded values across 45 scored trials per configuration.</p>
                 </div>
                 <div class="viz-toggle" role="group" aria-label="Resource metric toggle">
@@ -6362,7 +6371,8 @@ document.addEventListener('DOMContentLoaded',init);
             <div class="viz-card" aria-label="Interactive performance comparison across robot configurations">
               <div class="viz-head">
                 <div>
-                  <h4 class="viz-title">Figure 8. Single-Arm vs. Dual-Arm Robot Configurations</h4>
+                  <span class="viz-kicker">Figure 8 &middot; Embodiments</span>
+                  <h4 class="viz-title">Single-Arm vs. Dual-Arm Robot Configurations</h4>
                   <p class="viz-subtitle">Compare Mean Completion Rate (MCR) and Complete Success Rate (CSR); badges show dual &minus; single difference.</p>
                 </div>
                 <div class="viz-toggle" role="group" aria-label="Robot metric toggle">
@@ -6372,8 +6382,8 @@ document.addEventListener('DOMContentLoaded',init);
               </div>
               <div class="viz-robots-grid" id="vizRobotsGrid"></div>
               <div class="viz-legend" style="margin-top:14px">
-                <span class="viz-legend-item"><i class="viz-swatch" style="background:#3b82f6"></i>1-arm</span>
-                <span class="viz-legend-item"><i class="viz-swatch" style="background:#0f766e"></i>2-arm (includes 2 mobile bimanual gripper tasks)</span>
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#2c6aa0"></i>1-arm</span>
+                <span class="viz-legend-item"><i class="viz-swatch" style="background:#12766e"></i>2-arm (includes 2 mobile bimanual gripper tasks)</span>
               </div>
             </div>
 
@@ -6389,25 +6399,54 @@ document.addEventListener('DOMContentLoaded',init);
           </div>
         </section>
 
-        <!-- ======================= 05 DISCUSSION ======================= -->
+        <!-- ======================= DISCUSSION ======================= -->
         <section class="report-section" data-report-section id="report-discussion">
           <div class="report-chapter-head">
             <h2>Discussion &amp; Limitations</h2>
           </div>
           <p>These results point to three priorities for advancing autonomous scientific agents:</p>
           <ol>
-            <li><strong>Place epistemic verification inside the control loop.</strong> Agents should actively monitor whether steady-state windows, paired baselines, and unobstructed readouts actually hold rather than assuming an actuated step succeeded.</li>
-            <li><strong>Study time allocation between deliberation and visual inspection.</strong> The two configurations with the most timeouts also generate more text and request fewer images than the leading agent&mdash;motivating controlled experiments on how agents should divide a fixed time budget between reasoning and inspection.</li>
+            <li><strong>Place epistemic verification inside the control loop.</strong> Agents should actively verify whether steady-state windows, paired baselines, and unobstructed readouts hold rather than assuming an actuated step succeeded.</li>
+            <li><strong>Study time allocation between deliberation and visual inspection.</strong> The two configurations with the most timeouts also generate more text and request fewer images than the leading agent&mdash;motivating controlled experiments on dividing a fixed time budget between reasoning and inspection.</li>
             <li><strong>Move beyond rigid pick-and-place.</strong> Bridging computational AI scientists and physical laboratories requires closed-loop handling of fluids, particulates, glassware, and coordinated bimanual manipulation.</li>
           </ol>
           <p><strong>Limitations.</strong> Although LabAtlas spans 45 protocols across eight disciplines, its current task scale leaves some subgroups small. Because the benchmark provides the scientific question and written protocol and runs one trial per agent per protocol, it evaluates single-run execution rather than open-ended experimental design or run-to-run variance. Cross-family comparisons couple models with their harnesses, robot configurations are matched to tasks rather than randomized, and simulated workcells cannot capture the full calibration drift, contact uncertainty, sensor noise, and chemical complexity of physical laboratories.</p>
           <p><strong>Looking ahead.</strong> Scaling LabAtlas to additional disciplines, adding repeated trials and open-ended experimental design tasks, and validating matched controlled comparisons on physical apparatus will directly test sim-to-real transfer under real laboratory noise.</p>
         </section>
 
+        <!-- ======================= REFERENCES ======================= -->
+        <section class="report-section" data-report-section id="report-references">
+          <div class="report-chapter-head">
+            <h2>References</h2>
+          </div>
+          <ol class="report-ref-list">
+            <li id="ref-1"><span class="ref-num">[1]</span><span class="ref-body">C. Lu, C. Lu, R. T. Lange, J. Foerster, J. Clune, and D. Ha. <em>The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery.</em> <span class="ref-venue">arXiv:2408.06292, 2024.</span></span></li>
+            <li id="ref-2"><span class="ref-num">[2]</span><span class="ref-body">Y. Yamada, R. T. Lange, C. Lu, S. Hu, C. Lu, J. Foerster, J. Clune, and D. Ha. <em>The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search.</em> <span class="ref-venue">arXiv:2504.08066, 2025.</span></span></li>
+            <li id="ref-3"><span class="ref-num">[3]</span><span class="ref-body">D. A. Boiko, R. MacKnight, B. Kline, and G. Gomes. <em>Autonomous Chemical Research with Large Language Models.</em> <span class="ref-venue">Nature, 2023.</span></span></li>
+            <li id="ref-4"><span class="ref-num">[4]</span><span class="ref-body">A. M. Bran, S. Cox, O. Schilter, C. Baldassari, A. D. White, and P. Schwaller. <em>Augmenting Large Language Models with Chemistry Tools.</em> <span class="ref-venue">Nature Machine Intelligence, 2024.</span></span></li>
+            <li id="ref-5"><span class="ref-num">[5]</span><span class="ref-body">B. Burger, P. M. Maffettone, V. V. Gusev, C. M. Aitchison, Y. Bai, et al. <em>A Mobile Robotic Chemist.</em> <span class="ref-venue">Nature, 2020.</span></span></li>
+            <li id="ref-6"><span class="ref-num">[6]</span><span class="ref-body">B. P. MacLeod, F. G. L. Parlane, T. D. Morrissey, F. H&auml;se, L. M. Roch, K. E. Dettelbach, et al. <em>Self-Driving Laboratory for Accelerated Discovery of Thin-Film Materials.</em> <span class="ref-venue">Science Advances, 2020.</span></span></li>
+            <li id="ref-7"><span class="ref-num">[7]</span><span class="ref-body">N. J. Szymanski, B. Rendy, Y. Fei, R. E. Kumar, T. He, et al. <em>An Autonomous Laboratory for the Accelerated Synthesis of Inorganic Materials.</em> <span class="ref-venue">Nature, 2023.</span></span></li>
+            <li id="ref-8"><span class="ref-num">[8]</span><span class="ref-body">G. Tom, S. P. Schmid, S. G. Baird, Y. Cao, K. Darvish, et al. <em>Self-Driving Laboratories for Chemistry and Materials Science.</em> <span class="ref-venue">Chemical Reviews, 2024.</span></span></li>
+            <li id="ref-9"><span class="ref-num">[9]</span><span class="ref-body">M. R. Behrens, H. C. Fuller, E. R. Swist, J. Wu, M. M. Islam, Z. Long, W. C. Ruder, and R. Steward Jr. <em>Open-source, 3D-printed peristaltic pumps for small volume point-of-care liquid handling.</em> <span class="ref-venue">Scientific Reports, 2020.</span></span></li>
+            <li id="ref-10"><span class="ref-num">[10]</span><span class="ref-body">J. M. Laurent, J. D. Janizek, M. Ruzo, M. M. Hinks, M. J. Hammerling, et al. <em>LAB-Bench: Measuring Capabilities of Language Models for Biology Research.</em> <span class="ref-venue">arXiv:2407.10362, 2024.</span></span></li>
+            <li id="ref-11"><span class="ref-num">[11]</span><span class="ref-body">Z. Chen, S. Chen, Y. Ning, et al. <em>ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery.</em> <span class="ref-venue">ICLR, 2025.</span></span></li>
+            <li id="ref-12"><span class="ref-num">[12]</span><span class="ref-body">S. James, Z. Ma, D. R. Arrojo, and A. J. Davison. <em>RLBench: The Robot Learning Benchmark and Learning Environment.</em> <span class="ref-venue">IEEE RA-L, 2020.</span></span></li>
+            <li id="ref-13"><span class="ref-num">[13]</span><span class="ref-body">B. Liu, Y. Zhu, C. Gao, Y. Feng, Q. Liu, Y. Zhu, and P. Stone. <em>LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning.</em> <span class="ref-venue">NeurIPS, 2023.</span></span></li>
+            <li id="ref-14"><span class="ref-num">[14]</span><span class="ref-body">C. Li, R. Zhang, J. Wong, C. Gokmen, S. Srivastava, et al. <em>BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation.</em> <span class="ref-venue">CoRL, 2023.</span></span></li>
+            <li id="ref-15"><span class="ref-num">[15]</span><span class="ref-body">R. Li, Z. Hu, W. Qu, J. Zhang, Z. Yin, S. Zhang, et al. <em>LabUtopia: High-Fidelity Simulation and Hierarchical Benchmark for Scientific Embodied Agents.</em> <span class="ref-venue">NeurIPS, 2025.</span></span></li>
+            <li id="ref-16"><span class="ref-num">[16]</span><span class="ref-body">Z. Lan, Y. Jiang, R. Wang, X. Xie, R. Zhang, Y. Zhu, et al. <em>AutoBio: A Simulation and Benchmark for Robotic Automation in Digital Biology Laboratory.</em> <span class="ref-venue">ICLR, 2026.</span></span></li>
+            <li id="ref-17"><span class="ref-num">[17]</span><span class="ref-body">X. Wu, Y. Shi, Y. Yang, Y. Wang, Z. Wan, et al. <em>DexBioLab: Benchmarking Dexterous Manipulation with Dynamic Experimental Phenomena in Realistic Laboratories.</em> <span class="ref-venue">arXiv:2610.13643, 2026.</span></span></li>
+            <li id="ref-18"><span class="ref-num">[18]</span><span class="ref-body">K. Wang, Q. Wang, C. Chen, P. Zhang, C. Gui, F. Wang, et al. <em>Embodied First Exam.</em> <span class="ref-venue">arXiv:2611.12177, 2026.</span></span></li>
+            <li id="ref-19"><span class="ref-num">[19]</span><span class="ref-body">NVIDIA. <em>Isaac Sim 6.2.</em> <span class="ref-venue">Robotics simulation software, 2026.</span></span></li>
+            <li id="ref-20"><span class="ref-num">[20]</span><span class="ref-body">Harbor Framework Team. <em>Harbor: A Framework for Evaluating and Optimizing Agents and Models in Container Environments.</em> <span class="ref-venue">Zenodo (doi:10.5281/zenodo.20953922), 2026.</span></span></li>
+          </ol>
+        </section>
+
         <!-- ======================= CITE ======================= -->
         <section class="report-section" data-report-section id="report-cite">
           <div class="report-chapter-head">
-            <h2>Explore &amp; Cite</h2>
+            <h2>Cite</h2>
           </div>
           <div class="report-code-block">
             <div class="report-code-head">

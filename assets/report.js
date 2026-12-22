@@ -20,6 +20,9 @@
     heatmap: {
       category: 'Category',
       noAgent: 'No<br>agent',
+      scaleLow: '0%',
+      scaleMid: 'Completion rate',
+      scaleHigh: '100%',
       groups: ['Experimental modality', 'Scientific objective'],
       rows: {
         'Physical apparatus': 'Physical apparatus',
@@ -33,9 +36,21 @@
       },
     },
     resources: {
-      time: { unit: ' min', note: 'Median charged time per trial (2-hour limit = 120 min; excludes rendering outside active model requests).' },
-      tokens: { unit: 'k', note: 'Median output tokens per trial (thousands). Gemini 4 Neon covers completed model responses only.' },
-      frames: { unit: '', note: 'Median visual image frames requested per trial across fixed and free-camera views.' },
+      time: {
+        unit: ' min',
+        ticks: ['0', '30', '60', '90', '120 min'],
+        note: 'Median charged time per trial (2-hour limit = 120 min; excludes rendering outside active model requests).',
+      },
+      tokens: {
+        unit: 'k',
+        ticks: ['0', '65', '130', '195', '260k'],
+        note: 'Median output tokens per trial (thousands). Gemini 4 Neon covers completed model responses only.',
+      },
+      frames: {
+        unit: '',
+        ticks: ['0', '120', '240', '360', '480'],
+        note: 'Median visual image frames requested per trial across fixed and free-camera views.',
+      },
     },
     robots: {
       dexTitle: 'Dexterous Hands',
@@ -60,7 +75,6 @@
   let vidObserver = null;
   let showcaseVideos = [];
 
-  // Static datasets (identical across EN and ZH)
   const showcaseIds = ['003', '012', '017', '018', '021', '026', '029', '027', '040'];
 
   const heatmapGroups = [
@@ -93,7 +107,7 @@
     { name: 'Gemini 4 Neon',       time: 114.7, tokens: 205.1, frames: 151 },
     { name: 'Gemini 4 Carbon',     time: 120.0, tokens: 248.8, frames: 158 },
   ];
-  const resMax = { time: 125, tokens: 265, frames: 480 };
+  const resMax = { time: 120, tokens: 260, frames: 480 };
 
   const robotData = [
     { name: 'GPT-6.3 Astra',       dex1: { mcr: 89.1, csr: 75.0 }, dex2: { mcr: 78.4, csr: 61.5 }, grip1: { mcr: 79.9, csr: 66.7 }, grip2: { mcr: 71.7, csr: 47.4 } },
@@ -122,7 +136,6 @@
   }
 
   function applyHydratedResourceLinks() {
-    // Refresh snapshot in case configureResourceLinks() updated any link after our initial read.
     const cfg = window.LAB_CONFIG || {};
     page.querySelectorAll('[data-resource]').forEach((el) => {
       const key = el.dataset.resource;
@@ -187,9 +200,7 @@
   }
 
   function pauseAllShowcase() {
-    for (const v of showcaseVideos) {
-      v.pause();
-    }
+    for (const v of showcaseVideos) v.pause();
   }
 
   function observeShowcaseVideos() {
@@ -244,6 +255,13 @@
     const heatmapMount = document.getElementById('vizHeatmap');
     if (!heatmapMount) return;
     const t = getI18n().heatmap;
+    const scale = `
+      <div class="viz-hm-scale" aria-hidden="true">
+        <span>${t.scaleMid}</span>
+        <span class="viz-hm-scale-low">${t.scaleLow}</span>
+        <div class="viz-hm-ramp"></div>
+        <span class="viz-hm-scale-high">${t.scaleHigh}</span>
+      </div>`;
     const header = `<thead><tr><th class="row-label">${t.category}</th><th>n</th>${hmCols.map((c) => `<th>${c}</th>`).join('')}<th>${t.noAgent}</th></tr></thead>`;
     const body = heatmapGroups.map((g, gi) => {
       const gRow = `<tr class="group-row"><td colspan="11">${t.groups[gi]}</td></tr>`;
@@ -251,15 +269,15 @@
         const displayName = t.rows[r.name] || r.name;
         const cells = r.vals.map((v) => {
           const frac = v / r.n;
-          const alpha = v === 0 ? 0.04 : (0.12 + frac * 0.78).toFixed(2);
-          const color = frac >= 0.58 ? '#ffffff' : 'var(--deep)';
-          return `<td class="hm-cell" style="background:rgba(13,148,136,${alpha});color:${color}" title="${displayName}: ${v}/${r.n} (${(frac * 100).toFixed(1)}%)">${v}</td>`;
+          const alpha = v === 0 ? 0.05 : (0.14 + frac * 0.80).toFixed(2);
+          const color = frac >= 0.56 ? '#ffffff' : 'var(--deep)';
+          return `<td class="hm-cell" style="background:rgba(18,118,110,${alpha});color:${color}" title="${displayName}: ${v}/${r.n} (${(frac * 100).toFixed(1)}%)">${v}</td>`;
         }).join('');
         return `<tr><td class="name-cell">${displayName}</td><td class="n-cell">${r.n}</td>${cells}<td class="hm-none">${r.none}</td></tr>`;
       }).join('');
       return gRow + rows;
     }).join('');
-    heatmapMount.innerHTML = `<table class="viz-heatmap-table">${header}<tbody>${body}</tbody></table>`;
+    heatmapMount.innerHTML = `${scale}<div class="viz-hm-scroll"><table class="viz-heatmap-table">${header}<tbody>${body}</tbody></table></div>`;
   }
 
   function renderResources(metric = currentResMetric) {
@@ -271,7 +289,7 @@
     const cfg = getI18n().resources[metric];
     const maxVal = resMax[metric];
     const sorted = [...resData].sort((a, b) => metric === 'frames' ? b[metric] - a[metric] : a[metric] - b[metric]);
-    resMount.innerHTML = sorted.map((d) => {
+    const rowsHtml = sorted.map((d) => {
       const val = d[metric];
       const pct = Math.min(100, (val / maxVal) * 100);
       const isGeminiWarn = d.name.startsWith('Gemini') && (metric === 'time' || metric === 'tokens' || metric === 'frames');
@@ -282,10 +300,17 @@
       return `
         <div class="viz-res-row">
           <span class="model-name">${d.name}</span>
-          <div class="viz-res-track"><div class="viz-res-fill ${cls}" style="width:${pct.toFixed(1)}%"></div></div>
+          <div class="viz-res-track viz-grid-tracks"><div class="viz-res-fill ${cls}" style="width:${pct.toFixed(1)}%"></div></div>
           <span class="viz-res-val">${label}</span>
         </div>`;
     }).join('');
+    const axisHtml = `
+      <div class="viz-axis-row is-res" aria-hidden="true">
+        <span></span>
+        <div class="viz-axis-ticks">${cfg.ticks.map((tk) => `<span>${tk}</span>`).join('')}</div>
+        <span></span>
+      </div>`;
+    resMount.innerHTML = rowsHtml + axisHtml;
     if (resNote) resNote.textContent = cfg.note;
     for (const btn of resBtns) {
       const active = btn.dataset.resMetric === metric;
@@ -300,21 +325,21 @@
       const b = d[keyDual][metric];
       const diff = +(b - a).toFixed(1);
       const cls = diff < -0.05 ? 'down' : diff > 0.05 ? 'up' : 'flat';
-      const sign = diff > 0 ? '+' : '';
+      const formattedDiff = diff > 0 ? `+${diff.toFixed(1)}` : diff < 0 ? `\u2212${Math.abs(diff).toFixed(1)}` : '0.0';
       return `
         <div class="viz-robot-row">
           <div class="viz-robot-name">
             <span>${d.name}</span>
-            <b class="${cls}">${sign}${diff.toFixed(1)} pp</b>
+            <b class="${cls}">${formattedDiff} pp</b>
           </div>
           <div class="viz-pair-bar" title="${labels.singleTip}: ${a.toFixed(1)}%">
-            <span>1</span>
-            <div class="viz-pair-track"><div class="viz-pair-fill single" style="width:${a}%"></div></div>
+            <span class="viz-pair-tag">1</span>
+            <div class="viz-pair-track viz-mid-tick"><div class="viz-pair-fill single" style="width:${a}%"></div></div>
             <span class="viz-pair-val">${a.toFixed(1)}</span>
           </div>
           <div class="viz-pair-bar" title="${labels.dualTip}: ${b.toFixed(1)}%">
-            <span>2</span>
-            <div class="viz-pair-track"><div class="viz-pair-fill dual" style="width:${b}%"></div></div>
+            <span class="viz-pair-tag">2</span>
+            <div class="viz-pair-track viz-mid-tick"><div class="viz-pair-fill dual" style="width:${b}%"></div></div>
             <span class="viz-pair-val">${b.toFixed(1)}</span>
           </div>
         </div>`;
@@ -356,6 +381,21 @@
         scrollToSection(id, reduce ? 'instant' : 'smooth');
       });
     }
+
+    // Inline scholarly citation links jump smoothly to #ref-N without leaving #/report
+    page.querySelectorAll('[data-ref-target]').forEach((refLink) => {
+      refLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        const refEl = document.getElementById(refLink.dataset.refTarget);
+        if (!refEl || !page.contains(refEl)) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        refEl.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'center' });
+        refEl.classList.remove('is-ref-highlight');
+        void refEl.offsetWidth;
+        refEl.classList.add('is-ref-highlight');
+        setTimeout(() => refEl.classList.remove('is-ref-highlight'), 1900);
+      });
+    });
 
     page.querySelectorAll('[data-copy-target]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -469,7 +509,6 @@
     if (page.hidden) pauseAllShowcase();
   }).observe(page, { attributes: true, attributeFilter: ['hidden'] });
 
-  // Initial language resolution: URL ?lang= takes precedence, then localStorage, default 'en'.
   function resolveInitialLang() {
     try {
       const qMatch = location.hash.match(/\?(.*)$/);

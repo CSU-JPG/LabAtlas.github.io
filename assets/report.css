@@ -1898,3 +1898,401 @@ body[data-theme="dark"] .report-lang-btn.is-active {
   orphans: 2;
   widows: 2;
 }
+
+/* =========================================================================
+   LabAtlas — Global Editorial Polish & Publication-Grade Report Charts
+   ========================================================================= */
+
+/* ---- Global typographic & rendering refinement ---- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--deep);
+}
+
+/* ---- Global floating header refinement ---- */
+.site-header {
+  border-color: color-mix(in srgb, var(--hairline) 92%, transparent) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  box-shadow: 0 1px 2px rgb(var(--shade) / 0.04), 0 10px 28px -18px rgb(var(--shade) / 0.22) !important;
+}
+
+body[data-theme="dark"] .site-header {
+  border-color: rgba(159, 162, 192, 0.22) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px -16px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ---- Subtle site-wide card & button polish ---- */
+.hero-copy .hero-resource-links .hero-pill {
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease !important;
+}
+
+.hero-copy .hero-resource-links .hero-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--strong-line) !important;
+}
+
+.task-card,
+.asset-card {
+  border-color: color-mix(in srgb, var(--hairline) 95%, transparent) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.task-card:hover,
+.asset-card:hover {
+  border-color: var(--strong-line) !important;
+  box-shadow: 0 10px 24px -18px rgb(var(--shade) / 0.28) !important;
+}
+
+#footerTop {
+  border: 1px solid var(--hairline) !important;
+  border-radius: 7px !important;
+  transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+
+#footerTop:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translateY(-1px);
+}
+
+/* ---- EFE-style minimal Paper link in Report hero meta ---- */
+.report-meta {
+  gap: 6px 10px;
+  font-size: 0.88rem;
+  margin-bottom: 0;
+}
+
+.report-meta-dot {
+  opacity: 0.45;
+}
+
+.report-paper-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  padding-bottom: 1px;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.report-paper-link:hover {
+  color: var(--deep);
+  border-bottom-color: var(--deep);
+}
+
+/* ---- Editorial figure kicker & elevated chart cards ---- */
+.viz-card {
+  border-top: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  padding: 20px 22px 18px;
+}
+
+.viz-head {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--hairline) 75%, transparent);
+}
+
+.viz-kicker {
+  display: block;
+  font-family: var(--display, 'Manrope', var(--sans), sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.viz-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
+  font-size: 0.8rem;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+/* ---- Curated scientific chart palette ---- */
+.c-blue-1 { background: #16324f; }
+.c-blue-2 { background: #235789; }
+.c-blue-3 { background: #3b7db8; }
+.c-blue-4 { background: #73a8d6; color: #0c1b2a !important; }
+.c-blue-5 { background: #b4d2ec; color: #0c1b2a !important; }
+.c-teal-1 { background: #0d5c55; }
+.c-teal-2 { background: #12766e; }
+.c-teal-3 { background: #5fb8ae; color: #082420 !important; }
+.c-plum-1 { background: #4a2342; }
+.c-plum-2 { background: #723b62; }
+.c-plum-3 { background: #9b5b83; }
+.c-plum-4 { background: #bf8aa8; color: #241320 !important; }
+.c-plum-5 { background: #dcbfd0; color: #241320 !important; }
+.c-disc-1 { background: #1b3a5c; }
+.c-disc-2 { background: #2c6aa0; }
+.c-disc-3 { background: #0f766e; }
+.c-disc-4 { background: #2b8a82; }
+.c-disc-5 { background: #464e7a; }
+.c-disc-6 { background: #6b4b7b; }
+.c-disc-7 { background: #8c3f59; }
+.c-disc-8 { background: #9c6628; }
+
+.viz-split-seg.ok {
+  background: #12766e;
+  color: #ffffff;
+}
+
+body[data-theme="dark"] .viz-split-seg.ok {
+  background: #2bb5a7;
+  color: #06211e;
+}
+
+.viz-split-seg.miss {
+  background: #c2553f;
+  color: #ffffff;
+}
+
+.viz-stage-fill {
+  background: #c2553f;
+}
+
+.viz-tile.lead {
+  background: #1b3a5c;
+  border-color: #1b3a5c;
+}
+
+body[data-theme="dark"] .viz-tile.lead {
+  background: #4e89c4;
+  border-color: #4e89c4;
+}
+
+.viz-tile.add {
+  background: #12766e;
+  border-color: #12766e;
+}
+
+.viz-ladder-base {
+  background: #1b3a5c;
+}
+
+body[data-theme="dark"] .viz-ladder-base {
+  background: #4e89c4;
+}
+
+.viz-ladder-gain {
+  background: #12766e;
+}
+
+.viz-res-fill {
+  background: #2c6aa0;
+}
+
+.viz-res-fill.warn {
+  background: #c2553f;
+}
+
+.viz-res-fill.good {
+  background: #12766e;
+}
+
+.viz-pair-fill.single {
+  background: #2c6aa0;
+}
+
+.viz-pair-fill.dual {
+  background: #12766e;
+}
+
+body[data-theme="dark"] .viz-pair-fill.dual {
+  background: #2bb5a7;
+}
+
+/* ---- Heatmap color-scale bar ---- */
+.viz-hm-scale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-hm-ramp {
+  width: 96px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(18, 118, 110, 0.08), rgba(18, 118, 110, 0.94));
+  border: 1px solid color-mix(in srgb, var(--hairline) 75%, transparent);
+}
+
+.viz-hm-scroll {
+  overflow-x: auto;
+}
+
+/* ---- Gridlines, midpoint ticks & numeric axes ---- */
+.viz-grid-tracks {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(25% - 1px),
+      color-mix(in srgb, var(--hairline) 75%, transparent) calc(25% - 1px),
+      color-mix(in srgb, var(--hairline) 75%, transparent) 25%
+    ),
+    color-mix(in srgb, var(--mist) 55%, var(--surface)) !important;
+}
+
+.viz-mid-tick {
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 0.5px), color-mix(in srgb, var(--strong-line) 70%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--strong-line) 70%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    color-mix(in srgb, var(--mist) 55%, var(--surface)) !important;
+}
+
+.viz-axis-row {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.viz-axis-row.is-stage {
+  grid-template-columns: 112px minmax(0, 1fr) 132px;
+}
+
+.viz-axis-row.is-res {
+  grid-template-columns: 150px minmax(0, 1fr) 76px;
+}
+
+.viz-axis-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--hairline) 80%, transparent);
+}
+
+.viz-pair-tag {
+  width: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ---- Academic booktabs table polish ---- */
+.report-table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.report-table {
+  border-top: 2px solid var(--deep);
+  border-bottom: 2px solid var(--deep);
+  background: var(--surface);
+}
+
+.report-table thead th {
+  border-bottom: 1px solid var(--strong-line);
+  background: color-mix(in srgb, var(--mist) 38%, var(--surface));
+  letter-spacing: 0.02em;
+}
+
+.report-table tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+.report-table tbody tr:hover {
+  background: color-mix(in srgb, var(--mist) 28%, transparent);
+}
+
+.report-table tbody tr.is-lead {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.report-bar-fill {
+  background: #12766e;
+}
+
+body[data-theme="dark"] .report-bar-fill {
+  background: #2bb5a7;
+}
+
+/* ---- Inline citation superscripts & References list ---- */
+.report-cite-ref {
+  display: inline;
+  margin-left: 1px;
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0 1px;
+  transition: color 0.14s ease;
+}
+
+.report-cite-ref:hover {
+  color: var(--deep);
+  text-decoration: underline;
+}
+
+.report-ref-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.report-ref-list li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--secondary);
+  text-align: left !important;
+  hyphens: none !important;
+  transition: background-color 0.35s ease;
+}
+
+.report-ref-list li .ref-num {
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-ref-list li .ref-venue {
+  color: var(--muted);
+}
+
+.report-ref-list li.is-ref-highlight {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+@media (max-width: 560px) {
+  .viz-axis-row.is-stage {
+    grid-template-columns: 96px minmax(0, 1fr) 74px;
+  }
+  .viz-axis-row.is-res {
+    grid-template-columns: 112px minmax(0, 1fr) 62px;
+  }
+}
