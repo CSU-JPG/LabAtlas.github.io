@@ -4586,10 +4586,11 @@ function summarizeRuns(records=rankingRuns()){
    if(r.status==='solved')row.solved++;
    if(r.passed!=null&&r.total>0){row.points+=r.passed;row.total+=r.total;}
  }
- const rows=[...groups.values()].sort((a,b)=>b.solved-a.solved||b.points-a.points||a.agent.localeCompare(b.agent));
+ const rows=[...groups.values()];
+ rows.forEach(r=>{r.rate=r.tested?r.solved/r.tested:0;});
+ rows.sort((a,b)=>(Math.abs(b.rate-a.rate)>1e-12?b.rate-a.rate:0)||b.points-a.points||b.solved-a.solved||a.agent.localeCompare(b.agent));
  rows.forEach((r,i)=>{
-   r.rate=r.solved/r.tested;
-   r.rank=i&&rows[i-1].solved===r.solved?rows[i-1].rank:i+1;
+   r.rank=i+1;
    r.order=i+1;
  });
  return rows;
