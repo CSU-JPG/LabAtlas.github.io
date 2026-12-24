@@ -3639,7 +3639,7 @@ body[data-theme="dark"] .site-footer .back-top:hover {
 
 #homePage .atlas-home-score-rows {
   display: grid;
-  grid-template-columns: 44px max-content minmax(140px, 1fr) max-content max-content;
+  grid-template-columns: 62px max-content minmax(140px, 1fr) max-content max-content;
   column-gap: 20px;
 }
 
@@ -3653,10 +3653,10 @@ body[data-theme="dark"] .site-footer .back-top:hover {
   background: var(--atlas-surface) !important;
   border-bottom: 1px solid var(--atlas-border);
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 650;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  text-transform: none !important;
   color: var(--atlas-muted);
 }
 
@@ -5300,7 +5300,7 @@ body[data-theme="dark"] #leaderboardPage .atlas-matrix-cell.is-zero {
 
 @media (max-width: 1050px) {
   #homePage .atlas-home-score-rows {
-    grid-template-columns: 40px max-content minmax(90px, 1fr) max-content max-content;
+    grid-template-columns: 54px max-content minmax(90px, 1fr) max-content max-content;
     column-gap: 14px;
   }
   #homePage .atlas-home-score-head,

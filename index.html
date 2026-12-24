@@ -3446,7 +3446,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
   transform:translateY(-50%) scale(1.08);background:#3e3140;
 }
 </style>
-<link rel="stylesheet" href="assets/atlas-polish.css?center-nums"/>
+<link rel="stylesheet" href="assets/atlas-polish.css?clean-head"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
 <link rel="stylesheet" href="assets/atlas-explore.css?center-nums"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
@@ -4843,7 +4843,7 @@ function bindLeaderboardIndex(){
  window.addEventListener('scroll',track,{passive:true});
  window.addEventListener('resize',track);
 }
-function renderHomeScores(){const rows=summarizeRuns();$('homeScorePanel').innerHTML=rows.length?`<div class="atlas-home-score-rows"><div class="atlas-home-score-head"><span class="is-rank">Rank</span><span>Agent / model</span><span>Task success rate</span><span class="is-num">Tasks</span><span class="is-num">Test points</span></div>${rows.map((r,i)=>`<a data-rank="${r.rank}" class="atlas-home-score-row${r.rank===1?' is-leading':''}" href="${clean(runHref({agent:r.agent}))}" aria-label="View runs for ${clean(agentParts(r.agent).label)}">${rankBadge(r.rank,'home-'+i,r.solved)}${agentMarkup(r.agent)}${scoreBar(r)}<span class="atlas-home-score-count">${r.solved}/${r.tested} tasks</span><span class="atlas-home-score-points" title="Test points passed">${r.total?`<b>${r.points}</b><small>/ ${r.total} pts</small>`:'—'}</span></a>`).join('')}</div>`:'<p class="atlas-muted">No verified results published.</p>';animateScoreBars($('homeScorePanel'));}
+function renderHomeScores(){const rows=summarizeRuns();$('homeScorePanel').innerHTML=rows.length?`<div class="atlas-home-score-rows"><div class="atlas-home-score-head"><span class="is-rank">Rank</span><span>Agent / model</span><span>Task success rate</span><span class="is-num">Tasks</span><span class="is-num">Test points</span></div>${rows.map((r,i)=>`<a data-rank="${r.rank}" class="atlas-home-score-row${r.rank===1?' is-leading':''}" href="${clean(runHref({agent:r.agent}))}" aria-label="View runs for ${clean(agentParts(r.agent).label)}">${rankBadge(r.rank,'home-'+i,r.solved)}${agentMarkup(r.agent)}${scoreBar(r)}<span class="atlas-home-score-count">${r.solved}/${r.tested}</span><span class="atlas-home-score-points" title="Test points passed">${r.total?`<b>${r.points}</b><small>/ ${r.total}</small>`:'—'}</span></a>`).join('')}</div>`:'<p class="atlas-muted">No verified results published.</p>';animateScoreBars($('homeScorePanel'));}
 function bindAtlasEvents(){
  const reset=()=>{runState.scope=null;runState.discipline=runState.task=runState.agent=runState.status='all';runState.q=runState.id='';runState.page=1;renderRuns();};
  const openRun=(id,href=runHref({...runParams(false),run:id}))=>{
