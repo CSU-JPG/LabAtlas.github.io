@@ -419,3 +419,422 @@
     #leaderboardPage .rank-index .board-search svg {display:none!important}
   }
 }
+
+
+/* ==== Editorial Leaderboard & Ranking Visual Upgrade ==== */
+@layer palette {
+  /* 1. Model identity: restrained family dot + reasoning effort pill */
+  .atlas-agent-name {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    flex-wrap: nowrap;
+  }
+  .atlas-family-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    flex: none;
+    background: #94a3b8;
+    box-shadow: 0 0 0 2px rgb(148 163 184 / .16);
+  }
+  [data-family="openai"] .atlas-family-dot { background: #10a37f; box-shadow: 0 0 0 2px rgb(16 163 127 / .18); }
+  [data-family="anthropic"] .atlas-family-dot { background: #d97757; box-shadow: 0 0 0 2px rgb(217 119 87 / .18); }
+  [data-family="google"] .atlas-family-dot { background: #3b82f6; box-shadow: 0 0 0 2px rgb(59 130 246 / .18); }
+  [data-family="deepseek"] .atlas-family-dot { background: #4f6ef7; box-shadow: 0 0 0 2px rgb(79 110 247 / .18); }
+  [data-family="moonshot"] .atlas-family-dot { background: #64748b; box-shadow: 0 0 0 2px rgb(100 116 139 / .18); }
+
+  .atlas-effort-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+    color: var(--muted);
+    background: color-mix(in srgb, var(--hairline) 42%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--hairline) 82%, transparent);
+    vertical-align: middle;
+  }
+  body[data-theme="dark"] .atlas-effort-tag {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: var(--muted);
+  }
+  .atlas-agent-harness {
+    padding-left: 14px;
+    letter-spacing: 0.005em;
+  }
+
+  /* 2. Precision metallic typographic rank badges */
+  :is(#leaderboardPage, #homePage) .atlas-rank {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 34px !important;
+    height: 28px !important;
+    border-radius: 8px !important;
+    font-family: var(--mono) !important;
+    font-size: 0.8rem !important;
+    font-weight: 650 !important;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    transition: transform .2s var(--silk, ease), box-shadow .2s ease;
+  }
+  :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-1 {
+    color: #7c4a03 !important;
+    background: linear-gradient(145deg, #fff7db 0%, #f6d57a 54%, #e5b33d 100%) !important;
+    border-color: #d69e2e !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82), 0 2px 6px -2px rgba(180, 120, 12, .32) !important;
+    font-weight: 750 !important;
+  }
+  :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-2 {
+    color: #334155 !important;
+    background: linear-gradient(145deg, #ffffff 0%, #e4ebf3 56%, #cbd6e4 100%) !important;
+    border-color: #b4c2d4 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 5px -2px rgba(51, 65, 85, .18) !important;
+    font-weight: 750 !important;
+  }
+  :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-3 {
+    color: #6b3419 !important;
+    background: linear-gradient(145deg, #fff1e6 0%, #ecc4a4 56%, #d99f74 100%) !important;
+    border-color: #c58458 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 2px 5px -2px rgba(145, 76, 32, .22) !important;
+    font-weight: 750 !important;
+  }
+  body[data-theme="dark"] :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-1 {
+    color: #2c1900 !important;
+    background: linear-gradient(145deg, #ffe7a3 0%, #f0c04f 58%, #cb931e 100%) !important;
+    border-color: #f5cd6a !important;
+    box-shadow: 0 2px 10px -2px rgba(245, 194, 70, .34) !important;
+  }
+  body[data-theme="dark"] :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-2 {
+    color: #16202e !important;
+    background: linear-gradient(145deg, #f1f5f9 0%, #cbd5e1 58%, #9aa8bc 100%) !important;
+    border-color: #dbe4ef !important;
+  }
+  body[data-theme="dark"] :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-3 {
+    color: #2d1407 !important;
+    background: linear-gradient(145deg, #ffd8be 0%, #df9f70 58%, #b97748 100%) !important;
+    border-color: #efb286 !important;
+  }
+  @media (hover: hover) {
+    :is(#leaderboardPage tbody tr[data-href], #homePage .atlas-home-score-row):hover .atlas-rank.rank-tier {
+      transform: translateY(-1px) scale(1.04);
+    }
+  }
+
+  /* 3. Elevated card frames, frosted headers & spotlight leader row */
+  #leaderboardPage .leaderboard-frame,
+  #homePage .home-score-panel {
+    border-radius: 18px !important;
+    border: 1px solid color-mix(in srgb, var(--hairline) 92%, var(--strong-line)) !important;
+    background: var(--surface) !important;
+    box-shadow:
+      inset 0 1px 0 var(--rim),
+      0 1px 2px rgb(var(--shade) / .04),
+      0 14px 36px -18px rgb(var(--shade) / .18) !important;
+    overflow: hidden !important;
+  }
+  body[data-theme="dark"] #leaderboardPage .leaderboard-frame,
+  body[data-theme="dark"] #homePage .home-score-panel {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 18px 42px -18px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  #leaderboardPage .leaderboard-table thead th,
+  #homePage .atlas-home-score-head {
+    background: color-mix(in srgb, var(--frost) 88%, var(--surface)) !important;
+    border-bottom: 1px solid var(--hairline) !important;
+    color: var(--muted) !important;
+    font-family: var(--sans) !important;
+    font-size: 0.84rem !important;
+    font-weight: 620 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+  }
+  body[data-theme="dark"] #leaderboardPage .leaderboard-table thead th,
+  body[data-theme="dark"] #homePage .atlas-home-score-head {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  #leaderboardPage .atlas-data-table tr.is-leading,
+  #leaderboardPage .leaderboard-table tbody tr.is-leading,
+  #homePage .atlas-home-score-row.is-leading {
+    background: linear-gradient(90deg, rgba(5, 122, 225, 0.055) 0%, rgba(5, 122, 225, 0.012) 48%, transparent 72%) !important;
+    background-image: linear-gradient(90deg, rgba(5, 122, 225, 0.055) 0%, rgba(5, 122, 225, 0.012) 48%, transparent 72%) !important;
+  }
+  body[data-theme="dark"] #leaderboardPage .atlas-data-table tr.is-leading,
+  body[data-theme="dark"] #leaderboardPage .leaderboard-table tbody tr.is-leading,
+  body[data-theme="dark"] #homePage .atlas-home-score-row.is-leading {
+    background: linear-gradient(90deg, rgba(96, 165, 250, 0.11) 0%, rgba(96, 165, 250, 0.025) 48%, transparent 72%) !important;
+    background-image: linear-gradient(90deg, rgba(96, 165, 250, 0.11) 0%, rgba(96, 165, 250, 0.025) 48%, transparent 72%) !important;
+  }
+  #leaderboardPage .leaderboard-table tbody tr.is-leading td:first-child,
+  #homePage .atlas-home-score-row.is-leading {
+    box-shadow: inset 3px 0 0 #057ae1 !important;
+  }
+  body[data-theme="dark"] #leaderboardPage .leaderboard-table tbody tr.is-leading td:first-child,
+  body[data-theme="dark"] #homePage .atlas-home-score-row.is-leading {
+    box-shadow: inset 3px 0 0 #60a5fa !important;
+  }
+
+  #leaderboardPage .leaderboard-table tbody tr:hover,
+  #homePage .atlas-home-score-row:hover {
+    background-color: color-mix(in srgb, var(--mist) 58%, var(--surface)) !important;
+  }
+  body[data-theme="dark"] #leaderboardPage .leaderboard-table tbody tr:hover,
+  body[data-theme="dark"] #homePage .atlas-home-score-row:hover {
+    background-color: rgba(255, 255, 255, 0.045) !important;
+  }
+
+  #leaderboardPage .leaderboard-table tbody td {
+    border-bottom: 1px solid color-mix(in srgb, var(--hairline) 74%, transparent) !important;
+  }
+  #leaderboardPage .leaderboard-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+  }
+  #homePage .atlas-home-score-row {
+    border-top: 1px solid color-mix(in srgb, var(--hairline) 74%, transparent) !important;
+  }
+
+  /* 4. Harmonized ocean-to-slate data bars & recessed tracks */
+  [data-rank="1"] { --beam-start: #0c4a8f; --beam-end: #057ae1; --beam-glow: rgba(5, 122, 225, 0.30); }
+  [data-rank="2"] { --beam-start: #234d7a; --beam-end: #3c78bd; --beam-glow: rgba(60, 120, 189, 0.22); }
+  [data-rank="3"] { --beam-start: #3c5f85; --beam-end: #5f8ab8; --beam-glow: rgba(95, 138, 184, 0.18); }
+  [data-rank="4"], [data-rank="5"], [data-rank="6"], [data-rank="7"], [data-rank="8"], [data-rank="9"] {
+    --beam-start: #647b96;
+    --beam-end: #93a9c0;
+    --beam-glow: rgba(100, 123, 150, 0.12);
+  }
+  body[data-theme="dark"] [data-rank="1"] { --beam-start: #2563eb; --beam-end: #38bdf8; --beam-glow: rgba(56, 189, 248, 0.34); }
+  body[data-theme="dark"] [data-rank="2"] { --beam-start: #3b6ea5; --beam-end: #6ba8e5; --beam-glow: rgba(107, 168, 229, 0.24); }
+  body[data-theme="dark"] [data-rank="3"] { --beam-start: #4d6f96; --beam-end: #82a8ce; --beam-glow: rgba(130, 168, 206, 0.18); }
+  body[data-theme="dark"] :is([data-rank="4"], [data-rank="5"], [data-rank="6"], [data-rank="7"], [data-rank="8"], [data-rank="9"]) {
+    --beam-start: #586a82;
+    --beam-end: #8b9db5;
+    --beam-glow: rgba(139, 157, 181, 0.12);
+  }
+
+  #leaderboardPage .atlas-score.is-plot {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #leaderboardPage .atlas-score.is-plot .atlas-score-track,
+  #homePage .atlas-home-score-row .atlas-score-track {
+    flex: 1 1 auto !important;
+    position: relative !important;
+    height: 11px !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+    background-color: color-mix(in srgb, var(--hairline) 48%, var(--frost)) !important;
+    box-shadow: inset 0 1px 2px rgb(var(--shade) / .08) !important;
+  }
+  #leaderboardPage .atlas-score.is-plot .atlas-score-track {
+    background-image: linear-gradient(
+      to right,
+      transparent calc(100% - 1px),
+      color-mix(in srgb, var(--strong-line) 42%, transparent) calc(100% - 1px)
+    ) !important;
+    background-size: 25% 100% !important;
+  }
+  body[data-theme="dark"] #leaderboardPage .atlas-score.is-plot .atlas-score-track,
+  body[data-theme="dark"] #homePage .atlas-home-score-row .atlas-score-track {
+    background-color: rgba(255, 255, 255, 0.075) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  }
+  body[data-theme="dark"] #leaderboardPage .atlas-score.is-plot .atlas-score-track {
+    background-image: linear-gradient(
+      to right,
+      transparent calc(100% - 1px),
+      rgba(255, 255, 255, 0.09) calc(100% - 1px)
+    ) !important;
+  }
+
+  #leaderboardPage .atlas-score.is-plot .atlas-score-track i,
+  #homePage .atlas-home-score-row .atlas-score-track i {
+    height: 100% !important;
+    margin-top: 0 !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, var(--beam-start), var(--beam-end)) !important;
+    box-shadow: 0 2px 8px -1px var(--beam-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  }
+  #leaderboardPage .atlas-score.is-plot .atlas-score-track i {
+    width: calc(var(--live-score, var(--score-target)) * 1%) !important;
+  }
+  #leaderboardPage tr.is-leading .atlas-score.is-plot .atlas-score-track i {
+    background: linear-gradient(90deg, #0c4a8f 0%, #057ae1 62%, #0ea5c6 100%) !important;
+    box-shadow: 0 3px 12px -2px rgba(5, 122, 225, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+  }
+  body[data-theme="dark"] #leaderboardPage tr.is-leading .atlas-score.is-plot .atlas-score-track i {
+    background: linear-gradient(90deg, #2563eb 0%, #38bdf8 70%, #67e8f9 100%) !important;
+    box-shadow: 0 3px 14px -2px rgba(56, 189, 248, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+  }
+
+  #leaderboardPage .atlas-score.is-plot strong {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    flex: 0 0 54px !important;
+    width: 54px !important;
+    text-align: right !important;
+    font-family: var(--display) !important;
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--graphite) !important;
+  }
+  #leaderboardPage tr.is-leading .atlas-score.is-plot strong,
+  #homePage .atlas-home-score-row.is-leading .atlas-score strong {
+    color: #057ae1 !important;
+    font-weight: 750 !important;
+  }
+  body[data-theme="dark"] #leaderboardPage tr.is-leading .atlas-score.is-plot strong,
+  body[data-theme="dark"] #homePage .atlas-home-score-row.is-leading .atlas-score strong {
+    color: #7dd3fc !important;
+  }
+  #leaderboardPage .atlas-score.is-plot[data-score="0"] strong,
+  #homePage .atlas-home-score-row .atlas-score[data-score="0"] strong {
+    color: var(--muted) !important;
+  }
+  #leaderboardPage .board-solved strong {
+    font-family: var(--display) !important;
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--graphite) !important;
+  }
+  #leaderboardPage .board-ratio {
+    font-family: var(--display) !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: var(--graphite) !important;
+  }
+  #leaderboardPage .board-ratio small {
+    font-family: var(--sans) !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    color: var(--muted) !important;
+  }
+  #homePage .atlas-home-score-count {
+    font-family: var(--display) !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: var(--secondary) !important;
+  }
+  #homePage .atlas-home-score-points b {
+    font-family: var(--display) !important;
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+    color: var(--graphite) !important;
+  }
+
+  /* 5. Segmented pill rail for Leaderboard tabs & refined picker/KPIs */
+  #leaderboardPage .rank-index {
+    height: auto !important;
+    min-height: 54px;
+    padding: 8px 0 !important;
+    border-bottom: 0 !important;
+    gap: 16px !important;
+  }
+  #leaderboardPage .rank-index.is-pinned::before {
+    border-bottom: 1px solid color-mix(in srgb, var(--hairline) 80%, transparent);
+    background: color-mix(in srgb, var(--frost) 92%, transparent) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  #boardLinks {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: auto !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--hairline) 38%, var(--frost)) !important;
+    border: 1px solid color-mix(in srgb, var(--hairline) 86%, transparent) !important;
+    box-shadow: inset 0 1px 2px rgb(var(--shade) / .04);
+  }
+  body[data-theme="dark"] #boardLinks {
+    background: rgba(255, 255, 255, 0.045) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  #boardLinks button {
+    height: 36px !important;
+    padding: 0 16px !important;
+    border-radius: 8px !important;
+    font-size: 0.92rem !important;
+    font-weight: 560 !important;
+    color: var(--muted) !important;
+    transition: background-color .2s ease, color .2s ease, box-shadow .2s ease !important;
+  }
+  #boardLinks button::after {
+    content: none !important;
+    display: none !important;
+  }
+  #boardLinks button:hover:not([aria-current]) {
+    color: var(--graphite) !important;
+    background: color-mix(in srgb, var(--surface) 55%, transparent) !important;
+  }
+  #boardLinks button[aria-current] {
+    color: var(--graphite) !important;
+    font-weight: 650 !important;
+    background: var(--surface) !important;
+    box-shadow: 0 1px 2px rgb(var(--shade) / .06), 0 4px 10px -4px rgb(var(--shade) / .14) !important;
+  }
+  body[data-theme="dark"] #boardLinks button[aria-current] {
+    background: #2b3140 !important;
+    color: #f8fafc !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  #leaderboardPage .rank-picker {
+    border-radius: 10px !important;
+    background: var(--surface) !important;
+    border: 1px solid color-mix(in srgb, var(--hairline) 90%, var(--strong-line)) !important;
+    box-shadow: 0 1px 2px rgb(var(--shade) / .05), inset 0 1px 0 var(--rim) !important;
+    color: var(--graphite) !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  #leaderboardPage .rank-picker:hover {
+    border-color: var(--strong-line) !important;
+    box-shadow: 0 2px 8px -3px rgb(var(--shade) / .14) !important;
+  }
+
+  #leaderboardPage .leader-metrics.atlas-metrics {
+    border-radius: 14px !important;
+    border: 1px solid color-mix(in srgb, var(--hairline) 90%, transparent) !important;
+    background: var(--surface) !important;
+    box-shadow: inset 0 1px 0 var(--rim), 0 8px 24px -16px rgb(var(--shade) / .16) !important;
+  }
+  #leaderboardPage .leader-metrics.atlas-metrics b {
+    font-family: var(--display) !important;
+    letter-spacing: -0.04em !important;
+  }
+
+  @media (max-width: 1080px) {
+    #boardLinks { display: none !important; }
+  }
+  @media (max-width: 720px) {
+    #leaderboardPage .atlas-score.is-plot { gap: 10px !important; }
+    #leaderboardPage .atlas-score.is-plot strong { flex-basis: 46px !important; width: 46px !important; font-size: 0.9rem !important; }
+    #leaderboardPage .atlas-score.is-plot .atlas-score-track { height: 9px !important; }
+    #leaderboardPage .board-plot-cell::before { content: none !important; display: none !important; }
+    .atlas-agent-harness { padding-left: 0; }
+  }
+}

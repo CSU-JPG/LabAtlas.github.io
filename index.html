@@ -3448,7 +3448,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css?clean-head"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?center-nums"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?editorial-v1"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -4420,15 +4420,28 @@ let runSelectedMediaKey='';
 function readRunRoute(){const p=routeParams();runState={scope:readScope(p,['operation','robot','length','platform']),discipline:p.get('discipline')||'all',task:p.get('task')||'all',agent:p.get('agent')||'all',status:p.get('status')||'all',q:p.get('q')||'',id:p.get('run')||'',page:Math.max(1,parseInt(p.get('page'),10)||1),view:p.get('view')==='cards'?'cards':'list'};}
 function runParams(includeId=true){return {...scopeParams(runState.scope),discipline:runState.discipline,task:runState.task,agent:runState.agent,status:runState.status,q:runState.q,run:includeId?runState.id:'',page:runState.page>1?String(runState.page):'',view:runState.view==='cards'?'cards':''};}
 function syncRunRoute(){if(activeRoute==='runs')history.replaceState(null,'',runHref(runParams()));}
+function agentFamily(name){
+ const s=String(name||'').toLowerCase();
+ if(/gpt|openai|o[134]-/.test(s))return 'openai';
+ if(/claude|anthropic/.test(s))return 'anthropic';
+ if(/gemini|google/.test(s))return 'google';
+ if(/deepseek/.test(s))return 'deepseek';
+ if(/kimi|moonshot/.test(s))return 'moonshot';
+ return 'other';
+}
 function agentParts(agent){
  const raw=String(agent||'Unnamed agent');
  const [,harness='',modelName='']=raw.match(/^(.+?) \+ (.+)$/)||[];
- const model=(modelName||raw).replace(/ \(([^()]+)\)$/,(_,effort)=>' '+effort.toLowerCase());
- return {model,harness,label:harness?`${model} · ${harness}`:model};
+ const full=modelName||raw;
+ const effortMatch=full.match(/ \(([^()]+)\)$/);
+ const effort=effortMatch?effortMatch[1]:'';
+ const baseModel=effortMatch?full.slice(0,effortMatch.index):full;
+ const model=full.replace(/ \(([^()]+)\)$/,(_,e)=>' '+e.toLowerCase());
+ return {model,baseModel,effort,family:agentFamily(full),harness,label:harness?`${model} · ${harness}`:model};
 }
 function agentMarkup(agent){
- const {model,harness}=agentParts(agent);
- return `<span class="atlas-agent-stack"><strong class="atlas-agent-name">${clean(model)}</strong>${harness?`<small class="atlas-agent-harness">${clean(harness)}</small>`:''}</span>`;
+ const {baseModel,effort,family,harness}=agentParts(agent);
+ return `<span class="atlas-agent-stack" data-family="${family}"><strong class="atlas-agent-name"><i class="atlas-family-dot" aria-hidden="true"></i>${clean(baseModel)}${effort?`<span class="atlas-effort-tag">${clean(effort)}</span>`:''}</strong>${harness?`<small class="atlas-agent-harness">${clean(harness)}</small>`:''}</span>`;
 }
 function runDiscCode(d){return DISCIPLINE_LABELS[d]?.code||'LAB';}
 function runCheckpointBar(r){
@@ -4601,7 +4614,7 @@ function scoreBar(r,plot=false){
  const width=displayedPercent(r.rate);
  const count=r.solved+'/'+r.tested;
  const label='<strong aria-hidden="true">'+(plot?count:percent(r))+'</strong>';
- return `<div class="atlas-score${plot?' is-plot':''}" data-score="${width}" style="--score-target:${width}" role="img" aria-label="${r.solved} of ${r.tested} tasks passed, ${percent(r)}"><div class="atlas-score-track" aria-hidden="true"><i style="width:${width}%"></i>${plot?label:''}</div>${plot?'':label}</div>`;
+ return `<div class="atlas-score${plot?' is-plot':''}" data-score="${width}" style="--score-target:${width}" role="img" aria-label="${r.solved} of ${r.tested} tasks passed, ${percent(r)}"><div class="atlas-score-track" aria-hidden="true"><i style="width:${width}%"></i></div>${label}</div>`;
 }
 // On hidden routes and below the fold, animate bars on first view and keep labels fixed.
 function animateScoreBars(root){
@@ -4640,26 +4653,7 @@ function ratioMarkup(a,b){return `<span class="board-ratio">${a}<small>/ ${b}</s
 function rankBadge(rank,scope,solved){
  const label=String(rank).padStart(2,'0');
  if(rank>3||!solved)return `<span class="atlas-rank">${label}</span>`;
- const id=`award-${scope}-${rank}`;
- const medal=rank===1
-  ? `<g stroke="var(--medal-edge)" stroke-width="1.35" stroke-linejoin="round">
-      <path d="M10 7H3.5C4 14 6 17 13 18M26 7h6.5C32 14 30 17 23 18" fill="none" stroke-width="2.7"/>
-      <path d="M16 21h4v4.5q0 2 5 3H11q5-1 5-3Z" fill="url(#${id})"/>
-      <path d="M7.5 4H28.5L27 14.5C26.3 19 22 23 18 23s-8.3-4-9-8.5Z" fill="url(#${id})"/>
-      <path d="M10 28.5h16l1 4H9Z" fill="var(--medal-edge)"/>
-     </g>
-     <path d="M7 4h22" stroke="var(--medal-edge)" stroke-width="2.5" stroke-linecap="round"/>
-     <path d="M10 6.5h16" stroke="white" opacity=".7" stroke-linecap="round"/>
-     <path d="m14.8 11 3.5-2.3v10" fill="none" stroke="var(--digit)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
-  : `<path d="m6 2h8.6l7 11-7.6 3.8Z" fill="var(--ribbon)"/>
-     <path d="M21.4 2H30l-8 14.8-7.6-3.8Z" fill="var(--medal-edge)"/>
-     <circle cx="18" cy="21.8" r="12" fill="url(#${id})" stroke="var(--medal-edge)" stroke-width="1.4"/>
-     <circle cx="18" cy="21.8" r="9.3" fill="none" stroke="#fff" stroke-opacity=".76" stroke-width="1.2"/>
-     <path d="${rank===2?'M14.5 19c.2-4.3 7-4.5 7-.3 0 2.1-1.9 3.2-3.8 4.8L14.6 27h7.2':'M14.7 17.4c2.5-2.3 6.4-1.3 6.4 1.4 0 2-1.8 2.7-3.5 2.7 2 .1 4 .6 4 2.9 0 3.2-4.8 4-7.4 1.5'}" fill="none" stroke="var(--digit)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>`;
- return `<span class="atlas-rank rank-award award-${rank}${rank===1?' first':''}" title="Rank ${rank}"><span class="rank-number">${label}</span><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32">
-  <defs><linearGradient id="${id}" x1="0" y1="0" x2=".85" y2="1">
-   <stop stop-color="var(--metal-dark)"/><stop offset=".35" stop-color="var(--metal-light)"/><stop offset=".85" stop-color="var(--metal-dark)"/><stop offset="1" stop-color="var(--metal-light)"/>
-  </linearGradient></defs>${medal}</svg></span>`;
+ return `<span class="atlas-rank rank-tier tier-${rank}${rank===1?' first':''}" title="Rank ${rank}">${label}</span>`;
 }
 
 // One live table per section. A filter updates only its own table.
