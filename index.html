@@ -3446,9 +3446,9 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
   transform:translateY(-50%) scale(1.08);background:#3e3140;
 }
 </style>
-<link rel="stylesheet" href="assets/atlas-polish.css?head-lg"/>
+<link rel="stylesheet" href="assets/atlas-polish.css?runs-filters"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?editorial-v5"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?runs-filters"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -4390,6 +4390,13 @@ function verifiedRuns(){
 }
 function runTask(id){return window.LAB_TASKS.find(t=>t.id===id);}
 function taskName(task){return task?((task.title)):'Unknown task';}
+function taskNumber(task){
+ if(!task)return '—';
+ const m=String(task.demoPoster||'').match(/tasks\/(\d{3})_/);
+ if(m)return m[1];
+ const idx=window.LAB_TASKS.indexOf(task);
+ return idx>=0?String(idx+1).padStart(3,'0'):'—';
+}
 function runHref(params={}){const p=new URLSearchParams();Object.entries(params).forEach(([k,v])=>{if(v&&v!=='all')p.set(k,v);});return '#/runs'+(p.size?'?'+p.toString():'');}
 function outcomeName(s){return s==='solved'?'Succeeded':s==='failed'?'Failed':'Pending';}
 function outcomeChip(s){return `<span class="atlas-outcome ${s==='solved'?'is-solved':s==='failed'?'is-failed':'is-pending'}"><span class="atlas-outcome-dot" aria-hidden="true"></span>${outcomeName(s)}</span>`;}
@@ -4397,7 +4404,7 @@ function pointsLabel(r){return r.passed==null?'—':`${r.passed} / ${r.total}`;}
 function durationLabel(n){return Number.isFinite(n)?`${Math.floor(n/60)}m ${String(n%60|0).padStart(2,'0')}s`:'—';}
 function runWallTime(r){return r.statistics?.charged_wall_seconds??r.duration;}
 function setSelectOptions(id,options,value){const el=$(id);el.replaceChildren(...options.map(([v,t])=>new Option(t,v)));el.value=options.some(o=>o[0]===value)?value:options[0][0];return el.value;}
-let runState={discipline:'all',task:'all',agent:'all',status:'all',q:'',id:'',page:1,view:'list'};
+let runState={discipline:'all',task:'all',agent:'all',robot:'all',operation:'all',length:'all',sort:'default',status:'all',q:'',id:'',page:1,view:'list'};
 const boardGroupNames={overall:'Overall',discipline:'Discipline',operation:'Operation',robot:'Arm setup',length:'Task length',platform:'Arm model'};
 function readScope(params,types){
  for(const type of types){
@@ -4417,8 +4424,8 @@ function syncBoardRoute(scope){
  history.replaceState(null,'','#/leaderboard'+(p.size?'?'+p.toString():''));
 }
 let runSelectedMediaKey='';
-function readRunRoute(){const p=routeParams();runState={scope:readScope(p,['operation','robot','length','platform']),discipline:p.get('discipline')||'all',task:p.get('task')||'all',agent:p.get('agent')||'all',status:p.get('status')||'all',q:p.get('q')||'',id:p.get('run')||'',page:Math.max(1,parseInt(p.get('page'),10)||1),view:p.get('view')==='cards'?'cards':'list'};}
-function runParams(includeId=true){return {...scopeParams(runState.scope),discipline:runState.discipline,task:runState.task,agent:runState.agent,status:runState.status,q:runState.q,run:includeId?runState.id:'',page:runState.page>1?String(runState.page):'',view:runState.view==='cards'?'cards':''};}
+function readRunRoute(){const p=routeParams();runState={scope:readScope(p,['platform']),discipline:p.get('discipline')||'all',task:p.get('task')||'all',agent:p.get('agent')||'all',robot:p.get('robot')||'all',operation:p.get('operation')||'all',length:p.get('length')||'all',sort:p.get('sort')||'default',status:p.get('status')||'all',q:p.get('q')||'',id:p.get('run')||'',page:Math.max(1,parseInt(p.get('page'),10)||1),view:p.get('view')==='cards'?'cards':'list'};}
+function runParams(includeId=true){return {...scopeParams(runState.scope),discipline:runState.discipline,task:runState.task,agent:runState.agent,robot:runState.robot,operation:runState.operation,length:runState.length,sort:runState.sort==='default'?'':runState.sort,status:runState.status,q:runState.q,run:includeId?runState.id:'',page:runState.page>1?String(runState.page):'',view:runState.view==='cards'?'cards':''};}
 function syncRunRoute(){if(activeRoute==='runs')history.replaceState(null,'',runHref(runParams()));}
 function agentFamily(name){
  const s=String(name||'').toLowerCase();
@@ -4462,15 +4469,24 @@ function renderRuns(){
    scopeChip.textContent=boardGroupNames[scope.type]+' · '+scope.label+'  ×';
    scopeChip.setAttribute('aria-label','Remove '+scope.label+' filter');
  }
+ const groups=atlasExplore.rankingGroups();
  const discCounts=new Map();
  for(const r of all){const d=runTask(r.taskId)?.discipline;if(d)discCounts.set(d,(discCounts.get(d)||0)+1);}
  runState.discipline=setSelectOptions('runDisciplineFilter',[['all',`All disciplines (${all.length})`],...disciplines.filter(d=>discCounts.has(d)).map(d=>[d,`${dlabel(d)} (${discCounts.get(d)})`])],runState.discipline);
- runState.task=setSelectOptions('runTaskFilter',[['all','All tasks'],...window.LAB_TASKS.filter(t=>(!scope||scope.ids.has(t.id))&&(runState.discipline==='all'||t.discipline===runState.discipline)).map(t=>[t.id,taskName(t)])],runState.task);
  runState.agent=setSelectOptions('runAgentFilter',[['all','All agents'],...Array.from(new Set(all.map(r=>r.agent))).sort().map(a=>[a,agentParts(a).label])],runState.agent);
+ runState.robot=setSelectOptions('runRobotFilter',[['all','All arm setups'],...groups.robot.map(g=>[g.key,g.label])],runState.robot);
+ runState.operation=setSelectOptions('runOperationFilter',[['all','All operations'],...groups.operation.map(g=>[g.key,g.label])],runState.operation);
+ runState.length=setSelectOptions('runLengthFilter',[['all','All lengths'],...groups.length.map(g=>[g.key,g.label])],runState.length);
+ runState.sort=setSelectOptions('runSortFilter',[['default','Sort: Default'],['checkpoints','Sort: Most checkpoints'],['time','Sort: Fastest time'],['actions','Sort: Fewest actions'],['resets','Sort: Most resets']],runState.sort);
+ const robotGroup=runState.robot!=='all'?groups.robot.find(g=>g.key===runState.robot):null;
+ const opGroup=runState.operation!=='all'?groups.operation.find(g=>g.key===runState.operation):null;
+ const lenGroup=runState.length!=='all'?groups.length.find(g=>g.key===runState.length):null;
+ const matchGroups=id=>(!robotGroup||robotGroup.ids.has(id))&&(!opGroup||opGroup.ids.has(id))&&(!lenGroup||lenGroup.ids.has(id));
+ runState.task=setSelectOptions('runTaskFilter',[['all','All tasks'],...window.LAB_TASKS.filter(t=>(!scope||scope.ids.has(t.id))&&(runState.discipline==='all'||t.discipline===runState.discipline)&&matchGroups(t.id)).map(t=>[t.id,`${taskNumber(t)} · ${taskName(t)}`])],runState.task);
  runState.status=['all','solved','failed','pending'].includes(runState.status)?runState.status:'all';
  if($('runSearch').value!==runState.q)$('runSearch').value=runState.q;
  const q=runState.q.toLowerCase().trim();
- const baseRecords=all.filter(r=>{const task=runTask(r.taskId);return (runState.discipline==='all'||task?.discipline===runState.discipline)&&(runState.task==='all'||r.taskId===runState.task)&&(runState.agent==='all'||r.agent===runState.agent)&&(!q||`${r.id} ${r.agent} ${agentParts(r.agent).label} ${task?.title||''} ${task?.zh||''} ${task?.discipline||''} ${dlabel(task?.discipline)||''} ${runDiscCode(task?.discipline)}`.toLowerCase().includes(q));});
+ const baseRecords=all.filter(r=>{const task=runTask(r.taskId);return (runState.discipline==='all'||task?.discipline===runState.discipline)&&(runState.task==='all'||r.taskId===runState.task)&&(runState.agent==='all'||r.agent===runState.agent)&&matchGroups(r.taskId)&&(!q||`${taskNumber(task)} ${r.id} ${r.agent} ${agentParts(r.agent).label} ${task?.title||''} ${task?.zh||''} ${task?.discipline||''} ${dlabel(task?.discipline)||''} ${runDiscCode(task?.discipline)}`.toLowerCase().includes(q));});
  const solvedTotal=baseRecords.filter(r=>r.status==='solved').length;
  const failedTotal=baseRecords.filter(r=>r.status==='failed').length;
  $('runStatusAllCount').textContent=baseRecords.length;
@@ -4478,9 +4494,18 @@ function renderRuns(){
  $('runStatusFailedCount').textContent=failedTotal;
  $('runStatusPills').querySelectorAll('[data-run-status]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.runStatus===runState.status)));
  $('runViewSwitch').querySelectorAll('[data-run-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.runView===runState.view)));
- const hasFilter=!!scope||runState.discipline!=='all'||runState.task!=='all'||runState.agent!=='all'||runState.status!=='all'||Boolean(q);
+ const hasFilter=!!scope||runState.discipline!=='all'||runState.task!=='all'||runState.agent!=='all'||runState.robot!=='all'||runState.operation!=='all'||runState.length!=='all'||runState.sort!=='default'||runState.status!=='all'||Boolean(q);
  $('resetRuns').disabled=!hasFilter;
  const records=baseRecords.filter(r=>runState.status==='all'||r.status===runState.status);
+ if(runState.sort==='checkpoints'){
+  records.sort((a,b)=>((b.passed??-1)-(a.passed??-1))||(((b.total?b.passed/b.total:-1))-((a.total?a.passed/a.total:-1))));
+ }else if(runState.sort==='time'){
+  records.sort((a,b)=>(runWallTime(a)??1e18)-(runWallTime(b)??1e18));
+ }else if(runState.sort==='actions'){
+  records.sort((a,b)=>(a.statistics?.action_rows??1e18)-(b.statistics?.action_rows??1e18));
+ }else if(runState.sort==='resets'){
+  records.sort((a,b)=>(b.statistics?.resets??-1)-(a.statistics?.resets??-1));
+ }
  const chosen=runState.id?(records.find(r=>r.id===runState.id)||all.find(r=>r.id===runState.id)||null):null;
  if(runState.id&&!chosen)runState.id='';
  const isDetail=Boolean(chosen);
@@ -4519,7 +4544,7 @@ function renderRuns(){
    const resets=Number.isFinite(r.statistics?.resets)?r.statistics.resets:'—';
    const actions=Number.isFinite(r.statistics?.action_rows)?r.statistics.action_rows.toLocaleString('en-US'):'—';
    const disc=t?.discipline||'';
-   return `<tr data-run-id="${clean(r.id)}"><td><a class="atlas-run-task" href="${clean(href)}"><span class="runs-thumb-box"><img src="${clean(runThumbUrl(r,t))}" width="72" height="46" loading="lazy" alt=""></span><span class="runs-task-meta"><strong>${clean(taskName(t))}</strong><span class="runs-task-sub"><span class="runs-disc-code" title="${clean(fullDiscipline(disc))}" data-discipline="${clean(disc)}">${clean(runDiscCode(disc))}</span><span>${clean(dlabel(disc))} · ${clean(mode)}</span></span></span></a></td><td><div class="runs-agent-cell">${agentMarkup(r.agent)}</div></td><td>${outcomeChip(r.status)}</td><td class="runs-num-col">${durationLabel(runWallTime(r))}</td><td class="runs-num-col">${actions}</td><td class="runs-cp-col">${runCheckpointBar(r)}</td><td class="runs-num-col">${resets}</td></tr>`;
+   return `<tr data-run-id="${clean(r.id)}"><td class="runs-id-col"><span class="runs-task-id">${clean(taskNumber(t))}</span></td><td><a class="atlas-run-task" href="${clean(href)}"><span class="runs-thumb-box"><img src="${clean(runThumbUrl(r,t))}" width="72" height="46" loading="lazy" alt=""></span><span class="runs-task-meta"><strong>${clean(taskName(t))}</strong><span class="runs-task-sub"><span class="runs-disc-code" title="${clean(fullDiscipline(disc))}" data-discipline="${clean(disc)}">${clean(runDiscCode(disc))}</span><span>${clean(dlabel(disc))} · ${clean(mode)}</span></span></span></a></td><td><div class="runs-agent-cell">${agentMarkup(r.agent)}</div></td><td>${outcomeChip(r.status)}</td><td class="runs-num-col">${durationLabel(runWallTime(r))}</td><td class="runs-num-col">${actions}</td><td class="runs-cp-col">${runCheckpointBar(r)}</td><td class="runs-num-col">${resets}</td></tr>`;
   }).join('');
  }else{
   $('runsCardsGrid').innerHTML=slice.map(r=>{
@@ -4529,7 +4554,7 @@ function renderRuns(){
    const views=Number.isFinite(r.statistics?.images)?r.statistics.images.toLocaleString('en-US'):'—';
    const disc=t?.discipline||'';
    const playIcon=r.videoUrl?'<span class="runs-card-play" aria-hidden="true"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.65 3.9l12.2 7.15q1.6.95 0 1.9L7.65 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg></span>':'';
-   return `<a class="atlas-run-card" data-run-id="${clean(r.id)}" href="${clean(href)}"><div class="runs-card-media"><img src="${clean(runThumbUrl(r,t))}" loading="lazy" alt=""><span class="runs-card-disc" data-discipline="${clean(disc)}">${clean(dlabel(disc))}</span>${outcomeChip(r.status)}<span class="runs-card-time">${durationLabel(runWallTime(r))}</span>${playIcon}</div><div class="runs-card-body"><h3>${clean(taskName(t))}</h3><div class="runs-card-agent">${agentMarkup(r.agent)}</div><div class="runs-card-cp">${runCheckpointBar(r)}</div><div class="runs-card-foot"><span>${actions} actions</span><span>${views} views</span><span>${clean(mode)}</span></div></div></a>`;
+   return `<a class="atlas-run-card" data-run-id="${clean(r.id)}" href="${clean(href)}"><div class="runs-card-media"><img src="${clean(runThumbUrl(r,t))}" loading="lazy" alt=""><span class="runs-card-disc" data-discipline="${clean(disc)}">${clean(dlabel(disc))}</span>${outcomeChip(r.status)}<span class="runs-card-time">${durationLabel(runWallTime(r))}</span>${playIcon}</div><div class="runs-card-body"><h3><span class="runs-card-id">${clean(taskNumber(t))}</span>${clean(taskName(t))}</h3><div class="runs-card-agent">${agentMarkup(r.agent)}</div><div class="runs-card-cp">${runCheckpointBar(r)}</div><div class="runs-card-foot"><span>${actions} actions</span><span>${views} views</span><span>${clean(mode)}</span></div></div></a>`;
   }).join('');
  }
  $('runPageInfo').textContent=records.length?`Page ${runState.page} of ${totalPages} · ${records.length} ${records.length===1?'run':'runs'}`:'0 runs';
@@ -4859,7 +4884,7 @@ function bindLeaderboardIndex(){
 }
 function renderHomeScores(){const rows=summarizeRuns();$('homeScorePanel').innerHTML=rows.length?`<div class="atlas-home-score-rows"><div class="atlas-home-score-head"><span class="is-rank">Rank</span><span>Agent / model</span><span>Task success rate</span><span class="is-num">Tasks</span><span class="is-num">Test points</span></div>${rows.map((r,i)=>`<a data-rank="${r.rank}" class="atlas-home-score-row${r.rank===1?' is-leading':''}" href="${clean(runHref({agent:r.agent}))}" aria-label="View runs for ${clean(agentParts(r.agent).label)}">${rankBadge(r.rank,'home-'+i,r.solved)}${agentMarkup(r.agent)}${scoreBar(r)}<span class="atlas-home-score-count">${r.solved}/${r.tested}</span><span class="atlas-home-score-points" title="Test points passed">${r.total?`<b>${r.points}</b><small>/ ${r.total}</small>`:'—'}</span></a>`).join('')}</div>`:'<p class="atlas-muted">No verified results published.</p>';animateScoreBars($('homeScorePanel'));}
 function bindAtlasEvents(){
- const reset=()=>{runState.scope=null;runState.discipline=runState.task=runState.agent=runState.status='all';runState.q=runState.id='';runState.page=1;renderRuns();};
+ const reset=()=>{runState.scope=null;runState.discipline=runState.task=runState.agent=runState.robot=runState.operation=runState.length=runState.status='all';runState.sort='default';runState.q=runState.id='';runState.page=1;renderRuns();};
  const openRun=(id,href=runHref({...runParams(false),run:id}))=>{
   if(!id)return;
   history.pushState(null,'',href);
@@ -4868,7 +4893,7 @@ function bindAtlasEvents(){
   window.scrollTo({top:0,behavior:'instant'});
   $('runDetails').querySelector('h2')?.focus({preventScroll:true});
  };
- for(const [id,key] of [['runDisciplineFilter','discipline'],['runTaskFilter','task'],['runAgentFilter','agent'],['runSearch','q']])$(id).addEventListener(id==='runSearch'?'input':'change',e=>{runState[key]=e.target.value;if(key==='discipline')runState.task='all';runState.id='';runState.page=1;renderRuns();});
+ for(const [id,key] of [['runDisciplineFilter','discipline'],['runTaskFilter','task'],['runAgentFilter','agent'],['runRobotFilter','robot'],['runOperationFilter','operation'],['runLengthFilter','length'],['runSortFilter','sort'],['runSearch','q']])$(id).addEventListener(id==='runSearch'?'input':'change',e=>{runState[key]=e.target.value;if(['discipline','robot','operation','length'].includes(key))runState.task='all';runState.id='';runState.page=1;renderRuns();});
  $('runStatusPills').addEventListener('click',e=>{const b=e.target.closest('[data-run-status]');if(!b)return;runState.status=b.dataset.runStatus;runState.id='';runState.page=1;renderRuns();});
  $('runViewSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-run-view]');if(!b||runState.view===b.dataset.runView)return;runState.view=b.dataset.runView;renderRuns();});
  $('resetRuns').addEventListener('click',reset);
@@ -5719,11 +5744,17 @@ document.addEventListener('DOMContentLoaded',init);
 <button type="button" class="atlas-quiet-button" id="runScopeChip" hidden title="Remove group filter"></button>
 <div class="runs-console" aria-label="Filter runs">
 <div class="runs-controls-top">
-<label class="runs-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" id="runSearch" placeholder="Search tasks or run ID…" autocomplete="off" aria-label="Search runs"></label>
+<label class="runs-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" id="runSearch" placeholder="Search tasks, ID, or agent…" autocomplete="off" aria-label="Search runs"></label>
 <select id="runDisciplineFilter" aria-label="Filter by discipline"></select>
 <select id="runTaskFilter" aria-label="Filter by task"></select>
 <select id="runAgentFilter" aria-label="Filter by agent"></select>
 <button class="atlas-quiet-button runs-clear-btn" id="resetRuns" type="button">Clear</button>
+</div>
+<div class="runs-controls-more">
+<select id="runRobotFilter" aria-label="Filter by arm setup"></select>
+<select id="runOperationFilter" aria-label="Filter by operation"></select>
+<select id="runLengthFilter" aria-label="Filter by task length"></select>
+<select id="runSortFilter" aria-label="Sort runs"></select>
 </div>
 <div class="runs-controls-bottom">
 <div class="runs-status-pills" id="runStatusPills" role="group" aria-label="Filter by outcome">
@@ -5742,7 +5773,7 @@ document.addEventListener('DOMContentLoaded',init);
 </div>
 <div id="runNoResults" class="atlas-empty" hidden>No matching runs. Clear the filters to explore other records.</div>
 <div class="atlas-records">
-<div class="atlas-table-scroll runs-list-wrap" id="runsListWrap" tabindex="0" role="region" aria-label="Execution records table"><table class="atlas-data-table run-table"><thead><tr><th scope="col">Task</th><th scope="col">Agent</th><th scope="col">Result</th><th scope="col" class="runs-num-col">Time</th><th scope="col" class="runs-num-col">Actions</th><th scope="col">Checkpoints</th><th scope="col" class="runs-num-col">Reset</th></tr></thead><tbody id="runRows"></tbody></table></div>
+<div class="atlas-table-scroll runs-list-wrap" id="runsListWrap" tabindex="0" role="region" aria-label="Execution records table"><table class="atlas-data-table run-table"><thead><tr><th scope="col" class="runs-id-col">ID</th><th scope="col">Task</th><th scope="col">Agent</th><th scope="col">Result</th><th scope="col" class="runs-num-col">Time</th><th scope="col" class="runs-num-col">Actions</th><th scope="col">Checkpoints</th><th scope="col" class="runs-num-col">Reset</th></tr></thead><tbody id="runRows"></tbody></table></div>
 <div class="runs-cards-grid" id="runsCardsGrid" hidden></div>
 <div class="atlas-pagination" id="runPagination"><span id="runPageInfo"></span><div><button type="button" class="atlas-quiet-button" id="runPrev">Previous</button><button type="button" class="atlas-quiet-button" id="runNext">Next</button></div></div>
 </div>

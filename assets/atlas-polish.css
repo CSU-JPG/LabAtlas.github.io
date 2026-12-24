@@ -3577,7 +3577,7 @@ body[data-theme="dark"] .site-footer .back-top:hover {
 .atlas-agent-harness,
 #leaderboardPage .model-cell,
 #leaderboardPage .atlas-matrix thead th,
-#runsPage .run-table td:nth-child(2),
+#runsPage .run-table td:nth-child(3),
 .atlas-drawer-run .run-identity {
   white-space: nowrap !important;
   overflow-wrap: normal !important;
@@ -4694,11 +4694,9 @@ body[data-theme="dark"] #runsPage .run-table thead th {
   background: #1D212C !important;
 }
 
-#runsPage .run-table thead th:nth-child(4),
-#runsPage .run-table thead th:nth-child(5),
-#runsPage .run-table tbody td:nth-child(4),
-#runsPage .run-table tbody td:nth-child(5) {
-  text-align: right;
+#runsPage .run-table thead th.runs-num-col,
+#runsPage .run-table tbody td.runs-num-col {
+  text-align: left;
   white-space: nowrap;
 }
 
@@ -4707,22 +4705,17 @@ body[data-theme="dark"] #runsPage .run-table thead th {
   transition: background-color 0.16s ease;
 }
 
-#runsPage .run-table tbody td:nth-child(2) .atlas-agent-name {
+#runsPage .run-table tbody td:nth-child(3) .atlas-agent-name {
   font-size: 0.87rem;
   font-weight: 550;
   color: var(--atlas-ink-2);
 }
 
-#runsPage .run-table tbody td:nth-child(4) {
-  font-family: var(--display);
-  font-weight: 650;
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-}
-
-#runsPage .run-table tbody td:nth-child(5) {
+#runsPage .run-table tbody td.runs-num-col {
+  font-family: var(--sans);
+  font-weight: 550;
   font-size: 0.85rem;
-  color: var(--atlas-muted) !important;
+  color: var(--atlas-ink-2) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -5604,7 +5597,16 @@ body[data-theme="dark"] #runsPage .runs-search:focus-within {
   box-shadow: 0 0 0 3px rgba(165, 157, 255, 0.20);
 }
 
-#runsPage .runs-controls-top select {
+#runsPage .runs-controls-more {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+#runsPage .runs-controls-top select,
+#runsPage .runs-controls-more select {
   appearance: none !important;
   -webkit-appearance: none !important;
   height: 42px;
@@ -5627,17 +5629,20 @@ body[data-theme="dark"] #runsPage .runs-search:focus-within {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#runsPage .runs-controls-top select:hover {
+#runsPage .runs-controls-top select:hover,
+#runsPage .runs-controls-more select:hover {
   border-color: var(--atlas-border-strong) !important;
 }
 
-#runsPage .runs-controls-top select:focus-visible {
+#runsPage .runs-controls-top select:focus-visible,
+#runsPage .runs-controls-more select:focus-visible {
   outline: none;
   border-color: var(--atlas-accent) !important;
   box-shadow: 0 0 0 3px rgba(78, 75, 209, 0.14) !important;
 }
 
-body[data-theme="dark"] #runsPage .runs-controls-top select {
+body[data-theme="dark"] #runsPage .runs-controls-top select,
+body[data-theme="dark"] #runsPage .runs-controls-more select {
   background-color: #202431 !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23A4AEC4' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
@@ -5947,24 +5952,11 @@ body[data-theme="dark"] #runsPage .run-table tbody tr:hover .runs-task-meta stro
 }
 
 #runsPage .run-table .runs-num-col {
-  text-align: right !important;
+  text-align: left !important;
   white-space: nowrap !important;
   font-size: 0.86rem !important;
   font-weight: 550 !important;
   font-variant-numeric: tabular-nums;
-  color: var(--atlas-ink-2) !important;
-}
-
-#runsPage .run-table thead th.runs-num-col {
-  font-size: 0.69rem !important;
-  color: var(--atlas-muted) !important;
-}
-
-#runsPage .run-table tbody td:nth-child(4),
-#runsPage .run-table tbody td:nth-child(5) {
-  font-family: var(--sans) !important;
-  font-weight: 550 !important;
-  font-size: 0.85rem !important;
   color: var(--atlas-ink-2) !important;
 }
 
@@ -6299,12 +6291,18 @@ body[data-theme="dark"] #runsPage .runs-back-btn:hover {
   }
 }
 @media (max-width: 1080px) {
+  #runsPage .runs-controls-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   #runsPage .runs-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 780px) {
   #runsPage .runs-controls-top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  #runsPage .runs-controls-more { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 405px) {
   [data-route="tasks"] #disciplineFilter,

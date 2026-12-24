@@ -744,4 +744,89 @@
   @media (max-width: 560px) {
     #homePage .atlas-home-score-head { font-size: 0.86rem !important; }
   }
+
+  /* 6. Runs extra filters, ID column, left-aligned non-uppercase headers & Assets pill shape parity */
+  #runsPage .runs-controls-more select {
+    height: 42px !important;
+    border-radius: 999px !important;
+    padding: 0 34px 0 15px !important;
+    font-size: 0.92rem !important;
+    background-color: var(--surface) !important;
+    border-color: var(--hairline) !important;
+    color: var(--secondary) !important;
+  }
+  #runsPage .runs-controls-more select:has(option:checked:not([value="all"]):not([value="default"])) {
+    background-color: var(--mist) !important;
+    border-color: var(--strong-line) !important;
+    color: var(--graphite) !important;
+  }
+  body[data-theme="dark"] #runsPage .runs-controls-more select {
+    background-color: #202431 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #eef1fa !important;
+  }
+  body[data-theme="dark"] #runsPage .runs-controls-more select:has(option:checked:not([value="all"]):not([value="default"])) {
+    background-color: #2a3447 !important;
+    border-color: var(--strong-line) !important;
+  }
+
+  #runsPage .run-table {
+    min-width: 1120px !important;
+  }
+  #runsPage .run-table thead th,
+  #runsPage .run-table thead th.runs-num-col {
+    text-align: left !important;
+    text-transform: none !important;
+    font-family: var(--sans) !important;
+    font-size: 0.94rem !important;
+    font-weight: 640 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--secondary) !important;
+    white-space: nowrap !important;
+  }
+  #runsPage .run-table tbody td,
+  #runsPage .run-table tbody td.runs-num-col {
+    text-align: left !important;
+  }
+  #runsPage .run-table .runs-id-col {
+    width: 58px;
+    white-space: nowrap !important;
+    padding-right: 8px !important;
+  }
+  #runsPage .runs-task-id {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 620;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .runs-card-id {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--muted);
+    margin-right: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Match Assets filter controls to Runs pill shape */
+  #assetsPage .asset-search {
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 999px !important;
+  }
+  #assetsPage .asset-facets select {
+    height: 42px !important;
+    border-radius: 999px !important;
+    padding: 0 34px 0 15px !important;
+    background-position: right 13px center !important;
+    box-shadow: 0 1px 3px rgb(var(--shade) / .05);
+  }
+  #assetsPage .asset-facets .reset-filters {
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 999px !important;
+    padding: 0 18px !important;
+  }
 }
