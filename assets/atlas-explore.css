@@ -1877,4 +1877,136 @@
   body[data-theme="dark"] .asset-related-link:hover {
     background: rgba(255, 255, 255, 0.12) !important;
   }
+
+  /* 11. Other models on this task (aligned 2-row cards & borderless outcome pills) */
+  .atlas-outcome.is-solved,
+  .atlas-outcome.is-failed,
+  .atlas-outcome.is-pending {
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .atlas-related-runs h2 {
+    font-family: var(--display) !important;
+    font-size: 1.18rem !important;
+    font-weight: 660 !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 0 14px !important;
+  }
+  .atlas-related-run-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  @media (max-width: 1120px) {
+    .atlas-related-run-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  @media (max-width: 600px) {
+    .atlas-related-run-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+
+  .atlas-related-run {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    flex-wrap: nowrap !important;
+    gap: 14px !important;
+    min-width: 0 !important;
+    padding: 15px 16px !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      0 8px 22px -12px rgba(15, 23, 42, 0.08) !important;
+  }
+  .atlas-related-run:hover {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.11) !important;
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      0 14px 28px -14px rgba(15, 23, 42, 0.14) !important;
+  }
+  body[data-theme="dark"] .atlas-related-run {
+    background: #1d212b !important;
+    border-color: rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.45) !important;
+  }
+  body[data-theme="dark"] .atlas-related-run:hover {
+    background: #222735 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  .atlas-related-run-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+  .atlas-related-run-top .atlas-agent-stack {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .atlas-related-run-top .atlas-agent-name {
+    font-size: 0.98rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .atlas-related-run-arrow {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    color: var(--muted) !important;
+    opacity: 0.72;
+    transition: transform 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  }
+  .atlas-related-run:hover .atlas-related-run-arrow {
+    color: var(--graphite) !important;
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  .atlas-related-run-meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding-top: 11px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+  }
+  body[data-theme="dark"] .atlas-related-run-meta {
+    border-top-color: rgba(255, 255, 255, 0.07);
+  }
+  .atlas-related-run-points {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap !important;
+    font-size: 0.82rem !important;
+    color: var(--muted) !important;
+  }
+  .atlas-related-run-points b {
+    font-family: var(--display);
+    font-size: 0.88rem;
+    font-weight: 650;
+    color: var(--graphite) !important;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
+  }
+  .atlas-related-run-meta .atlas-outcome {
+    flex: none;
+    white-space: nowrap !important;
+    font-size: 0.78rem !important;
+    padding: 4px 10px !important;
+  }
 }

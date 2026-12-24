@@ -3448,7 +3448,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css?runs-redesign"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?unified-v8"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?unified-v9"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -4624,11 +4624,10 @@ function renderRelatedRuns(current,runs){
  const model=agentParts(current.agent).model;
  const related=runs.filter(r=>r.taskId===current.taskId&&r.status!=='pending'&&agentParts(r.agent).model!==model);
  $('runRelated').hidden=related.length===0;
- const points=clean(dict().leaderMetricPoints);
  const view=runState.view==='cards'?'cards':'';
  $('runRelatedList').innerHTML=related.map(r=>`<a class="atlas-related-run" data-run-id="${clean(r.id)}" href="${clean(runHref({task:current.taskId,run:r.id,view}))}">
-  ${agentMarkup(r.agent)}
-  <span class="atlas-related-run-meta"><span>${points} <b>${pointsLabel(r)}</b></span>${outcomeChip(r.status)}<span class="atlas-related-run-arrow" aria-hidden="true"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span>
+  <span class="atlas-related-run-top">${agentMarkup(r.agent)}<span class="atlas-related-run-arrow" aria-hidden="true"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span>
+  <span class="atlas-related-run-meta"><span class="atlas-related-run-points">Test points <b>${pointsLabel(r)}</b></span>${outcomeChip(r.status)}</span>
  </a>`).join('');
 }
 // Count whole tasks, once per model, even if multiple criteria use the same operation.
