@@ -1479,7 +1479,28 @@
   /* 9. Task ID numbering on Tasks cards (Grid & List) */
   #tasksPage .task-tags {
     width: 100%;
+    flex-wrap: nowrap !important;
     align-items: center !important;
+    gap: 6px !important;
+  }
+  #tasksPage .task-tags span {
+    white-space: nowrap !important;
+  }
+  #tasksPage .task-tags span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #tasksPage .task-tags span:not(:first-child) {
+    flex: none;
+  }
+  #tasksPage .task-tags span:first-child,
+  #tasksPage .task-tags span:not(:first-child),
+  .detail-tags span:first-child,
+  .detail-tags span:not(:first-child),
+  :is(.task-card, .asset-tile, .atlas-run-card, tr):hover :is(.task-tags span:first-child, .asset-type, .runs-disc-code) {
+    border-color: transparent !important;
+    box-shadow: none !important;
   }
   #tasksPage .task-card-id {
     margin-left: auto;
