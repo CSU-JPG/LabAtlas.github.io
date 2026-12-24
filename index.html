@@ -3449,7 +3449,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css?runs-redesign"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?unified-v10"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?unified-v11"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -3729,7 +3729,7 @@ function renderAmbient(){
         const label=[taskName(task),...reelMeta(task)].join(' · ');
         return `<button type="button" class="reel-item" style="${style}" tabindex="-1" data-detail="${clean(task.id)}" aria-haspopup="dialog" aria-controls="detailModal" aria-label="${clean(label)}">${frame}</button>`;
       }).join('');
-      return `<div class="reel-row ${reverse?'reverse':'forward'}" style="--row-duration:${duration}s;--row-delay:${delay}s"><div class="reel-track">${staticOnly?cards:cards+cards}</div></div>`;
+      return `<div class="reel-row ${reverse?'reverse':'forward'}" style="--row-duration:${duration}s;--row-delay:${delay}s"><div class="reel-track">${cards}${cards}</div></div>`;
     }).join('');
   }
   // Put active robot and instrument views at the edges on first load.
