@@ -3670,8 +3670,8 @@ body[data-theme="dark"] .site-footer .back-top:hover {
 }
 
 #homePage .atlas-home-score-head span.is-num {
-  justify-self: end;
-  text-align: right;
+  justify-self: center;
+  text-align: center !important;
 }
 
 body[data-theme="dark"] #homePage .atlas-home-score-head {
@@ -3783,8 +3783,8 @@ body[data-theme="dark"] #homePage .atlas-home-score-row .atlas-score strong {
 }
 
 #homePage .atlas-home-score-count {
-  justify-self: end;
-  text-align: right;
+  justify-self: center;
+  text-align: center;
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--atlas-muted);
@@ -3793,8 +3793,8 @@ body[data-theme="dark"] #homePage .atlas-home-score-row .atlas-score strong {
 }
 
 #homePage .atlas-home-score-points {
-  justify-self: end;
-  text-align: right;
+  justify-self: center;
+  text-align: center;
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--atlas-muted);
@@ -4990,7 +4990,7 @@ body[data-theme="dark"] #leaderboardPage tr.is-leading .atlas-score.is-plot stro
 #leaderboardPage .leaderboard-table thead th:nth-child(5),
 #leaderboardPage .board-solved,
 #leaderboardPage .board-points {
-  text-align: right;
+  text-align: center !important;
   white-space: nowrap;
 }
 
@@ -5383,6 +5383,7 @@ body[data-theme="dark"] #leaderboardPage .atlas-matrix-cell.is-zero {
     grid-column: 3;
     grid-row: 3;
     justify-self: end;
+    text-align: right;
   }
 }
 
