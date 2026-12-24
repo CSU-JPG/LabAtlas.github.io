@@ -323,12 +323,12 @@
   #boardLinks {display:flex;align-items:stretch;height:100%;gap:clamp(14px,2vw,34px);margin-right:auto}
   #boardLinks button {
     display:flex;align-items:center;position:relative;border:0;padding:0;background:none;cursor:pointer;white-space:nowrap;
-    color:var(--muted);font:580 1.06rem/1.25 var(--sans);letter-spacing:-.015em;
+    color:var(--muted);font:580 1.06rem/1.25 var(--sans);letter-spacing:-.015em;transition:color .2s ease;
   }
   #boardLinks button:is(:hover,[aria-current]) {color:var(--graphite)}
   #boardLinks button::after {
     content:"";position:absolute;inset:auto 0 -1px;background:var(--accent);height:3px;border-radius:3px;
-    transform:scaleX(0);transition:transform .18s var(--silk);
+    transform:scaleX(0);transition:transform .24s var(--silk);
   }
   #boardLinks button[aria-current]::after {transform:scaleX(1)}
   #boardLinks button:disabled {cursor:default}
@@ -343,13 +343,19 @@
   #leaderboardPage .rank-index .board-search {grid-column:auto!important;width:clamp(165px,15vw,230px)!important;padding-inline:12px!important}
   #leaderboardPage .rank-index .board-search input {min-width:0;width:100%}
   #leaderboardPage .rank-block {scroll-margin-top:calc(var(--index-height) + 14px);margin-top:32px}
-  #leaderboardPage .rank-division {margin-top:clamp(48px,5vw,76px)}
+  #leaderboardPage .rank-block[hidden] {display:none!important}
+  #leaderboardPage .rank-block.is-entering {animation:boardPanelEnter .28s var(--silk,cubic-bezier(.22,1,.36,1)) both}
+  #leaderboardPage .leaderboard-frame.is-swapping {animation:boardPanelEnter .22s var(--silk,cubic-bezier(.22,1,.36,1)) both}
+  @keyframes boardPanelEnter {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){#leaderboardPage .rank-block.is-entering,#leaderboardPage .leaderboard-frame.is-swapping{animation:none!important}}
+  body[data-motion="paused"] #leaderboardPage .rank-block.is-entering,body[data-motion="paused"] #leaderboardPage .leaderboard-frame.is-swapping{animation:none!important}
+  #leaderboardPage .rank-division {margin-top:32px}
   #leaderboardPage .rank-division p {margin:0 0 16px;font-size:1rem;line-height:1.5;color:var(--muted);text-wrap:pretty}
   #leaderboardPage .rank-caption {display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:16px}
   #leaderboardPage .rank-totals {color:var(--muted);font-size:1rem;line-height:1.4;font-weight:500;font-variant-numeric:tabular-nums}
   /* Keep the native menu and allow the current discipline to wrap on a narrow screen. */
   #leaderboardPage .rank-picker {
-    position:relative;display:flex;align-items:center;gap:12px;margin-left:auto;max-width:100%;
+    position:relative;display:flex;align-items:center;gap:12px;margin-left:0;max-width:100%;
     min-height:44px;padding:10px 16px;background:var(--frost);border:1px solid var(--hairline);
     border-radius:11px;color:var(--secondary);font:600 1.02rem/1.35 var(--sans);
   }
@@ -402,7 +408,7 @@
     #leaderboardPage .rank-caption {gap:6px 14px;margin-bottom:13px}
     #leaderboardPage .rank-totals {font-size:.94rem}
     #leaderboardPage .rank-block {margin-top:22px}
-    #leaderboardPage .rank-division {margin-top:42px}
+    #leaderboardPage .rank-division {margin-top:22px}
     #leaderboardPage .leaderboard-table :is(.board-solved,.board-points)::before {font-size:.85rem!important;text-transform:none!important}
     #leaderboardPage .rank-index .board-search {padding-inline:8px!important;gap:6px!important}
     #leaderboardPage #boardJump {padding-left:9px!important;padding-right:26px!important}

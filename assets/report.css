@@ -2347,72 +2347,86 @@ body[data-theme="dark"] #reportPage .library-ambient .ambient-shading {
 }
 
 /* ---- Unified Succeeded / Failed status pills matching table badges ---- */
-#runsPage #runStatusPills button[data-run-status="solved"] {
-  background: var(--success-tint) !important;
-  border-color: var(--success-border) !important;
-  color: var(--success) !important;
-}
+@layer palette {
+  #runsPage #runStatusPills button[data-run-status="solved"] {
+    background-color: var(--success-tint) !important;
+    background-image: none !important;
+    border-color: var(--success-border) !important;
+    color: var(--success) !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="solved"] small {
-  background: color-mix(in srgb, var(--success) 13%, transparent) !important;
-  color: var(--success) !important;
-}
+  #runsPage #runStatusPills button[data-run-status="solved"] small {
+    background-color: color-mix(in srgb, var(--success) 13%, transparent) !important;
+    color: var(--success) !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="solved"]:hover:not([aria-pressed="true"]) {
-  background: color-mix(in srgb, var(--success) 18%, var(--surface)) !important;
-  border-color: var(--success) !important;
-}
+  #runsPage #runStatusPills button[data-run-status="solved"]:hover:not([aria-pressed="true"]) {
+    background-color: color-mix(in srgb, var(--success) 18%, var(--surface)) !important;
+    background-image: none !important;
+    border-color: var(--success) !important;
+    color: var(--success) !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"] {
-  background: var(--success) !important;
-  border-color: var(--success) !important;
-  color: #ffffff !important;
-}
+  #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"],
+  #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"]:hover {
+    background-color: var(--success) !important;
+    background-image: none !important;
+    border-color: var(--success) !important;
+    color: #ffffff !important;
+  }
 
-body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"] {
-  color: #062115 !important;
-}
+  body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"],
+  body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"]:hover {
+    color: #062115 !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"] small {
-  background: rgba(255, 255, 255, 0.22) !important;
-  color: inherit !important;
-}
+  #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"] small {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    color: inherit !important;
+  }
 
-body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"] small {
-  background: rgba(6, 33, 21, 0.18) !important;
-}
+  body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="solved"][aria-pressed="true"] small {
+    background-color: rgba(6, 33, 21, 0.18) !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="failed"] {
-  background: var(--failure-tint) !important;
-  border-color: var(--disc-bio-bd, color-mix(in srgb, var(--failure) 30%, transparent)) !important;
-  color: var(--failure) !important;
-}
+  #runsPage #runStatusPills button[data-run-status="failed"] {
+    background-color: var(--failure-tint) !important;
+    background-image: none !important;
+    border-color: var(--disc-bio-bd, color-mix(in srgb, var(--failure) 30%, transparent)) !important;
+    color: var(--failure) !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="failed"] small {
-  background: color-mix(in srgb, var(--failure) 13%, transparent) !important;
-  color: var(--failure) !important;
-}
+  #runsPage #runStatusPills button[data-run-status="failed"] small {
+    background-color: color-mix(in srgb, var(--failure) 13%, transparent) !important;
+    color: var(--failure) !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="failed"]:hover:not([aria-pressed="true"]) {
-  background: color-mix(in srgb, var(--failure) 18%, var(--surface)) !important;
-  border-color: var(--failure) !important;
-}
+  #runsPage #runStatusPills button[data-run-status="failed"]:hover:not([aria-pressed="true"]) {
+    background-color: color-mix(in srgb, var(--failure) 18%, var(--surface)) !important;
+    background-image: none !important;
+    border-color: var(--failure) !important;
+    color: var(--failure) !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"] {
-  background: var(--failure) !important;
-  border-color: var(--failure) !important;
-  color: #ffffff !important;
-}
+  #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"],
+  #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"]:hover {
+    background-color: var(--failure) !important;
+    background-image: none !important;
+    border-color: var(--failure) !important;
+    color: #ffffff !important;
+  }
 
-body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"] {
-  color: #2b1110 !important;
-}
+  body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"],
+  body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"]:hover {
+    color: #2b1110 !important;
+  }
 
-#runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"] small {
-  background: rgba(255, 255, 255, 0.22) !important;
-  color: inherit !important;
-}
+  #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"] small {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    color: inherit !important;
+  }
 
-body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"] small {
-  background: rgba(43, 17, 16, 0.18) !important;
+  body[data-theme="dark"] #runsPage #runStatusPills button[data-run-status="failed"][aria-pressed="true"] small {
+    background-color: rgba(43, 17, 16, 0.18) !important;
+  }
 }

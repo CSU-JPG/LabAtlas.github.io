@@ -3448,11 +3448,11 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css?home-points"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?rank-filters"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?board-tabs"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
-<link rel="stylesheet" href="assets/report.css?v=20261222h"/>
+<link rel="stylesheet" href="assets/report.css?v=20261224a"/>
 <style>
 .hf-short {display:none!important}
 .hf-icon {font:1.08em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -4721,11 +4721,11 @@ function buildLeaderboards(initial){
    section.setAttribute('aria-labelledby',titleId);
    section.innerHTML=`<div class="rank-caption">
       <h2 id="${titleId}" tabindex="-1">${title}</h2>
-      ${options?`<span class="rank-totals" aria-live="polite"></span>
-      <div class="rank-picker">
+      ${options?`<div class="rank-picker">
         <span class="rank-selection" id="selected-${type}"></span>
         <select aria-label="Filter by ${label.toLowerCase()}" aria-controls="ranking-${type}"></select>
-      </div>`:''}
+      </div>
+      <span class="rank-totals" aria-live="polite"></span>`:''}
     </div>
     ${note?'<p>'+note+'</p>':''}
     <div class="leaderboard-frame" id="ranking-${type}"></div>`;
@@ -4740,6 +4740,8 @@ function buildLeaderboards(initial){
        renderBoard(index,group);
        filterLeaderboards();
        syncBoardRoute(group);
+       const frame=entry.target.querySelector('.leaderboard-frame');
+       if(frame){frame.classList.remove('is-swapping');void frame.offsetWidth;frame.classList.add('is-swapping');}
      });
    }
    renderBoard(index,initial?.type===type?initial:options?.[0]??null);
@@ -4768,37 +4770,40 @@ function markBoard(index){
    else b.removeAttribute('aria-current');
  }
 }
-// With one model visible, several short tables can share the last scroll position.
-let endBoard=null;
-function atBoardEnd(){
- return document.documentElement.scrollHeight-innerHeight-scrollY<=1;
-}
-function goToBoard(index,focus=false){
- const entry=boardEntries[index];
- if(!entry||$('boardList').hidden)return;
+// Show one ranking section at a time with tab-switch transition animation.
+let activeBoardIndex=0;
+function showBoard(index,{animate=true,focus=false}={}){
+ if(index<0||index>=boardEntries.length)return;
+ activeBoardIndex=index;
  markBoard(index);
- if(focus)entry.heading.focus({preventScroll:true});
- entry.target.scrollIntoView({block:'start',behavior:'instant'});
- endBoard=atBoardEnd()?index:null;
+ boardEntries.forEach((entry,i)=>{
+   if(!entry.target)return;
+   entry.target.hidden=i!==index;
+   entry.target.classList.remove('is-entering');
+   if(i===index){
+     if(animate){void entry.target.offsetWidth;entry.target.classList.add('is-entering');}
+     animateScoreBars(entry.target.querySelector('.leaderboard-frame'));
+   }
+ });
+ if(focus)boardEntries[index].heading?.focus({preventScroll:true});
 }
 function renderAtlasLeaderboard(){
- endBoard=null;
  const p=routeParams(),scope=readScope(p,boardEntries.slice(1).map(entry=>entry.type));
- const index=boardEntries.findIndex(entry=>entry.type===(scope?.type||'overall'));
+ const index=Math.max(0,boardEntries.findIndex(entry=>entry.type===(scope?.type||'overall')));
  if(!boardEntries[0].target)buildLeaderboards(scope);
  else if(scope && boardEntries[index].scope!==scope)renderBoard(index,scope);
  $('boardSearch').value=p.get('q')||'';
  filterLeaderboards();
  syncBoardRoute(scope);
  $('rankIndex').classList.remove('is-pinned');
- markBoard(index);
- if(scope)goToBoard(index);
+ showBoard(index,{animate:false});
 }
 function bindLeaderboardIndex(){
  const menu=$('boardJump');
  function jump(i){
+   const changed=i!==activeBoardIndex;
    syncBoardRoute(boardEntries[i].scope);
-   goToBoard(i,true);
+   showBoard(i,{animate:changed,focus:true});
  }
  $('boardLinks').addEventListener('click',e=>{
    const b=e.target.closest('button[data-group]');
@@ -4806,10 +4811,8 @@ function bindLeaderboardIndex(){
  });
  menu.addEventListener('change',()=>jump(Number(menu.value)));
  $('boardSearch').addEventListener('input',()=>{
-   const i=Number(menu.value);
    filterLeaderboards();
-   syncBoardRoute(boardEntries[i].scope);
-   if(i)goToBoard(i);
+   syncBoardRoute(boardEntries[activeBoardIndex].scope);
  });
  $('boardList').addEventListener('click',e=>{
    const table=e.target.closest('[data-ranking]');
@@ -4824,17 +4827,6 @@ function bindLeaderboardIndex(){
      if(activeRoute!=='leaderboard')return;
      const bar=$('rankIndex'),box=bar.getBoundingClientRect();
      bar.classList.toggle('is-pinned',box.top<=parseFloat(getComputedStyle(bar).top)+1);
-     if($('boardList').hidden)return;
-     const line=box.bottom+36;
-     let lo=0,hi=boardEntries.length;
-     while(lo+1<hi){
-       const mid=(lo+hi)>>1;
-       if(boardEntries[mid].target.getBoundingClientRect().top<=line)lo=mid;
-       else hi=mid;
-     }
-     if(atBoardEnd())lo=Math.max(lo,endBoard??(boardEntries.length-1));
-     else endBoard=null;
-     if(menu.value!==String(lo))markBoard(lo);
    });
  }
  window.addEventListener('scroll',track,{passive:true});
