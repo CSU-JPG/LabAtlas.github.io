@@ -3797,7 +3797,7 @@ function renderAmbient(){
   window.addEventListener('scroll',()=>{
     isScrolling=true;
     clearTimeout(scrollIdleTimer);
-    scrollIdleTimer=setTimeout(()=>{isScrolling=false;},140);
+    scrollIdleTimer=setTimeout(()=>{isScrolling=false;lastDraw=0;},140);
   },{passive:true});
 
   // The reel cards take their frames from a single muted video.
@@ -3812,7 +3812,7 @@ function renderAmbient(){
         if(canvas.width!==tileWidth){canvas.width=tileWidth;canvas.height=tileHeight;}
         const x=tile%columns*tileWidth;
         const y=Math.floor(tile/columns)*tileHeight;
-        const ctx=canvas._ctx||(canvas._ctx=canvas.getContext('2d',{alpha:false}));
+        const ctx=canvas._ctx||(canvas._ctx=canvas.getContext('2d'));
         ctx.drawImage(video,x,y,tileWidth,tileHeight,0,0,tileWidth,tileHeight);
       }
     }
@@ -3828,6 +3828,7 @@ function renderAmbient(){
     if(!video.hasAttribute('src'))video.src=src;
     keepAmbientRate();
     if(video.paused)video.play().catch(()=>{});
+    lastDraw=0;
     if(frame===null)frame=requestFrame(drawFrame);
   }
   window._syncAmbientPlayback=syncPlayback;
