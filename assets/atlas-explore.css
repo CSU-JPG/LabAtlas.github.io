@@ -745,31 +745,411 @@
     #homePage .atlas-home-score-head { font-size: 0.86rem !important; }
   }
 
-  /* 6. Runs extra filters, ID column, left-aligned non-uppercase headers & Assets pill shape parity */
-  #runsPage .runs-controls-more select {
-    height: 42px !important;
-    border-radius: 999px !important;
-    padding: 0 34px 0 15px !important;
-    font-size: 0.92rem !important;
-    background-color: var(--surface) !important;
-    border-color: var(--hairline) !important;
-    color: var(--secondary) !important;
+  /* 6. Unified frosted filter consoles, controls, meta bars & clean ID typography across Tasks, Assets, Runs */
+
+  /* Shared frosted filter card */
+  :is([data-route="tasks"] .search-panel, #assetsPage .asset-filter-card, #runsPage .runs-filter-card) {
+    background: var(--glass) !important;
+    border: 1px solid color-mix(in srgb, var(--hairline) 92%, var(--strong-line)) !important;
+    border-radius: 16px !important;
+    padding: 16px 18px !important;
+    box-shadow:
+      inset 0 1px 0 var(--rim),
+      0 1px 2px rgb(var(--shade) / .04),
+      0 14px 34px -18px rgb(var(--shade) / .16) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    margin: 0 !important;
   }
-  #runsPage .runs-controls-more select:has(option:checked:not([value="all"]):not([value="default"])) {
-    background-color: var(--mist) !important;
-    border-color: var(--strong-line) !important;
+  body[data-theme="dark"] :is([data-route="tasks"] .search-panel, #assetsPage .asset-filter-card, #runsPage .runs-filter-card) {
+    background: linear-gradient(180deg, rgba(35, 39, 52, 0.88) 0%, rgba(26, 30, 40, 0.86) 100%) !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 18px 40px -18px rgba(0, 0, 0, 0.50) !important;
+  }
+
+  /* Assets segmented tab rail matching Leaderboard #boardLinks */
+  #assetsPage .asset-tabs-bar {
+    display: flex;
+    align-items: center;
+    margin: 0 0 14px;
+  }
+  #assetsPage .asset-tabs {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--hairline) 38%, var(--frost)) !important;
+    border: 1px solid color-mix(in srgb, var(--hairline) 86%, transparent) !important;
+    box-shadow: inset 0 1px 2px rgb(var(--shade) / .04) !important;
+  }
+  body[data-theme="dark"] #assetsPage .asset-tabs {
+    background: rgba(255, 255, 255, 0.045) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  #assetsPage .asset-tabs button {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 16px !important;
+    border-radius: 8px !important;
+    border: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    font-family: var(--sans) !important;
+    font-size: 0.9rem !important;
+    font-weight: 560 !important;
+    color: var(--muted) !important;
+    transition: background-color .18s ease, color .18s ease, box-shadow .18s ease !important;
+  }
+  #assetsPage .asset-tabs button:hover:not(.selected) {
+    color: var(--graphite) !important;
+    background: color-mix(in srgb, var(--surface) 58%, transparent) !important;
+    transform: none !important;
+  }
+  #assetsPage .asset-tabs button.selected {
+    color: var(--graphite) !important;
+    font-weight: 650 !important;
+    background: var(--surface) !important;
+    background-image: none !important;
+    box-shadow: 0 1px 2px rgb(var(--shade) / .06), 0 4px 10px -4px rgb(var(--shade) / .14) !important;
+  }
+  body[data-theme="dark"] #assetsPage .asset-tabs button.selected {
+    background: #2b3140 !important;
+    color: #f8fafc !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* Shared search input inside card */
+  :is([data-route="tasks"] .search-line, #assetsPage .asset-search, #runsPage .runs-search) {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    margin: 0 0 14px !important;
+    border-radius: 11px !important;
+    border: 1px solid var(--hairline) !important;
+    background: var(--frost) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    gap: 10px !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body[data-theme="dark"] :is([data-route="tasks"] .search-line, #assetsPage .asset-search, #runsPage .runs-search) {
+    background: rgba(16, 19, 27, 0.72) !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+  }
+  :is([data-route="tasks"] .search-line, #assetsPage .asset-search, #runsPage .runs-search):focus-within {
+    border-color: var(--accent) !important;
+    background: var(--surface) !important;
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .14) !important;
+  }
+  :is([data-route="tasks"] .search-line, #assetsPage .asset-search, #runsPage .runs-search) input {
+    font-family: var(--sans) !important;
+    font-size: 0.94rem !important;
+    font-weight: 480 !important;
     color: var(--graphite) !important;
   }
-  body[data-theme="dark"] #runsPage .runs-controls-more select {
-    background-color: #202431 !important;
+  :is([data-route="tasks"] .search-line, #assetsPage .asset-search, #runsPage .runs-search) svg {
+    width: 16px !important;
+    height: 16px !important;
+    color: var(--muted) !important;
+    stroke: var(--muted) !important;
+    flex: none !important;
+  }
+
+  /* Strip old inner card box from #assetsPage .asset-facets (now inside .asset-filter-card) */
+  #assetsPage .asset-facets:not([hidden]) {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1.1fr 1.65fr 1fr 1fr auto !important;
+    gap: 12px !important;
+    align-items: end !important;
+  }
+  @media (min-width: 1191px) {
+    #assetsPage .asset-facets[data-scenes="true"]:not([hidden]) {
+      grid-template-columns: 1.35fr 1.8fr 1.1fr auto !important;
+    }
+  }
+
+  /* Tasks primary & advanced filter grids */
+  [data-route="tasks"] .filter-line {
+    gap: 12px !important;
+    grid-template-columns: 1.12fr 1.25fr 1fr 0.9fr auto auto !important;
+  }
+  [data-route="tasks"] .advanced-panel:not([hidden]) {
+    gap: 12px !important;
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid color-mix(in srgb, var(--hairline) 78%, transparent) !important;
+  }
+
+  /* Runs primary & collapsible more-filters grids */
+  #runsPage .runs-console {
+    gap: 14px !important;
+  }
+  #runsPage .runs-controls-top {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1.45fr 1.15fr auto auto !important;
+    gap: 12px !important;
+    align-items: end !important;
+  }
+  #runsPage .runs-controls-more {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid color-mix(in srgb, var(--hairline) 78%, transparent) !important;
+  }
+  #runsPage .runs-controls-more[hidden] {
+    display: none !important;
+  }
+  #runsPage .runs-controls-more.is-opening {
+    animation: runsDrawerOpen .22s var(--silk, cubic-bezier(.22,1,.36,1)) both;
+  }
+  @keyframes runsDrawerOpen {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Shared field labels (sentence case across all 3 pages) */
+  :is(#tasksPage .filter-line label, #tasksPage .advanced-panel label, #assetsPage .asset-facets label, #runsPage .runs-field) {
+    display: grid !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    align-content: end !important;
+  }
+  :is(#tasksPage .filter-line label > span, #tasksPage .advanced-panel label > span, #assetsPage .asset-facets label > span, #runsPage .runs-field > span) {
+    font-family: var(--sans) !important;
+    font-size: 0.76rem !important;
+    font-weight: 620 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.2 !important;
+    text-transform: none !important;
+    color: var(--muted) !important;
+  }
+
+  /* Shared select dropdowns across all 3 filter cards */
+  :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select) {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    padding: 0 32px 0 12px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--hairline) !important;
+    background-color: var(--surface) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%235A647E' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 11px center !important;
+    background-size: 13px 13px !important;
+    color: var(--graphite) !important;
+    font-family: var(--sans) !important;
+    font-size: 0.9rem !important;
+    font-weight: 530 !important;
+    box-shadow: 0 1px 2px rgb(var(--shade) / .04) !important;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease !important;
+  }
+  :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select):hover {
+    border-color: var(--strong-line) !important;
+  }
+  :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select):focus-visible {
+    outline: none !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .14) !important;
+  }
+  :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select):has(option:checked:not([value="all"])) {
+    background-color: var(--mist) !important;
+    border-color: var(--strong-line) !important;
+  }
+  body[data-theme="dark"] :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select) {
+    background-color: #1f2431 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23A4AEC4' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
     border-color: rgba(255, 255, 255, 0.12) !important;
     color: #eef1fa !important;
   }
-  body[data-theme="dark"] #runsPage .runs-controls-more select:has(option:checked:not([value="all"]):not([value="default"])) {
-    background-color: #2a3447 !important;
+  body[data-theme="dark"] :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select):has(option:checked:not([value="all"])) {
+    background-color: #2b3549 !important;
     border-color: var(--strong-line) !important;
   }
 
+  /* Shared calm secondary buttons: More filters & Clear across all 3 pages */
+  :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn, #tasksPage .reset-filters, #assetsPage .reset-filters, #runsPage .runs-clear-btn) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 15px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--hairline) !important;
+    background: var(--surface) !important;
+    background-image: none !important;
+    color: var(--secondary) !important;
+    box-shadow: 0 1px 2px rgb(var(--shade) / .04) !important;
+    font-family: var(--sans) !important;
+    font-size: 0.88rem !important;
+    font-weight: 580 !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+    transition: border-color .18s ease, background-color .18s ease, color .18s ease !important;
+  }
+  body[data-theme="dark"] :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn, #tasksPage .reset-filters, #assetsPage .reset-filters, #runsPage .runs-clear-btn) {
+    background: #1f2431 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: var(--secondary) !important;
+  }
+  :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn, #tasksPage .reset-filters, #assetsPage .reset-filters, #runsPage .runs-clear-btn):hover:not(:disabled) {
+    background: var(--mist) !important;
+    background-image: none !important;
+    border-color: var(--strong-line) !important;
+    color: var(--graphite) !important;
+  }
+  :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn)[aria-expanded="true"] {
+    background: var(--mist) !important;
+    border-color: var(--strong-line) !important;
+    color: var(--deep) !important;
+  }
+  :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn) .plus {
+    display: inline-block;
+    font-size: 1.12rem;
+    line-height: 1;
+    transition: transform .2s var(--silk, ease);
+  }
+  :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn)[aria-expanded="true"] .plus {
+    transform: rotate(45deg);
+  }
+  :is(#tasksPage .reset-filters, #assetsPage .reset-filters, #runsPage .runs-clear-btn):disabled {
+    opacity: 0.5 !important;
+    cursor: default !important;
+  }
+
+  /* Unified meta bars, result counts, sort selects & view switches */
+  #tasksPage .catalog-topline,
+  #assetsPage .asset-meta-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    margin: 16px 0 14px !important;
+  }
+  #runsPage .runs-controls-bottom {
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+  }
+  #runsPage .runs-view-meta {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap;
+  }
+  :is(#resultCount, #assetResultCount, #runCount) {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-family: var(--sans) !important;
+    font-size: 0.86rem !important;
+    font-weight: 560 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--muted) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(#tasksPage .catalog-sort, #assetsPage .catalog-sort) {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    color: var(--muted) !important;
+    font-size: 0.85rem !important;
+    font-weight: 550 !important;
+  }
+  #tasksPage .catalog-sort {
+    margin-right: 8px !important;
+  }
+  :is(#taskSort, #assetSort, #runSortFilter) {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    height: 36px !important;
+    width: auto !important;
+    min-width: 140px !important;
+    padding: 0 30px 0 12px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--hairline) !important;
+    background-color: var(--surface) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%235A647E' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 13px 13px !important;
+    color: var(--graphite) !important;
+    font-family: var(--sans) !important;
+    font-size: 0.84rem !important;
+    font-weight: 540 !important;
+    box-shadow: 0 1px 2px rgb(var(--shade) / .04) !important;
+    cursor: pointer;
+  }
+  body[data-theme="dark"] :is(#taskSort, #assetSort, #runSortFilter) {
+    background-color: #1f2431 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23A4AEC4' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #eef1fa !important;
+  }
+  :is(#taskSort, #assetSort):has(option:checked:not([value="all"])),
+  #runSortFilter:has(option:checked:not([value="default"])) {
+    background-color: var(--mist) !important;
+    border-color: var(--strong-line) !important;
+  }
+  body[data-theme="dark"] :is(#taskSort, #assetSort):has(option:checked:not([value="all"])),
+  body[data-theme="dark"] #runSortFilter:has(option:checked:not([value="default"])) {
+    background-color: #2b3549 !important;
+  }
+
+  /* Unified view switches (Tasks Grid/List & Runs List/Cards) */
+  :is(#tasksPage .view-switch, #runsPage .runs-view-switch) {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 36px !important;
+    padding: 3px !important;
+    gap: 2px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--hairline) !important;
+    background: var(--surface) !important;
+    box-shadow: 0 1px 2px rgb(var(--shade) / .04) !important;
+  }
+  body[data-theme="dark"] :is(#tasksPage .view-switch, #runsPage .runs-view-switch) {
+    background: #1f2431 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  :is(#tasksPage .view-switch button, #runsPage .runs-view-switch button) {
+    height: 28px !important;
+    min-height: 28px !important;
+    border-radius: 7px !important;
+    padding: 0 11px !important;
+  }
+
+  /* Runs table left-aligned non-uppercase headers + clean geometric ID font */
   #runsPage .run-table {
     min-width: 1120px !important;
   }
@@ -795,38 +1175,46 @@
   }
   #runsPage .runs-task-id {
     display: inline-block;
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    font-weight: 620;
+    font-family: var(--display) !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
   }
   .runs-card-id {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    font-weight: 650;
+    font-family: var(--display) !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
     color: var(--muted);
     margin-right: 6px;
     font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
   }
 
-  /* Match Assets filter controls to Runs pill shape */
-  #assetsPage .asset-search {
-    height: 42px !important;
-    min-height: 42px !important;
-    border-radius: 999px !important;
+  @media (max-width: 1080px) {
+    :is([data-route="tasks"] .filter-line, #assetsPage .asset-facets:not([hidden]), #runsPage .runs-controls-top, #runsPage .runs-controls-more) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
   }
-  #assetsPage .asset-facets select {
-    height: 42px !important;
-    border-radius: 999px !important;
-    padding: 0 34px 0 15px !important;
-    background-position: right 13px center !important;
-    box-shadow: 0 1px 3px rgb(var(--shade) / .05);
-  }
-  #assetsPage .asset-facets .reset-filters {
-    height: 42px !important;
-    min-height: 42px !important;
-    border-radius: 999px !important;
-    padding: 0 18px !important;
+  @media (max-width: 640px) {
+    :is([data-route="tasks"] .search-panel, #assetsPage .asset-filter-card, #runsPage .runs-filter-card) {
+      padding: 14px !important;
+    }
+    :is([data-route="tasks"] .filter-line, #assetsPage .asset-facets:not([hidden]), #runsPage .runs-controls-top, #runsPage .runs-controls-more) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    :is(#taskSort, #assetSort, #runSortFilter) {
+      width: 100% !important;
+    }
+    #assetsPage .asset-tabs {
+      width: 100%;
+    }
+    #assetsPage .asset-tabs button {
+      padding: 0 11px !important;
+      font-size: 0.84rem !important;
+    }
   }
 }

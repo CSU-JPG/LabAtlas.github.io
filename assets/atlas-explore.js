@@ -158,15 +158,16 @@ function init(){
     ['fewest',('Fewest successes')],['most',('Most successes')]
   ],('Task order'));
   field(lib,'assetDiscipline',('Discipline'),[]);
-  field(lib,'assetTask',('Used in task'),tasks.map(t=>[t.id,taskName(t)]));
+  field(lib,'assetTask',('Used in task'),tasks.map(t=>[t.id,`${taskNumber(t)} · ${taskName(t)}`]));
   field(lib,'assetPlatform',('Robot platform'),platforms);
   field(lib,'assetUsage',('Task coverage'),usageOptions());
-  field(lib,'assetSort',sortLabel(),[['usage',('Most used')],['name',('Name A–Z')]],('Catalog order'));
+  field($('assetSortSlot'),'assetSort',sortLabel(),[['usage',('Most used')],['name',('Name A–Z')]],('Catalog order'));
   const clear=document.createElement('button');
   clear.type='button';clear.className='reset-filters';clear.id='clearAssets';clear.textContent=dict().resetFilters;
   clear.addEventListener('click',()=>{restore('assets',new URLSearchParams());renderAssets();});
   lib.append(clear);
   lib.addEventListener('change',renderAssets);
+  $('assetSort').addEventListener('change',renderAssets);
   for(const o of $('disciplineFilter').options)if(o.value!=='all')o.title=fullDiscipline(o.value);
   updateAssetFacets();
   for(const id of ['taskGrid','assetGrid']){

@@ -3446,9 +3446,9 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
   transform:translateY(-50%) scale(1.08);background:#3e3140;
 }
 </style>
-<link rel="stylesheet" href="assets/atlas-polish.css?runs-filters"/>
+<link rel="stylesheet" href="assets/atlas-polish.css?runs-redesign"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?runs-filters"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?unified-v1"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -3475,7 +3475,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 <script src="results.js"></script>
 <script src="run-evidence.js"></script>
 <script src="run-trace.js"></script>
-<script defer src="assets/atlas-explore.js?steps-label"></script>
+<script defer src="assets/atlas-explore.js?unified-v1"></script>
 <script defer src="assets/lever-case.js"></script>
 <script defer src="assets/report-zh.js?v=20261222h"></script>
 <script defer src="assets/report.js?v=20261222h"></script>
@@ -3511,11 +3511,11 @@ const I18N = {
     step1:'Read the protocol',step1Sub:'One instruction, all experimental steps.',step2:'Plan the trajectory',step2Sub:'Reason about motion, contact and tools.',step3:'Execute in simulation',step3Sub:'Carry out the experiment in a workcell.',step4:'Verify the evidence',step4Sub:'Evaluate procedure, safety and outcome.',
     stageWord1:'Instruction received',stageWord2:'Motion plan generated',stageWord3:'Execution underway',stageWord4:'Evidence reviewed',
     tasksKicker:'THE TASK INDEX',tasksTitle:'Explore the <em>experiments.</em>',taskSummary:'EXPERT DEMO SLOTS<br>ILLUSTRATIVE CATALOG',
-    filterMorph:'ROBOT MORPHOLOGY',filterDisc:'DISCIPLINE',filterDuration:'DURATION',filterSteps:'PROTOCOL STEPS',stepOption:n=>n===1?'1 step':`${n} steps`,moreFilters:'More filters',resetFilters:'Clear',modelLabel:'ROBOT MODEL',modelSoon:'Coming soon',advancedNote:'Additional filters will activate when verified robot-model metadata is available.',
+    filterMorph:'Robot morphology',filterDisc:'Discipline',filterDuration:'Duration',filterSteps:'Protocol steps',stepOption:n=>n===1?'1 step':`${n} steps`,moreFilters:'More filters',resetFilters:'Clear',modelLabel:'ROBOT MODEL',modelSoon:'Coming soon',advancedNote:'Additional filters will activate when verified robot-model metadata is available.',
     catalogNotice:'',
     evaluationKicker:'BEYOND MOTION',evalTitle:'Did the experiment<br><em>actually work?</em>',evalOutcome:'Scientific outcome',evalProcess:'Procedural fidelity',evalSafety:'Safety constraints',evalEvidence:'Verifiable evidence',evalFoot:'Proposed evaluation axes. Model results and leaderboard are not yet published.',
     compareAction:'Compare selected →',compareTitle:'Compare tasks',instructionTitle:'COMPLETE TASK INSTRUCTION',apparatusTitle:'APPARATUS',criteriaTitle:'EVALUATION ANCHORS',expertVideo:'Expert demonstration',trajectoryVideo:'Agent trajectory',outcomeData:'Outcome evidence',mediaPlaceholder:'SIMULATION',
-    placeholderSearch:'Search tasks, protocols, equipment',all:'All',results:n=>`${n} ${n===1?'TASK':'TASKS'}`,noResults:'No tasks match your current filters.',robotLabel:'Robot',disciplineLabel:'Discipline',apparatusLabel:'Apparatus',
+    placeholderSearch:'Search tasks, protocols, equipment',all:'All',results:n=>`${n} ${n===1?'task':'tasks'}`,noResults:'No tasks match your current filters.',robotLabel:'Robot',disciplineLabel:'Discipline',apparatusLabel:'Apparatus',
     videoLibrary:'RECORDINGS',agentExecution:'Agent execution',awaitingVideo:'Video unavailable',pendingVideoInfo:'Video unavailable',mediaSourcePending:'Media source not connected yet',viewExpert:'View expert demo ↗',agentRecordingsLabel:'AGENT EXECUTION RECORDINGS',selectAgentTitle:'Select an Agent run',selectAgentHint:'Choose a result below to preview its simulation recording.',agentResultsLabel:'AGENT RESULTS',agentResultTitle:'Who completed this task?',agentResultsPending:'No Agent runs available.',verifiedNotice:'',slotName:'Agent run slot',slotStatus:'Awaiting data',watchRun:'Watch run ↗',previewRun:'Preview slot ↗',solvedText:n=>`${n} VERIFIED`,runPlaceholder:'Run video not supplied',runPlaceholderSub:'Recording unavailable.',runStatusPending:'Result pending',runStatusSolved:'Succeeded',runStatusFailed:'Failed',runSettings:'SETTING',viewerRun:'Agent execution',
     compareLimit:'Select up to 3 tasks.',compareEmpty:'Select at least 2 tasks to compare.'
   },
@@ -4424,6 +4424,7 @@ function syncBoardRoute(scope){
  history.replaceState(null,'','#/leaderboard'+(p.size?'?'+p.toString():''));
 }
 let runSelectedMediaKey='';
+let runsMoreOpen=false;
 function readRunRoute(){const p=routeParams();runState={scope:readScope(p,['platform']),discipline:p.get('discipline')||'all',task:p.get('task')||'all',agent:p.get('agent')||'all',robot:p.get('robot')||'all',operation:p.get('operation')||'all',length:p.get('length')||'all',sort:p.get('sort')||'default',status:p.get('status')||'all',q:p.get('q')||'',id:p.get('run')||'',page:Math.max(1,parseInt(p.get('page'),10)||1),view:p.get('view')==='cards'?'cards':'list'};}
 function runParams(includeId=true){return {...scopeParams(runState.scope),discipline:runState.discipline,task:runState.task,agent:runState.agent,robot:runState.robot,operation:runState.operation,length:runState.length,sort:runState.sort==='default'?'':runState.sort,status:runState.status,q:runState.q,run:includeId?runState.id:'',page:runState.page>1?String(runState.page):'',view:runState.view==='cards'?'cards':''};}
 function syncRunRoute(){if(activeRoute==='runs')history.replaceState(null,'',runHref(runParams()));}
@@ -4477,7 +4478,7 @@ function renderRuns(){
  runState.robot=setSelectOptions('runRobotFilter',[['all','All arm setups'],...groups.robot.map(g=>[g.key,g.label])],runState.robot);
  runState.operation=setSelectOptions('runOperationFilter',[['all','All operations'],...groups.operation.map(g=>[g.key,g.label])],runState.operation);
  runState.length=setSelectOptions('runLengthFilter',[['all','All lengths'],...groups.length.map(g=>[g.key,g.label])],runState.length);
- runState.sort=setSelectOptions('runSortFilter',[['default','Sort: Default'],['checkpoints','Sort: Most checkpoints'],['time','Sort: Fastest time'],['actions','Sort: Fewest actions'],['resets','Sort: Most resets']],runState.sort);
+ runState.sort=setSelectOptions('runSortFilter',[['default','Sort: Default'],['checkpoints','Most checkpoints'],['time','Fastest time'],['actions','Fewest actions'],['resets','Most resets']],runState.sort);
  const robotGroup=runState.robot!=='all'?groups.robot.find(g=>g.key===runState.robot):null;
  const opGroup=runState.operation!=='all'?groups.operation.find(g=>g.key===runState.operation):null;
  const lenGroup=runState.length!=='all'?groups.length.find(g=>g.key===runState.length):null;
@@ -4494,7 +4495,13 @@ function renderRuns(){
  $('runStatusFailedCount').textContent=failedTotal;
  $('runStatusPills').querySelectorAll('[data-run-status]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.runStatus===runState.status)));
  $('runViewSwitch').querySelectorAll('[data-run-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.runView===runState.view)));
- const hasFilter=!!scope||runState.discipline!=='all'||runState.task!=='all'||runState.agent!=='all'||runState.robot!=='all'||runState.operation!=='all'||runState.length!=='all'||runState.sort!=='default'||runState.status!=='all'||Boolean(q);
+ const extraCount=(runState.robot!=='all'?1:0)+(runState.operation!=='all'?1:0)+(runState.length!=='all'?1:0);
+ if(extraCount>0)runsMoreOpen=true;
+ const morePanel=$('runsMorePanel'),moreBtn=$('runsMoreToggle');
+ if(morePanel)morePanel.hidden=!runsMoreOpen;
+ if(moreBtn)moreBtn.setAttribute('aria-expanded',String(runsMoreOpen));
+ if($('runsMoreLabel'))$('runsMoreLabel').textContent=extraCount?`More filters (${extraCount})`:'More filters';
+ const hasFilter=!!scope||runState.discipline!=='all'||runState.task!=='all'||runState.agent!=='all'||extraCount>0||runState.sort!=='default'||runState.status!=='all'||Boolean(q);
  $('resetRuns').disabled=!hasFilter;
  const records=baseRecords.filter(r=>runState.status==='all'||r.status===runState.status);
  if(runState.sort==='checkpoints'){
@@ -4896,6 +4903,7 @@ function bindAtlasEvents(){
  for(const [id,key] of [['runDisciplineFilter','discipline'],['runTaskFilter','task'],['runAgentFilter','agent'],['runRobotFilter','robot'],['runOperationFilter','operation'],['runLengthFilter','length'],['runSortFilter','sort'],['runSearch','q']])$(id).addEventListener(id==='runSearch'?'input':'change',e=>{runState[key]=e.target.value;if(['discipline','robot','operation','length'].includes(key))runState.task='all';runState.id='';runState.page=1;renderRuns();});
  $('runStatusPills').addEventListener('click',e=>{const b=e.target.closest('[data-run-status]');if(!b)return;runState.status=b.dataset.runStatus;runState.id='';runState.page=1;renderRuns();});
  $('runViewSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-run-view]');if(!b||runState.view===b.dataset.runView)return;runState.view=b.dataset.runView;renderRuns();});
+ $('runsMoreToggle')?.addEventListener('click',()=>{runsMoreOpen=!runsMoreOpen;const panel=$('runsMorePanel');if(panel){panel.hidden=!runsMoreOpen;if(runsMoreOpen){panel.classList.remove('is-opening');void panel.offsetWidth;panel.classList.add('is-opening');}}$('runsMoreToggle').setAttribute('aria-expanded',String(runsMoreOpen));});
  $('resetRuns').addEventListener('click',reset);
  $('runScopeChip').addEventListener('click',()=>{runState.scope=null;runState.task='all';runState.page=1;renderRuns();});
  $('runBackBtn').addEventListener('click',()=>{runState.id='';history.pushState(null,'',runHref(runParams(false)));renderRuns();window.scrollTo({top:0,behavior:'instant'});});
@@ -5715,10 +5723,10 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="tasks-title-wrap reveal"><div id="catalogCoverage"><h1 data-i18n-html="tasksTitle">Tasks</h1><p class="catalog-note" data-i18n="taskCatalogIntro">Explore protocols, apparatus, and expert demonstrations.</p></div></div>
 <div class="search-panel">
 <div class="search-line"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input aria-label="Search tasks" id="taskSearch" placeholder="Search tasks, protocols, equipment" type="search"/><span class="search-hint micro">/</span></div>
-<div class="filter-line"><label><span data-i18n="filterMorph">ROBOT MORPHOLOGY</span><select id="robotFilter"></select></label><label><span data-i18n="filterDisc">DISCIPLINE</span><select id="disciplineFilter"></select></label><label><span data-i18n="filterDuration">DURATION</span><select id="durationFilter"></select></label><label><span data-i18n="filterSteps">PROTOCOL STEPS</span><select id="stepsFilter"></select></label><button aria-expanded="false" class="advanced-toggle" id="advancedToggle" type="button" aria-controls="advancedPanel"><span aria-hidden="true" class="plus">+</span> <span data-i18n="moreFilters">More filters</span></button><button class="reset-filters" data-i18n="resetFilters" id="clearFilters">Clear</button></div>
+<div class="filter-line"><label><span data-i18n="filterMorph">Robot morphology</span><select id="robotFilter"></select></label><label><span data-i18n="filterDisc">Discipline</span><select id="disciplineFilter"></select></label><label><span data-i18n="filterDuration">Duration</span><select id="durationFilter"></select></label><label><span data-i18n="filterSteps">Protocol steps</span><select id="stepsFilter"></select></label><button aria-expanded="false" class="advanced-toggle" id="advancedToggle" type="button" aria-controls="advancedPanel"><span aria-hidden="true" class="plus">+</span> <span data-i18n="moreFilters">More filters</span></button><button class="reset-filters" data-i18n="resetFilters" id="clearFilters">Clear</button></div>
 <div class="advanced-panel facet-row" id="advancedPanel" hidden></div>
 </div>
-<div class="catalog-topline"><span class="micro" id="resultCount">45 TASKS</span><label class="catalog-sort" id="sortSlot"></label><div class="view-switch"><button aria-label="Grid view" class="active" data-view="grid" id="gridView"><svg aria-hidden="true" class="control-icon" width="17" height="17" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.25"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.25"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.25"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.25"/></svg></button><button aria-label="List view" data-view="list" id="listView"><svg aria-hidden="true" class="control-icon" width="17" height="17" viewBox="0 0 24 24"><path d="M4 5.5h1m4 0h11m-16 6.5h1m4 0h11m-16 6.5h1m4 0h11"/></svg></button></div></div>
+<div class="catalog-topline"><span class="micro" id="resultCount">45 tasks</span><label class="catalog-sort" id="sortSlot"></label><div class="view-switch"><button aria-label="Grid view" class="active" data-view="grid" id="gridView"><svg aria-hidden="true" class="control-icon" width="17" height="17" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.25"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.25"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.25"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.25"/></svg></button><button aria-label="List view" data-view="list" id="listView"><svg aria-hidden="true" class="control-icon" width="17" height="17" viewBox="0 0 24 24"><path d="M4 5.5h1m4 0h11m-16 6.5h1m4 0h11m-16 6.5h1m4 0h11"/></svg></button></div></div>
 <div aria-live="polite" class="task-grid" id="taskGrid"></div>
 </div>
 </section>
@@ -5728,9 +5736,12 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="library-ambient-slot" id="assetsAmbientSlot"></div>
 <div class="container">
 <div class="inner-page-header"><div><h1 data-i18n-html="assetsTitle">Asset Library</h1><p class="catalog-note" data-i18n="assetsDesc">Laboratory scenes, instruments, and containers.</p></div></div>
-<div class="asset-toolbar"><label class="asset-search"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Search assets" id="assetSearch" placeholder="Search equipment, scenes, and containers…" type="search"/></label><div aria-label="Asset type filters" class="asset-tabs" id="assetTabs"><button class="selected" data-asset-type="all" data-i18n="allAssets" type="button">All assets</button><button data-asset-type="Lab Scene" data-i18n="assetScenes" type="button">Lab scenes</button><button data-asset-type="Equipment" data-i18n="assetEquipment" type="button">Equipment</button><button data-asset-type="Accessories" data-i18n="assetAccessories" type="button">Accessories</button><button data-asset-type="Container" data-i18n="assetContainers" type="button">Container</button></div></div>
+<div class="asset-tabs-bar"><div aria-label="Asset type filters" class="asset-tabs" id="assetTabs"><button class="selected" data-asset-type="all" data-i18n="allAssets" type="button">All assets</button><button data-asset-type="Lab Scene" data-i18n="assetScenes" type="button">Lab scenes</button><button data-asset-type="Equipment" data-i18n="assetEquipment" type="button">Equipment</button><button data-asset-type="Accessories" data-i18n="assetAccessories" type="button">Accessories</button><button data-asset-type="Container" data-i18n="assetContainers" type="button">Container</button></div></div>
+<div class="asset-filter-card">
+<label class="asset-search"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="Search assets" id="assetSearch" placeholder="Search equipment, scenes, and containers…" type="search"/></label>
 <div class="facet-row asset-facets" id="assetFacets"></div>
-<div class="asset-meta-row"><span id="assetResultCount"></span></div>
+</div>
+<div class="asset-meta-row"><span id="assetResultCount"></span><label class="catalog-sort" id="assetSortSlot"></label></div>
 <div class="assets-grid" id="assetGrid"></div>
 </div>
 </section>
@@ -5743,18 +5754,20 @@ document.addEventListener('DOMContentLoaded',init);
 <header class="atlas-page-heading"><div><h1>Watch an agent work</h1><p>Inspect real execution recordings, robot actions, camera observations, and checkpoint outcomes.</p></div></header>
 <button type="button" class="atlas-quiet-button" id="runScopeChip" hidden title="Remove group filter"></button>
 <div class="runs-console" aria-label="Filter runs">
+<div class="runs-filter-card">
+<label class="runs-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" id="runSearch" placeholder="Search tasks, ID, or agent…" autocomplete="off" aria-label="Search runs"></label>
 <div class="runs-controls-top">
-<label class="runs-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" id="runSearch" placeholder="Search tasks, ID, or agent…" autocomplete="off" aria-label="Search runs"></label>
-<select id="runDisciplineFilter" aria-label="Filter by discipline"></select>
-<select id="runTaskFilter" aria-label="Filter by task"></select>
-<select id="runAgentFilter" aria-label="Filter by agent"></select>
+<label class="runs-field"><span>Discipline</span><select id="runDisciplineFilter" aria-label="Filter by discipline"></select></label>
+<label class="runs-field"><span>Task</span><select id="runTaskFilter" aria-label="Filter by task"></select></label>
+<label class="runs-field"><span>Agent</span><select id="runAgentFilter" aria-label="Filter by agent"></select></label>
+<button class="atlas-quiet-button runs-more-btn" id="runsMoreToggle" type="button" aria-expanded="false" aria-controls="runsMorePanel"><span class="plus" aria-hidden="true">+</span><span id="runsMoreLabel">More filters</span></button>
 <button class="atlas-quiet-button runs-clear-btn" id="resetRuns" type="button">Clear</button>
 </div>
-<div class="runs-controls-more">
-<select id="runRobotFilter" aria-label="Filter by arm setup"></select>
-<select id="runOperationFilter" aria-label="Filter by operation"></select>
-<select id="runLengthFilter" aria-label="Filter by task length"></select>
-<select id="runSortFilter" aria-label="Sort runs"></select>
+<div class="runs-controls-more" id="runsMorePanel" hidden>
+<label class="runs-field"><span>Arm setup</span><select id="runRobotFilter" aria-label="Filter by arm setup"></select></label>
+<label class="runs-field"><span>Operation</span><select id="runOperationFilter" aria-label="Filter by operation"></select></label>
+<label class="runs-field"><span>Task length</span><select id="runLengthFilter" aria-label="Filter by task length"></select></label>
+</div>
 </div>
 <div class="runs-controls-bottom">
 <div class="runs-status-pills" id="runStatusPills" role="group" aria-label="Filter by outcome">
@@ -5764,6 +5777,7 @@ document.addEventListener('DOMContentLoaded',init);
 </div>
 <div class="runs-view-meta">
 <span id="runCount" aria-live="polite"></span>
+<select id="runSortFilter" class="runs-sort-select" aria-label="Sort runs"></select>
 <div class="runs-view-switch" id="runViewSwitch" role="group" aria-label="Runs display mode">
 <button type="button" data-run-view="list" aria-pressed="true">List</button>
 <button type="button" data-run-view="cards" aria-pressed="false">Cards</button>
