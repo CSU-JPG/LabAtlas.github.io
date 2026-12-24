@@ -719,6 +719,10 @@
     background: var(--surface) !important;
     box-shadow: inset 0 1px 0 var(--rim), 0 8px 24px -16px rgb(var(--shade) / .16) !important;
   }
+  #leaderboardPage .leader-metrics.atlas-metrics > div {
+    align-items: center !important;
+    text-align: center !important;
+  }
   #leaderboardPage .leader-metrics.atlas-metrics b {
     font-family: var(--display) !important;
     letter-spacing: -0.04em !important;
