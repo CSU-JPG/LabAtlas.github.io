@@ -2351,7 +2351,7 @@ body[data-theme="dark"] #reportPage .library-ambient .ambient-shading {
   #runsPage #runStatusPills button[data-run-status="solved"] {
     background-color: var(--success-tint) !important;
     background-image: none !important;
-    border-color: var(--success-border) !important;
+    border-color: transparent !important;
     color: var(--success) !important;
   }
 
@@ -2363,7 +2363,7 @@ body[data-theme="dark"] #reportPage .library-ambient .ambient-shading {
   #runsPage #runStatusPills button[data-run-status="solved"]:hover:not([aria-pressed="true"]) {
     background-color: color-mix(in srgb, var(--success) 18%, var(--surface)) !important;
     background-image: none !important;
-    border-color: var(--success) !important;
+    border-color: transparent !important;
     color: var(--success) !important;
   }
 
@@ -2392,7 +2392,7 @@ body[data-theme="dark"] #reportPage .library-ambient .ambient-shading {
   #runsPage #runStatusPills button[data-run-status="failed"] {
     background-color: var(--failure-tint) !important;
     background-image: none !important;
-    border-color: var(--disc-bio-bd, color-mix(in srgb, var(--failure) 30%, transparent)) !important;
+    border-color: transparent !important;
     color: var(--failure) !important;
   }
 
@@ -2404,7 +2404,7 @@ body[data-theme="dark"] #reportPage .library-ambient .ambient-shading {
   #runsPage #runStatusPills button[data-run-status="failed"]:hover:not([aria-pressed="true"]) {
     background-color: color-mix(in srgb, var(--failure) 18%, var(--surface)) !important;
     background-image: none !important;
-    border-color: var(--failure) !important;
+    border-color: transparent !important;
     color: var(--failure) !important;
   }
 

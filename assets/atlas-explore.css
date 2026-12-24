@@ -1247,4 +1247,245 @@
     letter-spacing: 0.01em !important;
     font-variant-numeric: tabular-nums;
   }
+
+  /* 8. Widow-free subtitles & soft borderless tonal UI (replacing light-fill + dark-border boxes) */
+  .atlas-page-heading p,
+  .catalog-note {
+    max-width: none !important;
+    text-wrap: balance;
+  }
+
+  /* Soft ambient elevation on outer panels instead of crisp grey-blue outlines */
+  :is(
+    [data-route="tasks"] .search-panel,
+    #assetsPage .asset-filter-card,
+    #runsPage .runs-filter-card,
+    #leaderboardPage .leaderboard-frame,
+    #homePage .home-score-panel,
+    #leaderboardPage .leader-metrics.atlas-metrics,
+    #runsPage .atlas-records > .atlas-table-scroll
+  ) {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      0 12px 32px -12px rgba(15, 23, 42, 0.085) !important;
+  }
+  body[data-theme="dark"] :is(
+    [data-route="tasks"] .search-panel,
+    #assetsPage .asset-filter-card,
+    #runsPage .runs-filter-card,
+    #leaderboardPage .leaderboard-frame,
+    #homePage .home-score-panel,
+    #leaderboardPage .leader-metrics.atlas-metrics,
+    #runsPage .atlas-records > .atlas-table-scroll
+  ) {
+    background: #1d212b !important;
+    background-image: none !important;
+    border-color: rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.50) !important;
+  }
+
+  /* Subtle hairline on content cards */
+  :is(.task-card, .asset-tile, .atlas-run-card) {
+    border-color: rgba(15, 23, 42, 0.065) !important;
+  }
+  body[data-theme="dark"] :is(.task-card, .asset-tile, .atlas-run-card) {
+    border-color: rgba(255, 255, 255, 0.075) !important;
+  }
+
+  /* Borderless recessed tonal controls inside filter cards */
+  :is(
+    [data-route="tasks"] .search-line,
+    #assetsPage .asset-search,
+    #runsPage .runs-search,
+    #tasksPage .search-panel select,
+    #assetsPage .asset-filter-card select,
+    #runsPage .runs-filter-card select,
+    #tasksPage .advanced-toggle,
+    #runsPage .runs-more-btn,
+    #tasksPage .reset-filters,
+    #assetsPage .reset-filters,
+    #runsPage .runs-clear-btn
+  ) {
+    background-color: #f2f5f9 !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body[data-theme="dark"] :is(
+    [data-route="tasks"] .search-line,
+    #assetsPage .asset-search,
+    #runsPage .runs-search,
+    #tasksPage .search-panel select,
+    #assetsPage .asset-filter-card select,
+    #runsPage .runs-filter-card select,
+    #tasksPage .advanced-toggle,
+    #runsPage .runs-more-btn,
+    #tasksPage .reset-filters,
+    #assetsPage .reset-filters,
+    #runsPage .runs-clear-btn
+  ) {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :is(
+    [data-route="tasks"] .search-line,
+    #assetsPage .asset-search,
+    #runsPage .runs-search,
+    #tasksPage .search-panel select,
+    #assetsPage .asset-filter-card select,
+    #runsPage .runs-filter-card select
+  ):hover,
+  :is(
+    #tasksPage .advanced-toggle,
+    #runsPage .runs-more-btn,
+    #tasksPage .reset-filters,
+    #assetsPage .reset-filters,
+    #runsPage .runs-clear-btn
+  ):hover:not(:disabled) {
+    background-color: #e8eef6 !important;
+    border-color: transparent !important;
+  }
+  body[data-theme="dark"] :is(
+    [data-route="tasks"] .search-line,
+    #assetsPage .asset-search,
+    #runsPage .runs-search,
+    #tasksPage .search-panel select,
+    #assetsPage .asset-filter-card select,
+    #runsPage .runs-filter-card select
+  ):hover,
+  body[data-theme="dark"] :is(
+    #tasksPage .advanced-toggle,
+    #runsPage .runs-more-btn,
+    #tasksPage .reset-filters,
+    #assetsPage .reset-filters,
+    #runsPage .runs-clear-btn
+  ):hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    border-color: transparent !important;
+  }
+
+  /* Active/filtered select or expanded More filters toggle: soft tonal tint, no dark border */
+  :is(
+    #tasksPage .search-panel select,
+    #assetsPage .asset-filter-card select,
+    #runsPage .runs-filter-card select
+  ):has(option:checked:not([value="all"])),
+  :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn)[aria-expanded="true"] {
+    background-color: #e2ecf9 !important;
+    border-color: transparent !important;
+    color: var(--deep) !important;
+  }
+  body[data-theme="dark"] :is(
+    #tasksPage .search-panel select,
+    #assetsPage .asset-filter-card select,
+    #runsPage .runs-filter-card select
+  ):has(option:checked:not([value="all"])),
+  body[data-theme="dark"] :is(#tasksPage .advanced-toggle, #runsPage .runs-more-btn)[aria-expanded="true"] {
+    background-color: rgba(148, 184, 230, 0.18) !important;
+    border-color: transparent !important;
+    color: var(--graphite) !important;
+  }
+
+  /* Focus ring for recessed inputs & selects */
+  :is([data-route="tasks"] .search-line, #assetsPage .asset-search, #runsPage .runs-search):focus-within,
+  :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select):focus-visible {
+    background-color: #ffffff !important;
+    border-color: rgba(36, 79, 112, 0.24) !important;
+    box-shadow: 0 0 0 3px rgba(36, 79, 112, 0.10) !important;
+  }
+  body[data-theme="dark"] :is([data-route="tasks"] .search-line, #assetsPage .asset-search, #runsPage .runs-search):focus-within,
+  body[data-theme="dark"] :is(#tasksPage .search-panel select, #assetsPage .asset-filter-card select, #runsPage .runs-filter-card select):focus-visible {
+    background-color: #252b38 !important;
+    border-color: rgba(193, 206, 225, 0.35) !important;
+    box-shadow: 0 0 0 3px rgba(193, 206, 225, 0.12) !important;
+  }
+
+  /* Keep disabled Clear button calm without border */
+  :is(#tasksPage .reset-filters, #assetsPage .reset-filters, #runsPage .runs-clear-btn):disabled {
+    background-color: #f4f6fa !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body[data-theme="dark"] :is(#tasksPage .reset-filters, #assetsPage .reset-filters, #runsPage .runs-clear-btn):disabled {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+  }
+
+  /* Borderless shortcut keycap */
+  .search-hint {
+    border: 0 !important;
+    background: rgba(15, 23, 42, 0.065) !important;
+    box-shadow: none !important;
+  }
+  body[data-theme="dark"] .search-hint {
+    border: 0 !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: none !important;
+  }
+
+  /* Borderless segmented rails across Leaderboard, Assets, Tasks, Runs */
+  :is(#boardLinks, #assetsPage .asset-tabs, #tasksPage .view-switch, #runsPage .runs-view-switch) {
+    border: 0 !important;
+    background: rgba(15, 23, 42, 0.048) !important;
+    box-shadow: none !important;
+  }
+  body[data-theme="dark"] :is(#boardLinks, #assetsPage .asset-tabs, #tasksPage .view-switch, #runsPage .runs-view-switch) {
+    border: 0 !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    box-shadow: none !important;
+  }
+
+  /* Floating soft-shadow standalone controls outside filter cards */
+  :is(
+    #taskSort,
+    #assetSort,
+    #runSortFilter,
+    #leaderboardPage .rank-picker,
+    #leaderboardPage .board-search,
+    #runsPage .runs-status-pills button[data-run-status="all"]:not([aria-pressed="true"])
+  ) {
+    background-color: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.065) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.055) !important;
+  }
+  body[data-theme="dark"] :is(
+    #taskSort,
+    #assetSort,
+    #runSortFilter,
+    #leaderboardPage .rank-picker,
+    #leaderboardPage .board-search,
+    #runsPage .runs-status-pills button[data-run-status="all"]:not([aria-pressed="true"])
+  ) {
+    background-color: #232834 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  #runSortFilter:has(option:checked:not([value="default"])) {
+    background-color: #e2ecf9 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body[data-theme="dark"] #runSortFilter:has(option:checked:not([value="default"])) {
+    background-color: rgba(148, 184, 230, 0.18) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Soft borderless chips & badges across all pages */
+  :is(
+    .atlas-outcome,
+    .runs-disc-code,
+    .runs-card-disc,
+    .task-tags span,
+    .detail-tags span,
+    .asset-type,
+    .atlas-trace-tag
+  ) {
+    border-color: transparent !important;
+  }
 }
