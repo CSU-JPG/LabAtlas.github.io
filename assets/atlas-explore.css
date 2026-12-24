@@ -2009,4 +2009,67 @@
     font-size: 0.78rem !important;
     padding: 4px 10px !important;
   }
+
+  /* 12. Performance: GPU compositing, static inner-page ambient & off-screen containment */
+  :is(
+    [data-route="tasks"] .search-panel,
+    #assetsPage .asset-filter-card,
+    #runsPage .runs-filter-card,
+    #leaderboardPage .leaderboard-frame,
+    #homePage .home-score-panel,
+    #leaderboardPage .leader-metrics.atlas-metrics
+  ) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .site-header.scrolled,
+  body:not([data-route="home"]) .site-header,
+  .drawer-sticky-header,
+  #top .hero-resource-links .hero-pill {
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  .drawer-scrim,
+  .asset-scrim {
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+
+  .library-ambient .reel-poster {
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+  }
+  .library-ambient .reel-track {
+    animation: none !important;
+  }
+
+  .library-ambient-slot,
+  .hero-ambient {
+    contain: strict;
+  }
+  #tasksPage .task-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+    contain: layout style paint;
+  }
+  #assetsPage .asset-tile {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 280px;
+    contain: layout style paint;
+  }
+  #runsPage .atlas-run-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 330px;
+    contain: layout style paint;
+  }
+  #runsPage .run-table tbody tr {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 66px;
+  }
+  .atlas-related-run {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 130px;
+  }
 }
