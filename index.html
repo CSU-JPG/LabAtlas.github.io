@@ -3448,7 +3448,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css?runs-redesign"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?unified-v7"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?unified-v8"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -3529,7 +3529,7 @@ Object.assign(I18N.en, {
  homeBoardTag:'THE LEADERBOARD',homeBoardTitle:'Measure<br><em>what matters.</em>',homeBoardDesc:'Compare agents by verified task outcomes and step-level test points, not by motion alone.',viewLeaderboard:'View leaderboard',boardStatus:'Awaiting verified results',boardPreviewNote:'Model results will appear here.',
  homeOutputTag:'RESEARCH & PEOPLE',homeOutputTitle:'Open science,<br><em>shared progress.</em>',paperTeaser:'Preprint and methodology.',codeTeaser:'Code and evaluation tools.',teamTeaser:'Researchers across scientific domains and robot simulation.',
  tasksKicker:'THE COMPLETE TASK INDEX',tasksArchiveDesc:'Browse all preview tasks, filter by robot morphology, discipline or duration, and inspect agent execution records.',
- assetsKicker:'ASSET LIBRARY',assetsTitle:'Equipment.<br><em>Lab scenes.</em>',assetsDesc:'Browse scientific equipment, laboratory scenes, and containers.',allAssets:'All assets',assetScenes:'Lab scenes',assetEquipment:'Equipment',assetAccessories:'Accessories',assetContainers:'Container',placeholderData:'',assetSearchPlaceholder:'Search equipment, scenes, and containers…',assetResultCount:n=>`${n} assets`,assetPreview:'ASSET',assetDetailType:'ASSET CATEGORY',assetDetailContents:'ILLUSTRATIVE COMPONENTS',assetDetailDisc:'DISCIPLINE',assetRelatedTitle:'RELATED TASKS',assetRelatedAction:'Open full task library',assetDetailNotice:'',
+ assetsKicker:'ASSET LIBRARY',assetsTitle:'Equipment.<br><em>Lab scenes.</em>',assetsDesc:'Browse scientific equipment, laboratory scenes, and containers.',allAssets:'All assets',assetScenes:'Lab scenes',assetEquipment:'Equipment',assetAccessories:'Accessories',assetContainers:'Container',placeholderData:'',assetSearchPlaceholder:'Search equipment, scenes, and containers…',assetResultCount:n=>`${n} assets`,assetPreview:'ASSET',assetDetailType:'ASSET CATEGORY',assetDetailContents:'ILLUSTRATIVE COMPONENTS',assetDetailDisc:'DISCIPLINE',assetRelatedTitle:'Related tasks',assetRelatedAction:'Open full task library',assetDetailNotice:'',
  leaderboardKicker:'MODEL EVALUATION',leaderboardTitle:'The <em>leaderboard.</em>',leaderboardDesc:'Compare model performance across complete experiment tasks and step-level test points, with verified execution evidence.',leaderMetricTasks:'TASKS',leaderMetricPoints:'TEST POINTS / PREVIEW',leaderMetricModels:'VERIFIED MODELS',boardAll:'Overall',boardChem:'Chemistry',boardPhysics:'Physics',boardBiology:'Biology',boardMaterials:'Materials',boardRank:'Rank',boardAgent:'Agent / Model',boardTasks:'Tasks completed',boardPoints:'Test points',boardRate:'Success rate',boardEvidence:'Evidence',boardEmptyTitle:'Verified results pending.',boardEmptyDesc:'This leaderboard will show public results after run verification. No rankings or scores are invented in this preview.',boardFoot:'Scores will use verifiable experimental outcomes and procedure-level checks.',boardSearchPlaceholder:'Find agent…',
  githubTitle:'GitHub',githubDesc:'Research code and evaluation tools.',arxivTitle:'Paper',arxivDesc:'The official preprint is now available on arXiv.',linkPending:'arXiv:2612.35038',backHome:'Back to Home'
 });
@@ -3991,19 +3991,31 @@ function resultsMarkup(task){
  $('agentResults').innerHTML=rows.length?rows.map(r=>`<div class="run-row atlas-drawer-run"><span class="run-identity">${agentMarkup(r.agent)}</span>${outcomeChip(r.status)}<span class="atlas-drawer-points">${pointsLabel(r)}</span><a class="run-watch" href="${runHref({task:task.id,agent:r.agent,run:r.id})}">View run <span aria-hidden="true">↗</span></a></div>`).join(''):`<div class="run-empty">${clean(dict().noExecutionRecords)}</div>`;
 }
 const TASK_VIDEO_VIEWS=[
- {key:'publication',en:'Publication view',},
- {key:'four',en:'Four-camera view',},
+ {key:'publication',en:'Overview',},
+ {key:'four',en:'Four-camera',},
  {key:'closeup',en:'Close-up',}
 ];
+function syncTaskViewTabs(){
+ const tabs=$('taskViewTabs');
+ if(!tabs)return;
+ const active=$('taskView').value;
+ tabs.querySelectorAll('[data-view]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.view===active)));
+}
 function populateTaskViews(task){
  const picker=$('taskView');
+ const tabs=$('taskViewTabs');
  const options=TASK_VIDEO_VIEWS.filter(({key})=>key==='publication'?isTrustedMediaUrl(task.demoVideo):isTrustedMediaUrl(task.demoViews?.[key]?.src));
- const combinedLabels={2:{en:'Two-camera view',},3:{en:'Three-camera view',}};
- picker.replaceChildren(...options.map(view=>new Option(tlabel(view.key==='four'?(combinedLabels[task.demoViews.four.cameraCount]??view):view),view.key)));
+ const combinedLabels={2:{en:'Two-camera',},3:{en:'Three-camera',}};
+ const opts=options.map(view=>new Option(tlabel(view.key==='four'?(combinedLabels[task.demoViews.four.cameraCount]??view):view),view.key));
+ picker.replaceChildren(...opts);
+ if(tabs){
+  tabs.innerHTML=opts.map((opt,i)=>`<button type="button" data-view="${clean(opt.value)}" aria-pressed="${i===0}">${clean(opt.text)}</button>`).join('');
+ }
  $('taskViewPicker').hidden=options.length<2;
 }
 function setMediaView(){
  const task=currentTask;if(!task)return;
+ syncTaskViewTabs();
  const selected=task.demoViews?.[$('taskView').value];
  const video=$('detailVideo');releaseVideo(video);
  const poster=selected?.poster??assetFor(task);
@@ -4056,6 +4068,7 @@ function announce(message){
 function bindEvents(){
   $('taskSearch').addEventListener('input',render);
   $('taskView').addEventListener('change',setMediaView);
+  $('taskViewTabs')?.addEventListener('click',e=>{const btn=e.target.closest('[data-view]');if(!btn||btn.dataset.view===$('taskView').value)return;$('taskView').value=btn.dataset.view;$('taskView').dispatchEvent(new Event('change'));});
   for(const id of TASK_FILTERS)$(id).addEventListener('change',render);
   $('clearFilters').addEventListener('click',()=>{$('taskSearch').value='';for(const id of TASK_FILTERS)$(id).value='all';render();});
   $('advancedToggle').addEventListener('click',()=>{const opened=!$('advancedPanel').hidden;$('advancedPanel').hidden=opened;$('advancedToggle').setAttribute('aria-expanded',String(!opened));});
@@ -6685,9 +6698,9 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="detail-tags" id="detailTags"></div>
 </div>
 <div class="drawer-player-heading">
-<h3 class="atlas-drawer-heading" data-i18n="expertVideo">Expert demonstration</h3><span class="drawer-player-code" id="expertMediaTag"></span>
+<h3 class="atlas-drawer-heading" data-i18n="expertVideo">Expert demonstration</h3><span class="drawer-player-code" id="expertMediaTag" hidden></span>
+<div class="drawer-view-picker" id="taskViewPicker" hidden><select id="taskView" hidden aria-label="Camera view"></select><div class="drawer-view-tabs" id="taskViewTabs" role="group" aria-label="Camera view"></div></div>
 </div>
-<label class="drawer-view-picker" id="taskViewPicker" hidden><span data-i18n="cameraView">View</span><select id="taskView"></select></label>
 <div class="drawer-media" id="drawerMedia">
 <img alt="" class="drawer-media-poster" id="detailPoster"/>
 <video controls="" hidden="" id="detailVideo" playsinline="" preload="metadata"></video>
@@ -6707,12 +6720,12 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="drawer-root asset-drawer-root" hidden="" id="assetModal">
 <div class="drawer-scrim" id="assetScrim"></div>
 <aside aria-labelledby="assetModalTitle" aria-modal="true" class="drawer-panel asset-drawer-panel" role="dialog">
-<div class="drawer-sticky-header"><span class="micro drawer-sticky-label">LabAtlas / ASSET DETAIL</span><button aria-label="Close asset details" class="drawer-close" id="closeAsset"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+<div class="drawer-sticky-header"><span class="drawer-sticky-label">Asset detail</span><button aria-label="Close asset details" class="drawer-close" id="closeAsset"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
 <div class="drawer-content">
 <h2 class="asset-detail-title" id="assetModalTitle"></h2>
 <div class="asset-large-image"><img alt="" id="assetModalImage"/></div>
 <div class="detail-tags" id="assetModalTags"></div>
-<div class="asset-detail-line" id="relatedTaskSection"><h3 data-i18n="assetRelatedTitle">RELATED TASKS</h3><div id="assetRelated"></div></div>
+<div class="asset-detail-line" id="relatedTaskSection"><h3 data-i18n="assetRelatedTitle">Related tasks</h3><div id="assetRelated"></div></div>
 <a class="round-link" href="#/tasks" id="assetViewTasks"><span data-i18n="assetRelatedAction">Open full task library</span><b>↗</b></a>
 </div>
 </aside>
