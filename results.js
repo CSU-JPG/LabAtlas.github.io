@@ -313,6 +313,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 21
     },
     {
+      "id": "001_acid_base_titration__U9zpeND",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 1,
+      "totalTestPoints": 6,
+      "durationSeconds": 6506.025,
+      "checks": [
+        {
+          "label": "Position pipette over acid",
+          "id": "position_pipette_over_acid",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 3.958,
+          "videoSeconds": 3.958
+        },
+        {
+          "label": "Aspirate acid aliquot",
+          "id": "aspirate_acid_aliquot",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 39.975,
+          "videoSeconds": 39.975
+        },
+        {
+          "label": "Position pipette over flask",
+          "id": "position_pipette_over_flask",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Dispense aliquot into flask",
+          "id": "dispense_aliquot_into_flask",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Position flask under burette",
+          "id": "position_flask_under_burette",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Mix and reach endpoint",
+          "id": "mix_and_reach_endpoint",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/027_acid_base_titration/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/027_acid_base_titration/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 34673,
+        "action_rows": 1276,
+        "images": 426,
+        "fixed_images": 350,
+        "free_images": 76,
+        "resets": 2,
+        "charged_wall_seconds": 4910.9011257244565,
+        "n_input_tokens": 22510741,
+        "n_cache_tokens": 22092290,
+        "n_output_tokens": 137313,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 40.042
+    },
+    {
       "id": "001_acid_base_titration",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -1004,6 +1082,100 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 40.458333
     },
     {
+      "id": "002_barton_pendulum__WH5jAS7",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 1,
+      "totalTestPoints": 8,
+      "durationSeconds": 3256.766,
+      "checks": [
+        {
+          "label": "Mount same marker",
+          "id": "mount_same_marker",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 34.552,
+          "videoSeconds": 34.552
+        },
+        {
+          "label": "Mount short marker",
+          "id": "mount_short_marker",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 113.404,
+          "videoSeconds": 113.404
+        },
+        {
+          "label": "Settle pendulums",
+          "id": "settle_pendulums",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Grasp driver",
+          "id": "grasp_driver",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Draw driver",
+          "id": "draw_driver",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Release driver",
+          "id": "release_driver",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Clear swing",
+          "id": "clear_swing",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Compare amplitudes",
+          "id": "compare_amplitudes",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/001_bartons_pendulum_and_resonance/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/001_bartons_pendulum_and_resonance/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 54434,
+        "action_rows": 2498,
+        "images": 979,
+        "fixed_images": 959,
+        "free_images": 20,
+        "resets": 0,
+        "charged_wall_seconds": 2592.028335153358,
+        "n_input_tokens": 10252365,
+        "n_cache_tokens": 10003594,
+        "n_output_tokens": 78825,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 113.459
+    },
+    {
       "id": "002_barton_pendulum",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -1693,6 +1865,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 38.125
+    },
+    {
+      "id": "003_bell_jar_lung_ventilation__oF9z2Wn",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 6,
+      "totalTestPoints": 6,
+      "durationSeconds": 2936.729,
+      "checks": [
+        {
+          "label": "Engage loop",
+          "id": "engage_loop",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 17.317,
+          "videoSeconds": null
+        },
+        {
+          "label": "Draw diaphragm",
+          "id": "draw_diaphragm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 20.238,
+          "videoSeconds": null
+        },
+        {
+          "label": "Observe inflation",
+          "id": "observe_inflation",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 22.783,
+          "videoSeconds": null
+        },
+        {
+          "label": "Return diaphragm",
+          "id": "return_diaphragm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 42.275,
+          "videoSeconds": null
+        },
+        {
+          "label": "Observe deflation",
+          "id": "observe_deflation",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 44.296,
+          "videoSeconds": null
+        },
+        {
+          "label": "Withdraw",
+          "id": "withdraw",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 55.975,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "observation",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": "",
+      "posterUrl": atlasMedia("runs/040_bell_jar_lung_ventilation/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 32912,
+        "action_rows": 1547,
+        "images": 258,
+        "fixed_images": 254,
+        "free_images": 4,
+        "resets": 1,
+        "charged_wall_seconds": 2367.6389980160748,
+        "n_input_tokens": 5900860,
+        "n_cache_tokens": 5743378,
+        "n_output_tokens": 58214,
+        "termination_reason": "finished"
+      },
+      "videoDuration": null
     },
     {
       "id": "003_bell_jar_lung_ventilation",
@@ -2416,6 +2666,108 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 190.125
+    },
+    {
+      "id": "004_buffer_ph_adjustment__XnNPyx9",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 8,
+      "totalTestPoints": 9,
+      "durationSeconds": 12453.017,
+      "checks": [
+        {
+          "label": "Pick dispenser",
+          "id": "pick_dispenser",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 6.708,
+          "videoSeconds": 6.708
+        },
+        {
+          "label": "Adjust pH",
+          "id": "adjust_ph",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 23.038,
+          "videoSeconds": 23.038
+        },
+        {
+          "label": "Return dispenser",
+          "id": "return_dispenser",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 31.163,
+          "videoSeconds": 31.163
+        },
+        {
+          "label": "Stop stirring",
+          "id": "stop_stirring",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 36.383,
+          "videoSeconds": 36.383
+        },
+        {
+          "label": "Park electrode",
+          "id": "park_electrode",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 195.233,
+          "videoSeconds": 195.233
+        },
+        {
+          "label": "Transfer buffer",
+          "id": "transfer_buffer",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 87.696,
+          "videoSeconds": 87.696
+        },
+        {
+          "label": "Fill to mark",
+          "id": "fill_to_mark",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 150.675,
+          "videoSeconds": 150.675
+        },
+        {
+          "label": "Seat stopper",
+          "id": "seat_stopper",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 175.637,
+          "videoSeconds": 175.637
+        },
+        {
+          "label": "Invert and return",
+          "id": "invert_and_return",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 190.529,
+          "videoSeconds": 190.529
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/033_buffer_ph_adjustment_and_dilution/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/033_buffer_ph_adjustment_and_dilution/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 137972,
+        "action_rows": 8357,
+        "images": 734,
+        "fixed_images": 645,
+        "free_images": 89,
+        "resets": 2,
+        "charged_wall_seconds": 7201.40252527548,
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "termination_reason": "wall_clock"
+      },
+      "videoDuration": 195.292
     },
     {
       "id": "004_buffer_ph_adjustment",
@@ -3496,6 +3848,172 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 131.875
     },
     {
+      "id": "005_centrifugal_separation__zSxVKy2",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 1,
+      "totalTestPoints": 17,
+      "durationSeconds": 6839.056,
+      "checks": [
+        {
+          "label": "Tare balance",
+          "id": "tare_balance",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 3.333,
+          "videoSeconds": 3.333
+        },
+        {
+          "label": "Resuspend",
+          "id": "resuspend",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 59.917,
+          "videoSeconds": 59.917
+        },
+        {
+          "label": "Reweigh",
+          "id": "reweigh",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Seat sample",
+          "id": "seat_sample",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Close lid",
+          "id": "close_lid",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Start cycle",
+          "id": "start_cycle",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Finish cycle",
+          "id": "finish_cycle",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Open lid",
+          "id": "open_lid",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Unload tube",
+          "id": "unload_tube",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Remove cap",
+          "id": "remove_cap",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Aspirate",
+          "id": "aspirate",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Dispense",
+          "id": "dispense",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Eject tip",
+          "id": "eject_tip",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Return pipettor",
+          "id": "return_pipettor",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Reseal sample",
+          "id": "reseal_sample",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Recover sample",
+          "id": "recover_sample",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Close apparatus",
+          "id": "close_apparatus",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/028_centrifugal_separation_and_recovery/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/028_centrifugal_separation_and_recovery/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 68235,
+        "action_rows": 4570,
+        "images": 314,
+        "fixed_images": 248,
+        "free_images": 66,
+        "resets": 2,
+        "charged_wall_seconds": 4092.738625662634,
+        "n_input_tokens": 24458375,
+        "n_cache_tokens": 23863280,
+        "n_output_tokens": 169038,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 59.959
+    },
+    {
       "id": "005_centrifugal_separation",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -4510,6 +5028,92 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 75.958333
     },
     {
+      "id": "006_communicating_vessels__jVQoWut",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 7,
+      "totalTestPoints": 7,
+      "durationSeconds": 4593.096,
+      "checks": [
+        {
+          "label": "Position receiver",
+          "id": "position_receiver",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 39.033,
+          "videoSeconds": 39.033
+        },
+        {
+          "label": "Fill vessels",
+          "id": "fill_vessels",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 67.633,
+          "videoSeconds": 67.633
+        },
+        {
+          "label": "Return pour beaker",
+          "id": "return_pour_beaker",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 81.283,
+          "videoSeconds": 81.283
+        },
+        {
+          "label": "Observe upper",
+          "id": "observe_upper",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 88.067,
+          "videoSeconds": 88.067
+        },
+        {
+          "label": "Open stopcock",
+          "id": "open_stopcock",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 99.017,
+          "videoSeconds": 99.017
+        },
+        {
+          "label": "Close stopcock",
+          "id": "close_stopcock",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 99.758,
+          "videoSeconds": 99.758
+        },
+        {
+          "label": "Observe lower",
+          "id": "observe_lower",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 103.85,
+          "videoSeconds": 103.85
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/008_liquid_levels_in_communicating_vessels/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/008_liquid_levels_in_communicating_vessels/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 12561,
+        "action_rows": 490,
+        "images": 259,
+        "fixed_images": 243,
+        "free_images": 16,
+        "resets": 0,
+        "charged_wall_seconds": 2346.30171929652,
+        "n_input_tokens": 5679055,
+        "n_cache_tokens": 5507458,
+        "n_output_tokens": 57201,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 104.75
+    },
+    {
       "id": "006_communicating_vessels",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -5135,6 +5739,76 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 169.166667
+    },
+    {
+      "id": "007_copper_aqua_complex__hVvLbsg",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 5,
+      "totalTestPoints": 5,
+      "durationSeconds": 4904.7,
+      "checks": [
+        {
+          "label": "Copper added",
+          "id": "copper_added",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 12.592,
+          "videoSeconds": 12.592
+        },
+        {
+          "label": "Sand added",
+          "id": "sand_added",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 37.225,
+          "videoSeconds": 37.225
+        },
+        {
+          "label": "Copper water",
+          "id": "copper_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 59.163,
+          "videoSeconds": 59.163
+        },
+        {
+          "label": "Sand water",
+          "id": "sand_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 83.554,
+          "videoSeconds": 83.554
+        },
+        {
+          "label": "Compared",
+          "id": "compared",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 92.921,
+          "videoSeconds": 92.921
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/034_copper_ion_hydration_and_dissolution/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/034_copper_ion_hydration_and_dissolution/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 48584,
+        "action_rows": 1916,
+        "images": 279,
+        "fixed_images": 251,
+        "free_images": 28,
+        "resets": 1,
+        "charged_wall_seconds": 2537.5819940923247,
+        "n_input_tokens": 12224599,
+        "n_cache_tokens": 11984820,
+        "n_output_tokens": 65430,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 97.084
     },
     {
       "id": "007_copper_aqua_complex",
@@ -5861,6 +6535,116 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 149.375
+    },
+    {
+      "id": "008_culture_plate_incubation_ret__hUUVXwe",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 2,
+      "totalTestPoints": 10,
+      "durationSeconds": 9237.59,
+      "checks": [
+        {
+          "label": "Cabinet pickup",
+          "id": "cabinet_pickup",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 5.754,
+          "videoSeconds": null
+        },
+        {
+          "label": "Door dock",
+          "id": "door_dock",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 51.671,
+          "videoSeconds": null
+        },
+        {
+          "label": "First open",
+          "id": "first_open",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 278.921,
+          "videoSeconds": null
+        },
+        {
+          "label": "Shelf release",
+          "id": "shelf_release",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "First closed",
+          "id": "first_closed",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Ready at w",
+          "id": "ready_at_w",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Second open",
+          "id": "second_open",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Retrieved p01",
+          "id": "retrieved_p01",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Second closed",
+          "id": "second_closed",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Observation release",
+          "id": "observation_release",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "earlier_episode",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/041_culture_plate_placement_and_retrieval/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/041_culture_plate_placement_and_retrieval/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 139884,
+        "action_rows": 9508,
+        "images": 489,
+        "fixed_images": 460,
+        "free_images": 29,
+        "resets": 2,
+        "charged_wall_seconds": 6062.6446219226345,
+        "n_input_tokens": 37375869,
+        "n_cache_tokens": 36816269,
+        "n_output_tokens": 248922,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 106.959
     },
     {
       "id": "008_culture_plate_incubation_retrieval",
@@ -6621,6 +7405,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 67.791667
     },
     {
+      "id": "009_flame_test__7mgdJxQ",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 6,
+      "totalTestPoints": 6,
+      "durationSeconds": 2147.956,
+      "checks": [
+        {
+          "label": "Pick up",
+          "id": "pick_up",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Baseline",
+          "id": "baseline",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Sodium",
+          "id": "sodium",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Clean",
+          "id": "clean",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Potassium",
+          "id": "potassium",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Return",
+          "id": "return",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/029_sodium_and_potassium_flame_colors/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/029_sodium_and_potassium_flame_colors/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 29472,
+        "action_rows": 1203,
+        "images": 160,
+        "fixed_images": 151,
+        "free_images": 9,
+        "resets": 0,
+        "charged_wall_seconds": 1083.6015110570588,
+        "n_input_tokens": 3173752,
+        "n_cache_tokens": 3050500,
+        "n_output_tokens": 32233,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 122.875
+    },
+    {
       "id": "009_flame_test",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -7280,6 +8142,92 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 169.541667
     },
     {
+      "id": "010_floating_body_stability__rBuszXm",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 1,
+      "totalTestPoints": 7,
+      "durationSeconds": 9566.05,
+      "checks": [
+        {
+          "label": "Afloat",
+          "id": "afloat",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 2.558,
+          "videoSeconds": 2.558
+        },
+        {
+          "label": "Trim verified",
+          "id": "trim_verified",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 257.442,
+          "videoSeconds": 257.442
+        },
+        {
+          "label": "High center",
+          "id": "high_center",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "High right",
+          "id": "high_right",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Low seated",
+          "id": "low_seated",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Low right",
+          "id": "low_right",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Low center",
+          "id": "low_center",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/009_floating_body_stability/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/009_floating_body_stability/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 37439,
+        "action_rows": 2633,
+        "images": 1587,
+        "fixed_images": 1494,
+        "free_images": 93,
+        "resets": 2,
+        "charged_wall_seconds": 6898.853900235699,
+        "n_input_tokens": 39224270,
+        "n_cache_tokens": 38623713,
+        "n_output_tokens": 239699,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 257.5
+    },
+    {
       "id": "010_floating_body_stability",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -7910,6 +8858,76 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 135.833333
     },
     {
+      "id": "011_helmholtz_compass__kxiznJY",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 5,
+      "totalTestPoints": 5,
+      "durationSeconds": 1818.625,
+      "checks": [
+        {
+          "label": "Baseline",
+          "id": "baseline",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 29.617,
+          "videoSeconds": 29.617
+        },
+        {
+          "label": "Forward",
+          "id": "forward",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 50.413,
+          "videoSeconds": 50.413
+        },
+        {
+          "label": "Center off",
+          "id": "center_off",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 63.142,
+          "videoSeconds": 63.142
+        },
+        {
+          "label": "Reverse",
+          "id": "reverse",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 72.883,
+          "videoSeconds": 72.883
+        },
+        {
+          "label": "Final off",
+          "id": "final_off",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 84.362,
+          "videoSeconds": 84.362
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/018_helmholtz_coils_and_compass_deflection/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/018_helmholtz_coils_and_compass_deflection/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 21473,
+        "action_rows": 716,
+        "images": 360,
+        "fixed_images": 326,
+        "free_images": 34,
+        "resets": 0,
+        "charged_wall_seconds": 1160.5859937877976,
+        "n_input_tokens": 4341892,
+        "n_cache_tokens": 4180307,
+        "n_output_tokens": 50967,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 89.542
+    },
+    {
       "id": "011_helmholtz_compass",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -8439,6 +9457,68 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 254.791667
+    },
+    {
+      "id": "012_hookes_law__YspheLk",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 4,
+      "totalTestPoints": 4,
+      "durationSeconds": 2463.765,
+      "checks": [
+        {
+          "label": "Observe 50g",
+          "id": "observe_50g",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 30.188,
+          "videoSeconds": 30.188
+        },
+        {
+          "label": "Observe 100g",
+          "id": "observe_100g",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 59.737,
+          "videoSeconds": 59.737
+        },
+        {
+          "label": "Observe 150g",
+          "id": "observe_150g",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 86.317,
+          "videoSeconds": 86.317
+        },
+        {
+          "label": "Return masses",
+          "id": "return_masses",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 163.167,
+          "videoSeconds": 163.167
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/002_hookes_law/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/002_hookes_law/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 40444,
+        "action_rows": 1281,
+        "images": 187,
+        "fixed_images": 174,
+        "free_images": 13,
+        "resets": 0,
+        "charged_wall_seconds": 1394.2518813780334,
+        "n_input_tokens": 2311402,
+        "n_cache_tokens": 2207546,
+        "n_output_tokens": 31239,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 168.584
     },
     {
       "id": "012_hookes_law",
@@ -9002,6 +10082,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 125.791667
+    },
+    {
+      "id": "013_illuminance_distance__3h6oMsz",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 6,
+      "totalTestPoints": 6,
+      "durationSeconds": 3390.26,
+      "checks": [
+        {
+          "label": "Arrived near with meter",
+          "id": "arrived_near_with_meter",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 7.433,
+          "videoSeconds": 7.433
+        },
+        {
+          "label": "Placed near released",
+          "id": "placed_near_released",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 41.3,
+          "videoSeconds": 41.3
+        },
+        {
+          "label": "Near shielded and steady",
+          "id": "near_shielded_and_steady",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 109.321,
+          "videoSeconds": 109.321
+        },
+        {
+          "label": "Lifted meter arrived far",
+          "id": "lifted_meter_arrived_far",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 178.029,
+          "videoSeconds": 178.029
+        },
+        {
+          "label": "Placed far same pose released",
+          "id": "placed_far_same_pose_released",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 183.804,
+          "videoSeconds": 183.804
+        },
+        {
+          "label": "Far shielded and unoccluded",
+          "id": "far_shielded_and_unoccluded",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 222.908,
+          "videoSeconds": 222.908
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/014_illuminance_versus_distance/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/014_illuminance_versus_distance/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 66556,
+        "action_rows": 2654,
+        "images": 139,
+        "fixed_images": 90,
+        "free_images": 49,
+        "resets": 0,
+        "charged_wall_seconds": 1555.0411369648937,
+        "n_input_tokens": 6942522,
+        "n_cache_tokens": 6759108,
+        "n_output_tokens": 52176,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 277.375
     },
     {
       "id": "013_illuminance_distance",
@@ -9629,6 +10787,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 310
+    },
+    {
+      "id": "014_iron_ion_test__4DKGu4K",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 0,
+      "totalTestPoints": 6,
+      "durationSeconds": 5950.676,
+      "checks": [
+        {
+          "label": "Iron iii sample",
+          "id": "iron_iii_sample",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 84.708,
+          "videoSeconds": 84.708
+        },
+        {
+          "label": "Iron ii sample",
+          "id": "iron_ii_sample",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Aspirate indicator",
+          "id": "aspirate_indicator",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Dose iron iii",
+          "id": "dose_iron_iii",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Dose iron ii",
+          "id": "dose_iron_ii",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Compare and return",
+          "id": "compare_and_return",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/030_iron_ion_color_test/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/030_iron_ion_color_test/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 52684,
+        "action_rows": 2036,
+        "images": 710,
+        "fixed_images": 642,
+        "free_images": 68,
+        "resets": 2,
+        "charged_wall_seconds": 2605.0161557514803,
+        "n_input_tokens": 17788707,
+        "n_cache_tokens": 17489903,
+        "n_output_tokens": 94349,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 84.75
     },
     {
       "id": "014_iron_ion_test",
@@ -10480,6 +11716,140 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 179.458333
+    },
+    {
+      "id": "015_jar_test_floc_settling__kNZ6Xyi",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 5,
+      "totalTestPoints": 13,
+      "durationSeconds": 5304.809,
+      "checks": [
+        {
+          "label": "Dose alum",
+          "id": "dose_alum",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 131.317,
+          "videoSeconds": 131.317
+        },
+        {
+          "label": "Return dose cup",
+          "id": "return_dose_cup",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Seat test jar",
+          "id": "seat_test_jar",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 131.317,
+          "videoSeconds": 131.317
+        },
+        {
+          "label": "Lower paddle",
+          "id": "lower_paddle",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Start mixer",
+          "id": "start_mixer",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Rapid stir",
+          "id": "rapid_stir",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 131.317,
+          "videoSeconds": 131.317
+        },
+        {
+          "label": "Slow stir",
+          "id": "slow_stir",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 131.317,
+          "videoSeconds": 131.317
+        },
+        {
+          "label": "Stop mixer",
+          "id": "stop_mixer",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 131.317,
+          "videoSeconds": 131.317
+        },
+        {
+          "label": "Settle jars",
+          "id": "settle_jars",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Park first paddle",
+          "id": "park_first_paddle",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Park second paddle",
+          "id": "park_second_paddle",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Set backlight",
+          "id": "set_backlight",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 131.317,
+          "videoSeconds": 131.317
+        },
+        {
+          "label": "Observe flocs",
+          "id": "observe_flocs",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/031_jar_test_and_floc_settling/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/031_jar_test_and_floc_settling/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 15758,
+        "action_rows": 704,
+        "images": 671,
+        "fixed_images": 634,
+        "free_images": 37,
+        "resets": 0,
+        "charged_wall_seconds": 2560.851284271659,
+        "n_input_tokens": 21937043,
+        "n_cache_tokens": 21462473,
+        "n_output_tokens": 152335,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 131.375
     },
     {
       "id": "015_jar_test_floc_settling",
@@ -11369,6 +12739,92 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 117.875
     },
     {
+      "id": "016_lever_balance__C84dxEA",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 7,
+      "totalTestPoints": 7,
+      "durationSeconds": 2177.032,
+      "checks": [
+        {
+          "label": "Lift 50g",
+          "id": "lift_50g",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 10.092,
+          "videoSeconds": 10.092
+        },
+        {
+          "label": "Hang 50g on left",
+          "id": "hang_50g_on_left",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 53.288,
+          "videoSeconds": 53.288
+        },
+        {
+          "label": "Observe single load tilt",
+          "id": "observe_single_load_tilt",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 64.037,
+          "videoSeconds": 64.037
+        },
+        {
+          "label": "Restore horizontal",
+          "id": "restore_horizontal",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 78.438,
+          "videoSeconds": 78.438
+        },
+        {
+          "label": "Lift 100g",
+          "id": "lift_100g",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 88.746,
+          "videoSeconds": 88.746
+        },
+        {
+          "label": "Hang 100g on right",
+          "id": "hang_100g_on_right",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 113.188,
+          "videoSeconds": 113.188
+        },
+        {
+          "label": "Observe free balance",
+          "id": "observe_free_balance",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 125.317,
+          "videoSeconds": 125.317
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/003_lever_balance/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/003_lever_balance/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 31944,
+        "action_rows": 2487,
+        "images": 241,
+        "fixed_images": 198,
+        "free_images": 43,
+        "resets": 0,
+        "charged_wall_seconds": 1713.226101233915,
+        "n_input_tokens": 4277878,
+        "n_cache_tokens": 4137803,
+        "n_output_tokens": 62742,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 133.167
+    },
+    {
       "id": "016_lever_balance",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -12026,6 +13482,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 159.791667
+    },
+    {
+      "id": "017_long_optical_bench__XtgKviR",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 6,
+      "totalTestPoints": 6,
+      "durationSeconds": 1467.108,
+      "checks": [
+        {
+          "label": "Light source",
+          "id": "light_source",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 8.046,
+          "videoSeconds": 8.046
+        },
+        {
+          "label": "Set first distance",
+          "id": "set_first_distance",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 18.133,
+          "videoSeconds": 18.133
+        },
+        {
+          "label": "Focus first image",
+          "id": "focus_first_image",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 73.425,
+          "videoSeconds": 73.425
+        },
+        {
+          "label": "Set second distance",
+          "id": "set_second_distance",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 85.5,
+          "videoSeconds": 85.5
+        },
+        {
+          "label": "Focus second image",
+          "id": "focus_second_image",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 92.883,
+          "videoSeconds": 92.883
+        },
+        {
+          "label": "Observe final image",
+          "id": "observe_final_image",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 95.575,
+          "videoSeconds": 95.575
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/015_convex_lens_imaging_on_an_optical_bench/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/015_convex_lens_imaging_on_an_optical_bench/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 24677,
+        "action_rows": 358,
+        "images": 459,
+        "fixed_images": 428,
+        "free_images": 31,
+        "resets": 0,
+        "charged_wall_seconds": 1024.810838032834,
+        "n_input_tokens": 5298560,
+        "n_cache_tokens": 5145890,
+        "n_output_tokens": 60808,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 102.875
     },
     {
       "id": "017_long_optical_bench",
@@ -12717,6 +14251,100 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 75.333333
+    },
+    {
+      "id": "018_maxwell_wheel__reJ6kuP",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 7,
+      "totalTestPoints": 8,
+      "durationSeconds": 3694.027,
+      "checks": [
+        {
+          "label": "Mark initial",
+          "id": "mark_initial",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 7.033,
+          "videoSeconds": 7.033
+        },
+        {
+          "label": "Mark unwound",
+          "id": "mark_unwound",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 16.858,
+          "videoSeconds": 16.858
+        },
+        {
+          "label": "Release wheel",
+          "id": "release_wheel",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 31.196,
+          "videoSeconds": 31.196
+        },
+        {
+          "label": "Observe bottom",
+          "id": "observe_bottom",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 37.702,
+          "videoSeconds": 37.702
+        },
+        {
+          "label": "Observe rebound",
+          "id": "observe_rebound",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 45.271,
+          "videoSeconds": 45.271
+        },
+        {
+          "label": "Restore upper",
+          "id": "restore_upper",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 78.694,
+          "videoSeconds": 78.694
+        },
+        {
+          "label": "Restore lower",
+          "id": "restore_lower",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 95.208,
+          "videoSeconds": 95.208
+        },
+        {
+          "label": "Withdraw hands",
+          "id": "withdraw_hands",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 96.504,
+          "videoSeconds": 96.504
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/004_maxwells_wheel/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/004_maxwells_wheel/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 125048,
+        "action_rows": 2233,
+        "images": 1139,
+        "fixed_images": 1113,
+        "free_images": 26,
+        "resets": 2,
+        "charged_wall_seconds": 2118.311568183446,
+        "n_input_tokens": 11591307,
+        "n_cache_tokens": 11349557,
+        "n_output_tokens": 70967,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 105.5
     },
     {
       "id": "018_maxwell_wheel",
@@ -13472,6 +15100,100 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 248.291667
+    },
+    {
+      "id": "019_pcr_thermal_cycle__j7EykFs",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 5,
+      "totalTestPoints": 8,
+      "durationSeconds": 3677.482,
+      "checks": [
+        {
+          "label": "Load a",
+          "id": "load_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 15.246,
+          "videoSeconds": 15.246
+        },
+        {
+          "label": "Load b",
+          "id": "load_b",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 54.696,
+          "videoSeconds": 54.696
+        },
+        {
+          "label": "Close lid",
+          "id": "close_lid",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 64.142,
+          "videoSeconds": 64.142
+        },
+        {
+          "label": "Start preset",
+          "id": "start_preset",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 74.742,
+          "videoSeconds": 74.742
+        },
+        {
+          "label": "Open after unlock",
+          "id": "open_after_unlock",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 138.521,
+          "videoSeconds": 138.521
+        },
+        {
+          "label": "Return a",
+          "id": "return_a",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 214.183,
+          "videoSeconds": 214.183
+        },
+        {
+          "label": "Return b",
+          "id": "return_b",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Close final lid",
+          "id": "close_final_lid",
+          "passed": false,
+          "status": "blocked",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/042_thermal_cycler_loading_and_retrieval/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/042_thermal_cycler_loading_and_retrieval/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 83966,
+        "action_rows": 3026,
+        "images": 319,
+        "fixed_images": 290,
+        "free_images": 29,
+        "resets": 1,
+        "charged_wall_seconds": 2156.066924773797,
+        "n_input_tokens": 10153740,
+        "n_cache_tokens": 9925981,
+        "n_output_tokens": 80220,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 214.25
     },
     {
       "id": "019_pcr_thermal_cycle",
@@ -14262,6 +15984,108 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 111.083333
+    },
+    {
+      "id": "020_pendulum_length_period__CZsHEvc",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 9,
+      "totalTestPoints": 9,
+      "durationSeconds": 2331.073,
+      "checks": [
+        {
+          "label": "Hold short at rest",
+          "id": "hold_short_at_rest",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 15.9,
+          "videoSeconds": 15.9
+        },
+        {
+          "label": "Release short and withdraw",
+          "id": "release_short_and_withdraw",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 16.517,
+          "videoSeconds": 16.517
+        },
+        {
+          "label": "Measure short period",
+          "id": "measure_short_period",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 28.479,
+          "videoSeconds": 28.479
+        },
+        {
+          "label": "Recapture and brake",
+          "id": "recapture_and_brake",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 40.523,
+          "videoSeconds": 40.523
+        },
+        {
+          "label": "Turn reel while supporting",
+          "id": "turn_reel_while_supporting",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 78.275,
+          "videoSeconds": 78.275
+        },
+        {
+          "label": "Release reel and stabilize",
+          "id": "release_reel_and_stabilize",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 82.531,
+          "videoSeconds": 82.531
+        },
+        {
+          "label": "Hold long at rest",
+          "id": "hold_long_at_rest",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 95.592,
+          "videoSeconds": 95.592
+        },
+        {
+          "label": "Release long and withdraw",
+          "id": "release_long_and_withdraw",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 96.24,
+          "videoSeconds": 96.24
+        },
+        {
+          "label": "Measure long period",
+          "id": "measure_long_period",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 111.831,
+          "videoSeconds": 111.831
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/005_pendulum_length_and_period/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/005_pendulum_length_and_period/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 55201,
+        "action_rows": 1892,
+        "images": 653,
+        "fixed_images": 645,
+        "free_images": 8,
+        "resets": 0,
+        "charged_wall_seconds": 1779.8779610409401,
+        "n_input_tokens": 3632133,
+        "n_cache_tokens": 3519229,
+        "n_output_tokens": 44641,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 115.084
     },
     {
       "id": "020_pendulum_length_period",
@@ -15084,6 +16908,108 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 104.875
+    },
+    {
+      "id": "021_peristaltic_pump__9GtSj2k",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 9,
+      "totalTestPoints": 9,
+      "durationSeconds": 4440.961,
+      "checks": [
+        {
+          "label": "Position a",
+          "id": "position_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 9.908,
+          "videoSeconds": 9.908
+        },
+        {
+          "label": "Set low speed",
+          "id": "set_low_speed",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 18.942,
+          "videoSeconds": 18.942
+        },
+        {
+          "label": "Start a",
+          "id": "start_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 22.467,
+          "videoSeconds": 22.467
+        },
+        {
+          "label": "Read a",
+          "id": "read_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 42.683,
+          "videoSeconds": 42.683
+        },
+        {
+          "label": "Park a",
+          "id": "park_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 67.067,
+          "videoSeconds": 67.067
+        },
+        {
+          "label": "Position b",
+          "id": "position_b",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 82.158,
+          "videoSeconds": 82.158
+        },
+        {
+          "label": "Set high speed",
+          "id": "set_high_speed",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 90.192,
+          "videoSeconds": 90.192
+        },
+        {
+          "label": "Start b",
+          "id": "start_b",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 98.367,
+          "videoSeconds": 98.367
+        },
+        {
+          "label": "Compare volume",
+          "id": "compare_volume",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 118.558,
+          "videoSeconds": 118.558
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/010_pump_speed_and_delivered_volume/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/010_pump_speed_and_delivered_volume/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 21923,
+        "action_rows": 1084,
+        "images": 685,
+        "fixed_images": 674,
+        "free_images": 11,
+        "resets": 1,
+        "charged_wall_seconds": 1813.9025672009157,
+        "n_input_tokens": 13484140,
+        "n_cache_tokens": 13219552,
+        "n_output_tokens": 86283,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 121.459
     },
     {
       "id": "021_peristaltic_pump",
@@ -16037,6 +17963,140 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 292.375
     },
     {
+      "id": "022_polarimeter_water_sucrose__G3aYuuT",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 13,
+      "totalTestPoints": 13,
+      "durationSeconds": 4977.4,
+      "checks": [
+        {
+          "label": "Open for water",
+          "id": "open_for_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 17.946,
+          "videoSeconds": 17.946
+        },
+        {
+          "label": "Lift water",
+          "id": "lift_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 23.092,
+          "videoSeconds": 23.092
+        },
+        {
+          "label": "Seat water",
+          "id": "seat_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 35.192,
+          "videoSeconds": 35.192
+        },
+        {
+          "label": "Close with water",
+          "id": "close_with_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 48.737,
+          "videoSeconds": 48.737
+        },
+        {
+          "label": "Press zero",
+          "id": "press_zero",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 51.925,
+          "videoSeconds": 51.925
+        },
+        {
+          "label": "Read water blank",
+          "id": "read_water_blank",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 57.058,
+          "videoSeconds": 57.058
+        },
+        {
+          "label": "Reopen for exchange",
+          "id": "reopen_for_exchange",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 73.692,
+          "videoSeconds": 73.692
+        },
+        {
+          "label": "Return water",
+          "id": "return_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 91.825,
+          "videoSeconds": 91.825
+        },
+        {
+          "label": "Lift sucrose",
+          "id": "lift_sucrose",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 103.283,
+          "videoSeconds": 103.283
+        },
+        {
+          "label": "Seat sucrose",
+          "id": "seat_sucrose",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 116.321,
+          "videoSeconds": 116.321
+        },
+        {
+          "label": "Close with sucrose",
+          "id": "close_with_sucrose",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 129.867,
+          "videoSeconds": 129.867
+        },
+        {
+          "label": "Start measurement",
+          "id": "start_measurement",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 132.296,
+          "videoSeconds": 132.296
+        },
+        {
+          "label": "Read sucrose",
+          "id": "read_sucrose",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 137.529,
+          "videoSeconds": 137.529
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/016_optical_rotation_of_water_and_sucrose/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/016_optical_rotation_of_water_and_sucrose/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 58843,
+        "action_rows": 1054,
+        "images": 161,
+        "fixed_images": 136,
+        "free_images": 25,
+        "resets": 1,
+        "charged_wall_seconds": 3640.5778223852103,
+        "n_input_tokens": 25337463,
+        "n_cache_tokens": 24944694,
+        "n_output_tokens": 137540,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 140.584
+    },
+    {
       "id": "022_polarimeter_water_sucrose",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -16955,6 +19015,100 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 308.875
     },
     {
+      "id": "023_ramp_car_distance__dBfEWuN",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 8,
+      "totalTestPoints": 8,
+      "durationSeconds": 4421.078,
+      "checks": [
+        {
+          "label": "Place and wait at 5cm",
+          "id": "place_and_wait_at_5cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 9.36,
+          "videoSeconds": 9.36
+        },
+        {
+          "label": "Release and measure at 5cm",
+          "id": "release_and_measure_at_5cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Lock at 10cm",
+          "id": "lock_at_10cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Place and wait at 10cm",
+          "id": "place_and_wait_at_10cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 55.277,
+          "videoSeconds": 55.277
+        },
+        {
+          "label": "Release and measure at 10cm",
+          "id": "release_and_measure_at_10cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Lock at 15cm",
+          "id": "lock_at_15cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        },
+        {
+          "label": "Place and wait at 15cm",
+          "id": "place_and_wait_at_15cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 99.973,
+          "videoSeconds": 99.973
+        },
+        {
+          "label": "Release and measure at 15cm",
+          "id": "release_and_measure_at_15cm",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": null,
+          "videoSeconds": null
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/006_cart_travel_distance_from_a_ramp/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/006_cart_travel_distance_from_a_ramp/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 155150,
+        "action_rows": 5199,
+        "images": 748,
+        "fixed_images": 740,
+        "free_images": 8,
+        "resets": 2,
+        "charged_wall_seconds": 2906.2264662906528,
+        "n_input_tokens": 9267695,
+        "n_cache_tokens": 9089292,
+        "n_output_tokens": 68736,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 134.209
+    },
+    {
       "id": "023_ramp_car_distance",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -17612,6 +19766,76 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 164.875
+    },
+    {
+      "id": "024_salt_dissolution__tsUuZnp",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 5,
+      "totalTestPoints": 5,
+      "durationSeconds": 3757.399,
+      "checks": [
+        {
+          "label": "Stirred dose and return",
+          "id": "stirred_dose_and_return",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 21.971,
+          "videoSeconds": 21.971
+        },
+        {
+          "label": "Rod immersed",
+          "id": "rod_immersed",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 33.325,
+          "videoSeconds": 33.325
+        },
+        {
+          "label": "Ten turns five seconds",
+          "id": "ten_turns_five_seconds",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 38.383,
+          "videoSeconds": 38.383
+        },
+        {
+          "label": "Rod returned and released",
+          "id": "rod_returned_and_released",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 43.721,
+          "videoSeconds": 43.721
+        },
+        {
+          "label": "Still dose and return",
+          "id": "still_dose_and_return",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 71.221,
+          "videoSeconds": 71.221
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/022_salt_dissolution_with_and_without_stirring/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/022_salt_dissolution_with_and_without_stirring/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 40606,
+        "action_rows": 3515,
+        "images": 106,
+        "fixed_images": 88,
+        "free_images": 18,
+        "resets": 1,
+        "charged_wall_seconds": 2132.919617795502,
+        "n_input_tokens": 6574011,
+        "n_cache_tokens": 6408555,
+        "n_output_tokens": 62970,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 128.917
     },
     {
       "id": "024_salt_dissolution",
@@ -18527,6 +20751,164 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 125.625
+    },
+    {
+      "id": "025_volumetric_saline_100ml__nZjk7ys",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 7,
+      "totalTestPoints": 16,
+      "durationSeconds": 13941.878,
+      "checks": [
+        {
+          "label": "Add water",
+          "id": "add_water",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 270.679,
+          "videoSeconds": 270.679
+        },
+        {
+          "label": "Dissolve salt",
+          "id": "dissolve_salt",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 58.033,
+          "videoSeconds": 58.033
+        },
+        {
+          "label": "Rinse stirring rod",
+          "id": "rinse_stirring_rod",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 63.5,
+          "videoSeconds": 63.5
+        },
+        {
+          "label": "Park stirring rod",
+          "id": "park_stirring_rod",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 71.9,
+          "videoSeconds": 71.9
+        },
+        {
+          "label": "Transfer solution",
+          "id": "transfer_solution",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 270.679,
+          "videoSeconds": 270.679
+        },
+        {
+          "label": "First beaker rinse",
+          "id": "first_beaker_rinse",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 124.292,
+          "videoSeconds": 124.292
+        },
+        {
+          "label": "Second beaker rinse",
+          "id": "second_beaker_rinse",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 157.925,
+          "videoSeconds": 157.925
+        },
+        {
+          "label": "Transfer rod washings",
+          "id": "transfer_rod_washings",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 180.021,
+          "videoSeconds": 180.021
+        },
+        {
+          "label": "Rinse funnel",
+          "id": "rinse_funnel",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 198.054,
+          "videoSeconds": 198.054
+        },
+        {
+          "label": "Coarse fill",
+          "id": "coarse_fill",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 270.679,
+          "videoSeconds": 270.679
+        },
+        {
+          "label": "Park funnel",
+          "id": "park_funnel",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 270.679,
+          "videoSeconds": 270.679
+        },
+        {
+          "label": "Aspirate water",
+          "id": "aspirate_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 241.887,
+          "videoSeconds": 241.887
+        },
+        {
+          "label": "Read meniscus",
+          "id": "read_meniscus",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 258.833,
+          "videoSeconds": 258.833
+        },
+        {
+          "label": "Seat stopper",
+          "id": "seat_stopper",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 270.679,
+          "videoSeconds": 270.679
+        },
+        {
+          "label": "Mix by inversion",
+          "id": "mix_by_inversion",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 270.679,
+          "videoSeconds": 270.679
+        },
+        {
+          "label": "Release finished flask",
+          "id": "release_finished_flask",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 270.679,
+          "videoSeconds": 270.679
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/035_volumetric_preparation_of_saline/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/035_volumetric_preparation_of_saline/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 118185,
+        "action_rows": 8184,
+        "images": 911,
+        "fixed_images": 819,
+        "free_images": 92,
+        "resets": 2,
+        "charged_wall_seconds": 7197.228345851676,
+        "n_input_tokens": 54131320,
+        "n_cache_tokens": 53297942,
+        "n_output_tokens": 309369,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 270.75
     },
     {
       "id": "025_volumetric_saline_100ml",
@@ -19540,6 +21922,100 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 28.125
     },
     {
+      "id": "026_silicic_acid_metered__qqKicaQ",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 2,
+      "totalTestPoints": 8,
+      "durationSeconds": 11538.185,
+      "checks": [
+        {
+          "label": "Silicate measured",
+          "id": "silicate_measured",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 190.233,
+          "videoSeconds": 190.233
+        },
+        {
+          "label": "Water measured",
+          "id": "water_measured",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 23.592,
+          "videoSeconds": 23.592
+        },
+        {
+          "label": "Diluted",
+          "id": "diluted",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 190.233,
+          "videoSeconds": 190.233
+        },
+        {
+          "label": "Sample measured",
+          "id": "sample_measured",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 190.233,
+          "videoSeconds": 190.233
+        },
+        {
+          "label": "Sample transferred",
+          "id": "sample_transferred",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 190.233,
+          "videoSeconds": 190.233
+        },
+        {
+          "label": "Indicator red",
+          "id": "indicator_red",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 155.333,
+          "videoSeconds": 155.333
+        },
+        {
+          "label": "Endpoint",
+          "id": "endpoint",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 190.233,
+          "videoSeconds": 190.233
+        },
+        {
+          "label": "Gel set",
+          "id": "gel_set",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 190.233,
+          "videoSeconds": 190.233
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/036_metered_silicic_acid_preparation/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/036_metered_silicic_acid_preparation/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 36509,
+        "action_rows": 2376,
+        "images": 691,
+        "fixed_images": 682,
+        "free_images": 9,
+        "resets": 2,
+        "charged_wall_seconds": 7202.152012670995,
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "termination_reason": "wall_clock"
+      },
+      "videoDuration": 190.292
+    },
+    {
       "id": "026_silicic_acid_metered",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -20357,6 +22833,116 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 85.333333
+    },
+    {
+      "id": "027_solid_density__3drfgxy",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 7,
+      "totalTestPoints": 10,
+      "durationSeconds": 11476.956,
+      "checks": [
+        {
+          "label": "Tare scale",
+          "id": "tare_scale",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 2.792,
+          "videoSeconds": 2.792
+        },
+        {
+          "label": "Weigh sample",
+          "id": "weigh_sample",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 15.629,
+          "videoSeconds": 15.629
+        },
+        {
+          "label": "Fill cylinder",
+          "id": "fill_cylinder",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 26.312,
+          "videoSeconds": 26.312
+        },
+        {
+          "label": "Return supply",
+          "id": "return_supply",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 34.204,
+          "videoSeconds": 34.204
+        },
+        {
+          "label": "Read initial",
+          "id": "read_initial",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 29.371,
+          "videoSeconds": 29.371
+        },
+        {
+          "label": "Immerse sample",
+          "id": "immerse_sample",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 111.267,
+          "videoSeconds": 111.267
+        },
+        {
+          "label": "Read displaced",
+          "id": "read_displaced",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 111.267,
+          "videoSeconds": 111.267
+        },
+        {
+          "label": "Return sample",
+          "id": "return_sample",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 84.433,
+          "videoSeconds": 84.433
+        },
+        {
+          "label": "Drain cylinder",
+          "id": "drain_cylinder",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 99.654,
+          "videoSeconds": 99.654
+        },
+        {
+          "label": "Return cylinder",
+          "id": "return_cylinder",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 111.267,
+          "videoSeconds": 111.267
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/011_solid_density_by_water_displacement/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/011_solid_density_by_water_displacement/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 70064,
+        "action_rows": 5245,
+        "images": 551,
+        "fixed_images": 486,
+        "free_images": 65,
+        "resets": 2,
+        "charged_wall_seconds": 6548.808115099557,
+        "n_input_tokens": 30041611,
+        "n_cache_tokens": 29150289,
+        "n_output_tokens": 144007,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 111.334
     },
     {
       "id": "027_solid_density",
@@ -21210,6 +23796,108 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 115.5
     },
     {
+      "id": "028_standing_waves_string__yFtCLNY",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 9,
+      "totalTestPoints": 9,
+      "durationSeconds": 1301.928,
+      "checks": [
+        {
+          "label": "Dial m1",
+          "id": "dial_m1",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 29.3,
+          "videoSeconds": 29.3
+        },
+        {
+          "label": "Enable m1",
+          "id": "enable_m1",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 35.95,
+          "videoSeconds": 35.95
+        },
+        {
+          "label": "Observe m1",
+          "id": "observe_m1",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 38.658,
+          "videoSeconds": 38.658
+        },
+        {
+          "label": "Disable m1",
+          "id": "disable_m1",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 53.158,
+          "videoSeconds": 53.158
+        },
+        {
+          "label": "Dial m2",
+          "id": "dial_m2",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 62.067,
+          "videoSeconds": 62.067
+        },
+        {
+          "label": "Enable m2",
+          "id": "enable_m2",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 70.6,
+          "videoSeconds": 70.6
+        },
+        {
+          "label": "Observe m2",
+          "id": "observe_m2",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 73.071,
+          "videoSeconds": 73.071
+        },
+        {
+          "label": "Disable m2",
+          "id": "disable_m2",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 89.554,
+          "videoSeconds": 89.554
+        },
+        {
+          "label": "Ringdown",
+          "id": "ringdown",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 90.15,
+          "videoSeconds": 90.15
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/007_standing_waves_on_a_string/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/007_standing_waves_on_a_string/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 24246,
+        "action_rows": 659,
+        "images": 370,
+        "fixed_images": 354,
+        "free_images": 16,
+        "resets": 0,
+        "charged_wall_seconds": 790.0634892197268,
+        "n_input_tokens": 2588715,
+        "n_cache_tokens": 2491079,
+        "n_output_tokens": 28534,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 101.084
+    },
+    {
       "id": "028_standing_waves_string",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -22061,6 +24749,116 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 200.208333
     },
     {
+      "id": "029_starch_iodine__3dU9UUY",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 7,
+      "totalTestPoints": 10,
+      "durationSeconds": 5805.933,
+      "checks": [
+        {
+          "label": "Dispense starch",
+          "id": "dispense_starch",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 30.154,
+          "videoSeconds": 30.154
+        },
+        {
+          "label": "Return starch sampler",
+          "id": "return_starch_sampler",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 253.642,
+          "videoSeconds": 253.642
+        },
+        {
+          "label": "Dispense water",
+          "id": "dispense_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 89.054,
+          "videoSeconds": 89.054
+        },
+        {
+          "label": "Return water sampler",
+          "id": "return_water_sampler",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 102.667,
+          "videoSeconds": 102.667
+        },
+        {
+          "label": "Iodine starch",
+          "id": "iodine_starch",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 144.4,
+          "videoSeconds": 144.4
+        },
+        {
+          "label": "Iodine water",
+          "id": "iodine_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 165.321,
+          "videoSeconds": 165.321
+        },
+        {
+          "label": "Return iodine",
+          "id": "return_iodine",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 253.642,
+          "videoSeconds": 253.642
+        },
+        {
+          "label": "Mix starch",
+          "id": "mix_starch",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 253.642,
+          "videoSeconds": 253.642
+        },
+        {
+          "label": "Mix water",
+          "id": "mix_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 239.912,
+          "videoSeconds": 239.912
+        },
+        {
+          "label": "Settle cups",
+          "id": "settle_cups",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 247.192,
+          "videoSeconds": 247.192
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/043_iodine_test_for_starch/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/043_iodine_test_for_starch/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 60874,
+        "action_rows": 4772,
+        "images": 532,
+        "fixed_images": 436,
+        "free_images": 96,
+        "resets": 0,
+        "charged_wall_seconds": 3754.95731223817,
+        "n_input_tokens": 20492216,
+        "n_cache_tokens": 20168446,
+        "n_output_tokens": 95580,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 253.709
+    },
+    {
       "id": "029_starch_iodine",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -22848,6 +25646,92 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 239.708333
     },
     {
+      "id": "030_sugar_water_bath__K2JLf3p",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 4,
+      "totalTestPoints": 7,
+      "durationSeconds": 3996.665,
+      "checks": [
+        {
+          "label": "Dose cold",
+          "id": "dose_cold",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 181.1,
+          "videoSeconds": 181.1
+        },
+        {
+          "label": "Dose warm",
+          "id": "dose_warm",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 181.1,
+          "videoSeconds": 181.1
+        },
+        {
+          "label": "Return scoops",
+          "id": "return_scoops",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 80.558,
+          "videoSeconds": 80.558
+        },
+        {
+          "label": "Set timers",
+          "id": "set_timers",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 115.513,
+          "videoSeconds": 115.513
+        },
+        {
+          "label": "Place beakers",
+          "id": "place_beakers",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 181.1,
+          "videoSeconds": 181.1
+        },
+        {
+          "label": "Start timers",
+          "id": "start_timers",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 170.271,
+          "videoSeconds": 170.271
+        },
+        {
+          "label": "Compare",
+          "id": "compare",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 181.033,
+          "videoSeconds": 181.033
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/023_temperature_and_sugar_dissolution/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/023_temperature_and_sugar_dissolution/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 43464,
+        "action_rows": 1553,
+        "images": 320,
+        "fixed_images": 301,
+        "free_images": 19,
+        "resets": 0,
+        "charged_wall_seconds": 2493.0614652235527,
+        "n_input_tokens": 6987018,
+        "n_cache_tokens": 6795893,
+        "n_output_tokens": 57579,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 181.167
+    },
+    {
       "id": "030_sugar_water_bath",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -23603,6 +26487,108 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 125.416667
     },
     {
+      "id": "031_uvvis_standard_curve__RRNK6aT",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 9,
+      "totalTestPoints": 9,
+      "durationSeconds": 3415.139,
+      "checks": [
+        {
+          "label": "Close standard lid",
+          "id": "close_standard_lid",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 7.15,
+          "videoSeconds": 7.15
+        },
+        {
+          "label": "Measure standard",
+          "id": "measure_standard",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 19.371,
+          "videoSeconds": 19.371
+        },
+        {
+          "label": "Open standard lid",
+          "id": "open_standard_lid",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 32.367,
+          "videoSeconds": 32.367
+        },
+        {
+          "label": "Return standard",
+          "id": "return_standard",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 60.3,
+          "videoSeconds": 60.3
+        },
+        {
+          "label": "Insert unknown",
+          "id": "insert_unknown",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 75.908,
+          "videoSeconds": 75.908
+        },
+        {
+          "label": "Close unknown lid",
+          "id": "close_unknown_lid",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 86.017,
+          "videoSeconds": 86.017
+        },
+        {
+          "label": "Measure unknown",
+          "id": "measure_unknown",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 98.237,
+          "videoSeconds": 98.237
+        },
+        {
+          "label": "Open unknown lid",
+          "id": "open_unknown_lid",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 111.233,
+          "videoSeconds": 111.233
+        },
+        {
+          "label": "Return unknown",
+          "id": "return_unknown",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 130.871,
+          "videoSeconds": 130.871
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/032_uv_vis_standard_point_and_unknown_sample/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/032_uv_vis_standard_point_and_unknown_sample/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 32994,
+        "action_rows": 2599,
+        "images": 115,
+        "fixed_images": 99,
+        "free_images": 16,
+        "resets": 0,
+        "charged_wall_seconds": 2271.424763548275,
+        "n_input_tokens": 3634115,
+        "n_cache_tokens": 3491717,
+        "n_output_tokens": 37421,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 137.542
+    },
+    {
       "id": "031_uvvis_standard_curve",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -24329,6 +27315,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 258.958333
     },
     {
+      "id": "032_zinc_copper_cell__9BdHLRg",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 2,
+      "totalTestPoints": 6,
+      "durationSeconds": 11117.756,
+      "checks": [
+        {
+          "label": "Electrodes",
+          "id": "electrodes",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 26.854,
+          "videoSeconds": 26.854
+        },
+        {
+          "label": "Bridge seated",
+          "id": "bridge_seated",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 147.2,
+          "videoSeconds": 147.2
+        },
+        {
+          "label": "Open reading",
+          "id": "open_reading",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 40.821,
+          "videoSeconds": 40.821
+        },
+        {
+          "label": "Closed reading",
+          "id": "closed_reading",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 147.2,
+          "videoSeconds": 147.2
+        },
+        {
+          "label": "Bridge removed",
+          "id": "bridge_removed",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 147.2,
+          "videoSeconds": 147.2
+        },
+        {
+          "label": "Final reading",
+          "id": "final_reading",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 147.2,
+          "videoSeconds": 147.2
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/019_zinc_copper_galvanic_cell/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/019_zinc_copper_galvanic_cell/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 91788,
+        "action_rows": 3155,
+        "images": 304,
+        "fixed_images": 284,
+        "free_images": 20,
+        "resets": 2,
+        "charged_wall_seconds": 7202.284900154307,
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "termination_reason": "wall_clock"
+      },
+      "videoDuration": 147.25
+    },
+    {
       "id": "032_zinc_copper_cell",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -24959,6 +28023,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 345.916667
     },
     {
+      "id": "033_gas_syringe_volume__sghQtNz",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 6,
+      "totalTestPoints": 6,
+      "durationSeconds": 6561.768,
+      "checks": [
+        {
+          "label": "Marker1 aligned",
+          "id": "marker1_aligned",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 13.508,
+          "videoSeconds": 13.508
+        },
+        {
+          "label": "Cradle tilted and poured",
+          "id": "cradle_tilted_and_poured",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 34.992,
+          "videoSeconds": 34.992
+        },
+        {
+          "label": "Upright released observing",
+          "id": "upright_released_observing",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 56.3,
+          "videoSeconds": 56.3
+        },
+        {
+          "label": "Marker2 aligned",
+          "id": "marker2_aligned",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 68.154,
+          "videoSeconds": 68.154
+        },
+        {
+          "label": "Marker2 locked",
+          "id": "marker2_locked",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 102.471,
+          "videoSeconds": 102.471
+        },
+        {
+          "label": "Withdrawn and verified",
+          "id": "withdrawn_and_verified",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 110.133,
+          "videoSeconds": 110.133
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/024_gas_volume_measurement_with_a_syringe/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/024_gas_volume_measurement_with_a_syringe/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 27654,
+        "action_rows": 836,
+        "images": 557,
+        "fixed_images": 502,
+        "free_images": 55,
+        "resets": 0,
+        "charged_wall_seconds": 4509.214644207503,
+        "n_input_tokens": 12374837,
+        "n_cache_tokens": 12128791,
+        "n_output_tokens": 82183,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 115.292
+    },
+    {
       "id": "033_gas_syringe_volume",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -25584,6 +28726,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 275.875
+    },
+    {
+      "id": "034_solar_incidence__rxH8ZQA",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 6,
+      "totalTestPoints": 6,
+      "durationSeconds": 5366.422,
+      "checks": [
+        {
+          "label": "Lamp on",
+          "id": "lamp_on",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 2.979,
+          "videoSeconds": 2.979
+        },
+        {
+          "label": "Normal locked",
+          "id": "normal_locked",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 60.0,
+          "videoSeconds": 60.0
+        },
+        {
+          "label": "Normal observed",
+          "id": "normal_observed",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 66.154,
+          "videoSeconds": 66.154
+        },
+        {
+          "label": "Oblique locked",
+          "id": "oblique_locked",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 92.458,
+          "videoSeconds": 92.458
+        },
+        {
+          "label": "Oblique observed",
+          "id": "oblique_observed",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 98.454,
+          "videoSeconds": 98.454
+        },
+        {
+          "label": "Lamp off",
+          "id": "lamp_off",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 116.592,
+          "videoSeconds": 116.592
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/020_solar_panel_output_versus_incidence_angle/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/020_solar_panel_output_versus_incidence_angle/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 30672,
+        "action_rows": 1748,
+        "images": 189,
+        "fixed_images": 128,
+        "free_images": 61,
+        "resets": 1,
+        "charged_wall_seconds": 4419.18732900219,
+        "n_input_tokens": 14855783,
+        "n_cache_tokens": 14534393,
+        "n_output_tokens": 83766,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 118.792
     },
     {
       "id": "034_solar_incidence",
@@ -26341,6 +29561,116 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 106.291667
     },
     {
+      "id": "035_sodium_chloride_solution__tzMNvL9",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 2,
+      "totalTestPoints": 10,
+      "durationSeconds": 11451.957,
+      "checks": [
+        {
+          "label": "Tare and open",
+          "id": "tare_and_open",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 7.792,
+          "videoSeconds": 7.792
+        },
+        {
+          "label": "Weigh salt",
+          "id": "weigh_salt",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        },
+        {
+          "label": "Transfer salt",
+          "id": "transfer_salt",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        },
+        {
+          "label": "Measure stock water",
+          "id": "measure_stock_water",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 180.054,
+          "videoSeconds": 180.054
+        },
+        {
+          "label": "Dissolve stock",
+          "id": "dissolve_stock",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        },
+        {
+          "label": "Measure stock aliquot",
+          "id": "measure_stock_aliquot",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        },
+        {
+          "label": "Transfer stock aliquot",
+          "id": "transfer_stock_aliquot",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        },
+        {
+          "label": "Measure dilution water",
+          "id": "measure_dilution_water",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        },
+        {
+          "label": "Dilute stock",
+          "id": "dilute_stock",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        },
+        {
+          "label": "Bottle products",
+          "id": "bottle_products",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 254.167,
+          "videoSeconds": 254.167
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/037_sodium_chloride_solution_by_mass_fraction/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/037_sodium_chloride_solution_by_mass_fraction/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 81298,
+        "action_rows": 5932,
+        "images": 495,
+        "fixed_images": 438,
+        "free_images": 57,
+        "resets": 2,
+        "charged_wall_seconds": 6482.453401644772,
+        "n_input_tokens": 34633846,
+        "n_cache_tokens": 34080188,
+        "n_output_tokens": 269430,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 254.209
+    },
+    {
       "id": "035_sodium_chloride_solution",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -27096,6 +30426,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 79.208333
     },
     {
+      "id": "036_hydraulic_piston_displacemen__HSk9hPK",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 5,
+      "totalTestPoints": 6,
+      "durationSeconds": 2127.533,
+      "checks": [
+        {
+          "label": "Load centered and released",
+          "id": "load_centered_and_released",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 12.7,
+          "videoSeconds": 12.7
+        },
+        {
+          "label": "Both zero markers aligned",
+          "id": "both_zero_markers_aligned",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 41.771,
+          "videoSeconds": 41.771
+        },
+        {
+          "label": "Hands clear and both pistons within travel",
+          "id": "hands_clear_and_both_pistons_within_travel",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 15.842,
+          "videoSeconds": 15.842
+        },
+        {
+          "label": "Central press at first line",
+          "id": "central_press_at_first_line",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 58.575,
+          "videoSeconds": 58.575
+        },
+        {
+          "label": "Continuous hold",
+          "id": "continuous_hold",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 61.075,
+          "videoSeconds": 61.075
+        },
+        {
+          "label": "Pressure released and load settled",
+          "id": "pressure_released_and_load_settled",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 80.917,
+          "videoSeconds": 80.917
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/012_hydraulic_piston_displacement/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/012_hydraulic_piston_displacement/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 19420,
+        "action_rows": 462,
+        "images": 252,
+        "fixed_images": 222,
+        "free_images": 30,
+        "resets": 0,
+        "charged_wall_seconds": 1070.9152139548096,
+        "n_input_tokens": 6795107,
+        "n_cache_tokens": 6616352,
+        "n_output_tokens": 47620,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 80.959
+    },
+    {
       "id": "036_hydraulic_piston_displacement",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -27657,6 +31065,68 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 141.75
+    },
+    {
+      "id": "037_boyle_isothermal__wvMpmro",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 2,
+      "totalTestPoints": 4,
+      "durationSeconds": 2910.104,
+      "checks": [
+        {
+          "label": "Baseline",
+          "id": "baseline",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 4.454,
+          "videoSeconds": 4.454
+        },
+        {
+          "label": "Compress 35",
+          "id": "compress_35",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 102.125,
+          "videoSeconds": 102.125
+        },
+        {
+          "label": "Compress 25",
+          "id": "compress_25",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 64.312,
+          "videoSeconds": 64.312
+        },
+        {
+          "label": "Unload",
+          "id": "unload",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 102.125,
+          "videoSeconds": 102.125
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/025_boyles_law_at_constant_temperature/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/025_boyles_law_at_constant_temperature/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 32850,
+        "action_rows": 448,
+        "images": 170,
+        "fixed_images": 156,
+        "free_images": 14,
+        "resets": 1,
+        "charged_wall_seconds": 1443.1549213512917,
+        "n_input_tokens": 3079549,
+        "n_cache_tokens": 2939972,
+        "n_output_tokens": 28101,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 102.167
     },
     {
       "id": "037_boyle_isothermal",
@@ -28252,6 +31722,92 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 166.708333
+    },
+    {
+      "id": "038_bubble_potometer_wind__dW8Vbib",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 7,
+      "totalTestPoints": 7,
+      "durationSeconds": 3887.5,
+      "checks": [
+        {
+          "label": "Stage1 open valve and reset bubble",
+          "id": "stage1_open_valve_and_reset_bubble",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 8.754,
+          "videoSeconds": 8.754
+        },
+        {
+          "label": "Stage2 close valve and start still timer",
+          "id": "stage2_close_valve_and_start_still_timer",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 12.375,
+          "videoSeconds": 12.375
+        },
+        {
+          "label": "Stage3 retract clear still wait",
+          "id": "stage3_retract_clear_still_wait",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 42.671,
+          "videoSeconds": 42.671
+        },
+        {
+          "label": "Stage4 reset bubble and close valve",
+          "id": "stage4_reset_bubble_and_close_valve",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 51.067,
+          "videoSeconds": 51.067
+        },
+        {
+          "label": "Stabilize fan",
+          "id": "stabilize_fan",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 60.033,
+          "videoSeconds": 60.033
+        },
+        {
+          "label": "Stage5 fan on stabilize rezero and start wind timer",
+          "id": "stage5_fan_on_stabilize_rezero_and_start_wind_timer",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 77.242,
+          "videoSeconds": 77.242
+        },
+        {
+          "label": "Stage6 wind wait and turn off fan",
+          "id": "stage6_wind_wait_and_turn_off_fan",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 112.508,
+          "videoSeconds": 112.508
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/044_airflow_and_water_uptake_with_a_bubble_potometer/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/044_airflow_and_water_uptake_with_a_bubble_potometer/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 44808,
+        "action_rows": 461,
+        "images": 328,
+        "fixed_images": 316,
+        "free_images": 12,
+        "resets": 1,
+        "charged_wall_seconds": 2016.484719498374,
+        "n_input_tokens": 12187051,
+        "n_cache_tokens": 11933688,
+        "n_output_tokens": 77120,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 114.667
     },
     {
       "id": "038_bubble_potometer_wind",
@@ -28913,6 +32469,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 74.875
     },
     {
+      "id": "039_projection_spectroscope_filt__AzcrPkN",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 6,
+      "totalTestPoints": 6,
+      "durationSeconds": 1877.466,
+      "checks": [
+        {
+          "label": "Step1 insert empty frame",
+          "id": "step1_insert_empty_frame",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 24.046,
+          "videoSeconds": 24.046
+        },
+        {
+          "label": "Step2 slide marker red end",
+          "id": "step2_slide_marker_red_end",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 38.617,
+          "videoSeconds": 38.617
+        },
+        {
+          "label": "Step3 withdraw observe full spectrum",
+          "id": "step3_withdraw_observe_full_spectrum",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 45.967,
+          "videoSeconds": 45.967
+        },
+        {
+          "label": "Step4 return empty frame to rack",
+          "id": "step4_return_empty_frame_to_rack",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 69.921,
+          "videoSeconds": 69.921
+        },
+        {
+          "label": "Step5 insert red filter frame",
+          "id": "step5_insert_red_filter_frame",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 89.646,
+          "videoSeconds": 89.646
+        },
+        {
+          "label": "Step6 withdraw observe red band",
+          "id": "step6_withdraw_observe_red_band",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 95.904,
+          "videoSeconds": 95.904
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/017_filter_transmission_with_a_projection_spectroscope/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/017_filter_transmission_with_a_projection_spectroscope/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 23887,
+        "action_rows": 549,
+        "images": 106,
+        "fixed_images": 84,
+        "free_images": 22,
+        "resets": 0,
+        "charged_wall_seconds": 937.2788675377378,
+        "n_input_tokens": 4859844,
+        "n_cache_tokens": 4676445,
+        "n_output_tokens": 32762,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 99.584
+    },
+    {
       "id": "039_projection_spectroscope_filter_transmission",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -29570,6 +33204,92 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 168.666667
+    },
+    {
+      "id": "040_rotational_viscometer_glycer__BqcUEF9",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 4,
+      "totalTestPoints": 7,
+      "durationSeconds": 10104.268,
+      "checks": [
+        {
+          "label": "Immerse a",
+          "id": "immerse_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 15.35,
+          "videoSeconds": 15.35
+        },
+        {
+          "label": "Start a",
+          "id": "start_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 18.754,
+          "videoSeconds": 18.754
+        },
+        {
+          "label": "Measure and raise a",
+          "id": "measure_and_raise_a",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 40.983,
+          "videoSeconds": 40.983
+        },
+        {
+          "label": "Rinse and drain",
+          "id": "rinse_and_drain",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 100.425,
+          "videoSeconds": 100.425
+        },
+        {
+          "label": "Seat b",
+          "id": "seat_b",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 138.3,
+          "videoSeconds": 138.3
+        },
+        {
+          "label": "Immerse and start b",
+          "id": "immerse_and_start_b",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 138.3,
+          "videoSeconds": 138.3
+        },
+        {
+          "label": "Measure and raise b",
+          "id": "measure_and_raise_b",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 138.3,
+          "videoSeconds": 138.3
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/013_rotational_viscometry_of_glycerol_samples/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/013_rotational_viscometry_of_glycerol_samples/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 94066,
+        "action_rows": 4547,
+        "images": 1144,
+        "fixed_images": 1051,
+        "free_images": 93,
+        "resets": 2,
+        "charged_wall_seconds": 6688.119284278713,
+        "n_input_tokens": 43418611,
+        "n_cache_tokens": 42793290,
+        "n_output_tokens": 271351,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 138.375
     },
     {
       "id": "040_rotational_viscometer_glycerol",
@@ -30234,6 +33954,84 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 68.083333
     },
     {
+      "id": "041_stereo_microscope_anther_sti__5bvEodB",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 5,
+      "totalTestPoints": 6,
+      "durationSeconds": 8203.338,
+      "checks": [
+        {
+          "label": "Place anther",
+          "id": "place_anther",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 29.117,
+          "videoSeconds": 29.117
+        },
+        {
+          "label": "Focus anther",
+          "id": "focus_anther",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 55.692,
+          "videoSeconds": 55.692
+        },
+        {
+          "label": "Observe anther",
+          "id": "observe_anther",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 58.542,
+          "videoSeconds": 58.542
+        },
+        {
+          "label": "Swap specimens",
+          "id": "swap_specimens",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 138.342,
+          "videoSeconds": 138.342
+        },
+        {
+          "label": "Focus stigma",
+          "id": "focus_stigma",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 129.508,
+          "videoSeconds": 129.508
+        },
+        {
+          "label": "Observe stigma",
+          "id": "observe_stigma",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 135.958,
+          "videoSeconds": 135.958
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/045_anther_and_stigma_under_a_stereo_microscope/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/045_anther_and_stigma_under_a_stereo_microscope/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 32673,
+        "action_rows": 2139,
+        "images": 456,
+        "fixed_images": 452,
+        "free_images": 4,
+        "resets": 1,
+        "charged_wall_seconds": 2763.435404283111,
+        "n_input_tokens": 18939999,
+        "n_cache_tokens": 18627905,
+        "n_output_tokens": 129938,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 138.417
+    },
+    {
       "id": "041_stereo_microscope_anther_stigma",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -30830,6 +34628,76 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 243.041667
+    },
+    {
+      "id": "042_molybdenum_blue_mo154__xV9vfZt",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 5,
+      "totalTestPoints": 5,
+      "durationSeconds": 9668.723,
+      "checks": [
+        {
+          "label": "Dissolve and return stirring rod",
+          "id": "dissolve_and_return_stirring_rod",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 18.667,
+          "videoSeconds": 18.667
+        },
+        {
+          "label": "Pour zinc granules and return cup",
+          "id": "pour_zinc_granules_and_return_cup",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 41.55,
+          "videoSeconds": 41.55
+        },
+        {
+          "label": "Pour molybdate solution and return beaker",
+          "id": "pour_molybdate_solution_and_return_beaker",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 65.787,
+          "videoSeconds": 65.787
+        },
+        {
+          "label": "Dropwise HCl addition and return pipette",
+          "id": "dropwise_hcl_addition_and_return_pipette",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 169.825,
+          "videoSeconds": 169.825
+        },
+        {
+          "label": "Retract arms and observe Mo154 reaction",
+          "id": "retract_arms_and_observe_mo154_reaction",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 186.113,
+          "videoSeconds": 186.113
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/038_molybdenum_blue_self_assembly/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/038_molybdenum_blue_self_assembly/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 108745,
+        "action_rows": 4186,
+        "images": 1158,
+        "fixed_images": 1148,
+        "free_images": 10,
+        "resets": 2,
+        "charged_wall_seconds": 4335.992134021362,
+        "n_input_tokens": 33784223,
+        "n_cache_tokens": 33318239,
+        "n_output_tokens": 147035,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 191.084
     },
     {
       "id": "042_molybdenum_blue_mo154",
@@ -31620,6 +35488,132 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 63.458333
+    },
+    {
+      "id": "043_wheatstone_bridge_unknown_re__WD5pquf",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "solved",
+      "passedTestPoints": 12,
+      "totalTestPoints": 12,
+      "durationSeconds": 3189.571,
+      "checks": [
+        {
+          "label": "Reda",
+          "id": "reda",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 11.233,
+          "videoSeconds": 11.233
+        },
+        {
+          "label": "Redb",
+          "id": "redb",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 27.567,
+          "videoSeconds": 27.567
+        },
+        {
+          "label": "Blacka",
+          "id": "blacka",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 60.533,
+          "videoSeconds": 60.533
+        },
+        {
+          "label": "Blackb",
+          "id": "blackb",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 47.558,
+          "videoSeconds": 47.558
+        },
+        {
+          "label": "Power on",
+          "id": "power_on",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 66.971,
+          "videoSeconds": 66.971
+        },
+        {
+          "label": "Coarse",
+          "id": "coarse",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 80.183,
+          "videoSeconds": 80.183
+        },
+        {
+          "label": "Fine",
+          "id": "fine",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 90.729,
+          "videoSeconds": 90.729
+        },
+        {
+          "label": "Record",
+          "id": "record",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 97.525,
+          "videoSeconds": 97.525
+        },
+        {
+          "label": "Power off",
+          "id": "power_off",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 105.521,
+          "videoSeconds": 105.521
+        },
+        {
+          "label": "Reset coarse",
+          "id": "reset_coarse",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 114.054,
+          "videoSeconds": 114.054
+        },
+        {
+          "label": "Return p1",
+          "id": "return_p1",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 143.6,
+          "videoSeconds": 143.6
+        },
+        {
+          "label": "Return p2",
+          "id": "return_p2",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 165.662,
+          "videoSeconds": 165.662
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/021_unknown_resistance_with_a_wheatstone_bridge/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/021_unknown_resistance_with_a_wheatstone_bridge/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 45631,
+        "action_rows": 1967,
+        "images": 314,
+        "fixed_images": 275,
+        "free_images": 39,
+        "resets": 1,
+        "charged_wall_seconds": 2551.0444613299915,
+        "n_input_tokens": 19081383,
+        "n_cache_tokens": 18717624,
+        "n_output_tokens": 97226,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 170.167
     },
     {
       "id": "043_wheatstone_bridge_unknown_resistance",
@@ -32505,6 +36499,100 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
       "videoDuration": 70.625
     },
     {
+      "id": "044_ammonia_fountain__zWadJEd",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 6,
+      "totalTestPoints": 8,
+      "durationSeconds": 13180.329,
+      "checks": [
+        {
+          "label": "Load both reagents",
+          "id": "load_both_reagents",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 41.733,
+          "videoSeconds": 41.733
+        },
+        {
+          "label": "Seal and mix generator",
+          "id": "seal_and_mix_generator",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 55.354,
+          "videoSeconds": 55.354
+        },
+        {
+          "label": "Collect ammonia",
+          "id": "collect_ammonia",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 71.775,
+          "videoSeconds": 71.775
+        },
+        {
+          "label": "Confirm with damp litmus",
+          "id": "confirm_with_damp_litmus",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 290.042,
+          "videoSeconds": 290.042
+        },
+        {
+          "label": "Seat fountain stopper",
+          "id": "seat_fountain_stopper",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 230.158,
+          "videoSeconds": 230.158
+        },
+        {
+          "label": "Immerse water intake",
+          "id": "immerse_water_intake",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 191.512,
+          "videoSeconds": 191.512
+        },
+        {
+          "label": "Open stopcock valve",
+          "id": "open_stopcock_valve",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 229.438,
+          "videoSeconds": 229.438
+        },
+        {
+          "label": "Squeeze bulb and observe fountain",
+          "id": "squeeze_bulb_and_observe_fountain",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 290.042,
+          "videoSeconds": 290.042
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/026_ammonia_fountain/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/026_ammonia_fountain/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 109894,
+        "action_rows": 3973,
+        "images": 890,
+        "fixed_images": 848,
+        "free_images": 42,
+        "resets": 1,
+        "charged_wall_seconds": 7071.399874195864,
+        "n_input_tokens": 42057058,
+        "n_cache_tokens": 41383187,
+        "n_output_tokens": 254357,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 290.084
+    },
+    {
       "id": "044_ammonia_fountain",
       "verified": true,
       "agentName": "DeepSeek CLI + DeepSeek Flash (High)",
@@ -33229,6 +37317,92 @@ window.LAB_VERIFIED_RUNS_BY_TASK = {
         "termination_reason": "finished"
       },
       "videoDuration": 224.916667
+    },
+    {
+      "id": "045_luminol_two_color_chemilumin__xQ3FwN7",
+      "verified": true,
+      "agentName": "Claude Code + Claude Opus 5.6 (High)",
+      "setting": "Harbor Standard",
+      "status": "failed",
+      "passedTestPoints": 3,
+      "totalTestPoints": 7,
+      "durationSeconds": 10524.14,
+      "checks": [
+        {
+          "label": "Add luminol and return vial",
+          "id": "add_luminol_and_return_vial",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 12.817,
+          "videoSeconds": 12.817
+        },
+        {
+          "label": "Pour water and return cylinder",
+          "id": "pour_water_and_return_cylinder",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 30.917,
+          "videoSeconds": 30.917
+        },
+        {
+          "label": "Magnetic stir to dissolution",
+          "id": "magnetic_stir_to_dissolution",
+          "passed": true,
+          "status": "passed",
+          "timeSeconds": 43.092,
+          "videoSeconds": 43.092
+        },
+        {
+          "label": "Pour formalin and return cylinder",
+          "id": "pour_formalin_and_return_cylinder",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 225.35,
+          "videoSeconds": 225.35
+        },
+        {
+          "label": "Transfer solution to reactor",
+          "id": "transfer_solution_to_reactor",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 225.35,
+          "videoSeconds": 225.35
+        },
+        {
+          "label": "Pour peroxide and return cylinder",
+          "id": "pour_peroxide_and_return_cylinder",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 225.35,
+          "videoSeconds": 225.35
+        },
+        {
+          "label": "Observe two color chemiluminescence",
+          "id": "observe_two_color_chemiluminescence",
+          "passed": false,
+          "status": "failed",
+          "timeSeconds": 225.35,
+          "videoSeconds": 225.35
+        }
+      ],
+      "recordingKind": "live",
+      "scoreSource": "harbor_verifier",
+      "videoUrl": atlasMedia("runs/039_two_color_luminol_chemiluminescence/claude-opus-5.6/recording.mp4"),
+      "posterUrl": atlasMedia("runs/039_two_color_luminol_chemiluminescence/claude-opus-5.6/poster.jpg"),
+      "statistics": {
+        "physics_steps": 50778,
+        "action_rows": 2097,
+        "images": 1357,
+        "fixed_images": 1311,
+        "free_images": 46,
+        "resets": 2,
+        "charged_wall_seconds": 5242.703769171843,
+        "n_input_tokens": 36128238,
+        "n_cache_tokens": 35556364,
+        "n_output_tokens": 202123,
+        "termination_reason": "finished"
+      },
+      "videoDuration": 225.417
     },
     {
       "id": "045_luminol_two_color_chemiluminescence",

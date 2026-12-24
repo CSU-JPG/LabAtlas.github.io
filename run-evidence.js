@@ -2158,5 +2158,275 @@ window.LAB_RUN_TRACE = {
     "base": atlasMedia("runs/039_two_color_luminol_chemiluminescence/gemini-4-neon/observations/"),
     "recordedEpisode": 2,
     "scoredEpisode": 2
+  },
+  "001_acid_base_titration__U9zpeND": {
+    "src": "traces/027_acid_base_titration/claude-opus-5.6.js",
+    "base": atlasMedia("runs/027_acid_base_titration/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "002_barton_pendulum__WH5jAS7": {
+    "src": "traces/001_bartons_pendulum_and_resonance/claude-opus-5.6.js",
+    "base": atlasMedia("runs/001_bartons_pendulum_and_resonance/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "003_bell_jar_lung_ventilation__oF9z2Wn": {
+    "src": "traces/040_bell_jar_lung_ventilation/claude-opus-5.6.js",
+    "base": atlasMedia("runs/040_bell_jar_lung_ventilation/claude-opus-5.6/observations/"),
+    "recordedEpisode": null,
+    "scoredEpisode": 1
+  },
+  "004_buffer_ph_adjustment__XnNPyx9": {
+    "src": "traces/033_buffer_ph_adjustment_and_dilution/claude-opus-5.6.js",
+    "base": atlasMedia("runs/033_buffer_ph_adjustment_and_dilution/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "005_centrifugal_separation__zSxVKy2": {
+    "src": "traces/028_centrifugal_separation_and_recovery/claude-opus-5.6.js",
+    "base": atlasMedia("runs/028_centrifugal_separation_and_recovery/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "006_communicating_vessels__jVQoWut": {
+    "src": "traces/008_liquid_levels_in_communicating_vessels/claude-opus-5.6.js",
+    "base": atlasMedia("runs/008_liquid_levels_in_communicating_vessels/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "007_copper_aqua_complex__hVvLbsg": {
+    "src": "traces/034_copper_ion_hydration_and_dissolution/claude-opus-5.6.js",
+    "base": atlasMedia("runs/034_copper_ion_hydration_and_dissolution/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "008_culture_plate_incubation_ret__hUUVXwe": {
+    "src": "traces/041_culture_plate_placement_and_retrieval/claude-opus-5.6.js",
+    "base": atlasMedia("runs/041_culture_plate_placement_and_retrieval/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 2
+  },
+  "009_flame_test__7mgdJxQ": {
+    "src": "traces/029_sodium_and_potassium_flame_colors/claude-opus-5.6.js",
+    "base": atlasMedia("runs/029_sodium_and_potassium_flame_colors/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "010_floating_body_stability__rBuszXm": {
+    "src": "traces/009_floating_body_stability/claude-opus-5.6.js",
+    "base": atlasMedia("runs/009_floating_body_stability/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "011_helmholtz_compass__kxiznJY": {
+    "src": "traces/018_helmholtz_coils_and_compass_deflection/claude-opus-5.6.js",
+    "base": atlasMedia("runs/018_helmholtz_coils_and_compass_deflection/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "012_hookes_law__YspheLk": {
+    "src": "traces/002_hookes_law/claude-opus-5.6.js",
+    "base": atlasMedia("runs/002_hookes_law/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "013_illuminance_distance__3h6oMsz": {
+    "src": "traces/014_illuminance_versus_distance/claude-opus-5.6.js",
+    "base": atlasMedia("runs/014_illuminance_versus_distance/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "014_iron_ion_test__4DKGu4K": {
+    "src": "traces/030_iron_ion_color_test/claude-opus-5.6.js",
+    "base": atlasMedia("runs/030_iron_ion_color_test/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "015_jar_test_floc_settling__kNZ6Xyi": {
+    "src": "traces/031_jar_test_and_floc_settling/claude-opus-5.6.js",
+    "base": atlasMedia("runs/031_jar_test_and_floc_settling/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "016_lever_balance__C84dxEA": {
+    "src": "traces/003_lever_balance/claude-opus-5.6.js",
+    "base": atlasMedia("runs/003_lever_balance/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "017_long_optical_bench__XtgKviR": {
+    "src": "traces/015_convex_lens_imaging_on_an_optical_bench/claude-opus-5.6.js",
+    "base": atlasMedia("runs/015_convex_lens_imaging_on_an_optical_bench/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "018_maxwell_wheel__reJ6kuP": {
+    "src": "traces/004_maxwells_wheel/claude-opus-5.6.js",
+    "base": atlasMedia("runs/004_maxwells_wheel/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "019_pcr_thermal_cycle__j7EykFs": {
+    "src": "traces/042_thermal_cycler_loading_and_retrieval/claude-opus-5.6.js",
+    "base": atlasMedia("runs/042_thermal_cycler_loading_and_retrieval/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "020_pendulum_length_period__CZsHEvc": {
+    "src": "traces/005_pendulum_length_and_period/claude-opus-5.6.js",
+    "base": atlasMedia("runs/005_pendulum_length_and_period/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "021_peristaltic_pump__9GtSj2k": {
+    "src": "traces/010_pump_speed_and_delivered_volume/claude-opus-5.6.js",
+    "base": atlasMedia("runs/010_pump_speed_and_delivered_volume/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "022_polarimeter_water_sucrose__G3aYuuT": {
+    "src": "traces/016_optical_rotation_of_water_and_sucrose/claude-opus-5.6.js",
+    "base": atlasMedia("runs/016_optical_rotation_of_water_and_sucrose/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "023_ramp_car_distance__dBfEWuN": {
+    "src": "traces/006_cart_travel_distance_from_a_ramp/claude-opus-5.6.js",
+    "base": atlasMedia("runs/006_cart_travel_distance_from_a_ramp/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "024_salt_dissolution__tsUuZnp": {
+    "src": "traces/022_salt_dissolution_with_and_without_stirring/claude-opus-5.6.js",
+    "base": atlasMedia("runs/022_salt_dissolution_with_and_without_stirring/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "025_volumetric_saline_100ml__nZjk7ys": {
+    "src": "traces/035_volumetric_preparation_of_saline/claude-opus-5.6.js",
+    "base": atlasMedia("runs/035_volumetric_preparation_of_saline/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "026_silicic_acid_metered__qqKicaQ": {
+    "src": "traces/036_metered_silicic_acid_preparation/claude-opus-5.6.js",
+    "base": atlasMedia("runs/036_metered_silicic_acid_preparation/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "027_solid_density__3drfgxy": {
+    "src": "traces/011_solid_density_by_water_displacement/claude-opus-5.6.js",
+    "base": atlasMedia("runs/011_solid_density_by_water_displacement/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "028_standing_waves_string__yFtCLNY": {
+    "src": "traces/007_standing_waves_on_a_string/claude-opus-5.6.js",
+    "base": atlasMedia("runs/007_standing_waves_on_a_string/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "029_starch_iodine__3dU9UUY": {
+    "src": "traces/043_iodine_test_for_starch/claude-opus-5.6.js",
+    "base": atlasMedia("runs/043_iodine_test_for_starch/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "030_sugar_water_bath__K2JLf3p": {
+    "src": "traces/023_temperature_and_sugar_dissolution/claude-opus-5.6.js",
+    "base": atlasMedia("runs/023_temperature_and_sugar_dissolution/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "031_uvvis_standard_curve__RRNK6aT": {
+    "src": "traces/032_uv_vis_standard_point_and_unknown_sample/claude-opus-5.6.js",
+    "base": atlasMedia("runs/032_uv_vis_standard_point_and_unknown_sample/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "032_zinc_copper_cell__9BdHLRg": {
+    "src": "traces/019_zinc_copper_galvanic_cell/claude-opus-5.6.js",
+    "base": atlasMedia("runs/019_zinc_copper_galvanic_cell/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "033_gas_syringe_volume__sghQtNz": {
+    "src": "traces/024_gas_volume_measurement_with_a_syringe/claude-opus-5.6.js",
+    "base": atlasMedia("runs/024_gas_volume_measurement_with_a_syringe/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "034_solar_incidence__rxH8ZQA": {
+    "src": "traces/020_solar_panel_output_versus_incidence_angle/claude-opus-5.6.js",
+    "base": atlasMedia("runs/020_solar_panel_output_versus_incidence_angle/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "035_sodium_chloride_solution__tzMNvL9": {
+    "src": "traces/037_sodium_chloride_solution_by_mass_fraction/claude-opus-5.6.js",
+    "base": atlasMedia("runs/037_sodium_chloride_solution_by_mass_fraction/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "036_hydraulic_piston_displacemen__HSk9hPK": {
+    "src": "traces/012_hydraulic_piston_displacement/claude-opus-5.6.js",
+    "base": atlasMedia("runs/012_hydraulic_piston_displacement/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "037_boyle_isothermal__wvMpmro": {
+    "src": "traces/025_boyles_law_at_constant_temperature/claude-opus-5.6.js",
+    "base": atlasMedia("runs/025_boyles_law_at_constant_temperature/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "038_bubble_potometer_wind__dW8Vbib": {
+    "src": "traces/044_airflow_and_water_uptake_with_a_bubble_potometer/claude-opus-5.6.js",
+    "base": atlasMedia("runs/044_airflow_and_water_uptake_with_a_bubble_potometer/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "039_projection_spectroscope_filt__AzcrPkN": {
+    "src": "traces/017_filter_transmission_with_a_projection_spectroscope/claude-opus-5.6.js",
+    "base": atlasMedia("runs/017_filter_transmission_with_a_projection_spectroscope/claude-opus-5.6/observations/"),
+    "recordedEpisode": 0,
+    "scoredEpisode": 0
+  },
+  "040_rotational_viscometer_glycer__BqcUEF9": {
+    "src": "traces/013_rotational_viscometry_of_glycerol_samples/claude-opus-5.6.js",
+    "base": atlasMedia("runs/013_rotational_viscometry_of_glycerol_samples/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "041_stereo_microscope_anther_sti__5bvEodB": {
+    "src": "traces/045_anther_and_stigma_under_a_stereo_microscope/claude-opus-5.6.js",
+    "base": atlasMedia("runs/045_anther_and_stigma_under_a_stereo_microscope/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "042_molybdenum_blue_mo154__xV9vfZt": {
+    "src": "traces/038_molybdenum_blue_self_assembly/claude-opus-5.6.js",
+    "base": atlasMedia("runs/038_molybdenum_blue_self_assembly/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
+  },
+  "043_wheatstone_bridge_unknown_re__WD5pquf": {
+    "src": "traces/021_unknown_resistance_with_a_wheatstone_bridge/claude-opus-5.6.js",
+    "base": atlasMedia("runs/021_unknown_resistance_with_a_wheatstone_bridge/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "044_ammonia_fountain__zWadJEd": {
+    "src": "traces/026_ammonia_fountain/claude-opus-5.6.js",
+    "base": atlasMedia("runs/026_ammonia_fountain/claude-opus-5.6/observations/"),
+    "recordedEpisode": 1,
+    "scoredEpisode": 1
+  },
+  "045_luminol_two_color_chemilumin__xQ3FwN7": {
+    "src": "traces/039_two_color_luminol_chemiluminescence/claude-opus-5.6.js",
+    "base": atlasMedia("runs/039_two_color_luminol_chemiluminescence/claude-opus-5.6/observations/"),
+    "recordedEpisode": 2,
+    "scoredEpisode": 2
   }
 };
