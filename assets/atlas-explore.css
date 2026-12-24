@@ -469,67 +469,6 @@
     letter-spacing: 0.005em;
   }
 
-  /* 2. Precision metallic typographic rank badges */
-  :is(#leaderboardPage, #homePage) .atlas-rank {
-    display: inline-grid !important;
-    place-items: center !important;
-    width: 34px !important;
-    height: 28px !important;
-    border-radius: 8px !important;
-    font-family: var(--mono) !important;
-    font-size: 0.8rem !important;
-    font-weight: 650 !important;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted) !important;
-    background: transparent !important;
-    border: 1px solid transparent !important;
-    box-shadow: none !important;
-    transition: transform .2s var(--silk, ease), box-shadow .2s ease;
-  }
-  :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-1 {
-    color: #7c4a03 !important;
-    background: linear-gradient(145deg, #fff7db 0%, #f6d57a 54%, #e5b33d 100%) !important;
-    border-color: #d69e2e !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82), 0 2px 6px -2px rgba(180, 120, 12, .32) !important;
-    font-weight: 750 !important;
-  }
-  :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-2 {
-    color: #334155 !important;
-    background: linear-gradient(145deg, #ffffff 0%, #e4ebf3 56%, #cbd6e4 100%) !important;
-    border-color: #b4c2d4 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 5px -2px rgba(51, 65, 85, .18) !important;
-    font-weight: 750 !important;
-  }
-  :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-3 {
-    color: #6b3419 !important;
-    background: linear-gradient(145deg, #fff1e6 0%, #ecc4a4 56%, #d99f74 100%) !important;
-    border-color: #c58458 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 2px 5px -2px rgba(145, 76, 32, .22) !important;
-    font-weight: 750 !important;
-  }
-  body[data-theme="dark"] :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-1 {
-    color: #2c1900 !important;
-    background: linear-gradient(145deg, #ffe7a3 0%, #f0c04f 58%, #cb931e 100%) !important;
-    border-color: #f5cd6a !important;
-    box-shadow: 0 2px 10px -2px rgba(245, 194, 70, .34) !important;
-  }
-  body[data-theme="dark"] :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-2 {
-    color: #16202e !important;
-    background: linear-gradient(145deg, #f1f5f9 0%, #cbd5e1 58%, #9aa8bc 100%) !important;
-    border-color: #dbe4ef !important;
-  }
-  body[data-theme="dark"] :is(#leaderboardPage, #homePage) .atlas-rank.rank-tier.tier-3 {
-    color: #2d1407 !important;
-    background: linear-gradient(145deg, #ffd8be 0%, #df9f70 58%, #b97748 100%) !important;
-    border-color: #efb286 !important;
-  }
-  @media (hover: hover) {
-    :is(#leaderboardPage tbody tr[data-href], #homePage .atlas-home-score-row):hover .atlas-rank.rank-tier {
-      transform: translateY(-1px) scale(1.04);
-    }
-  }
-
   /* 3. Elevated card frames, frosted headers & spotlight leader row */
   #leaderboardPage .leaderboard-frame,
   #homePage .home-score-panel {
@@ -570,22 +509,11 @@
   #leaderboardPage .atlas-data-table tr.is-leading,
   #leaderboardPage .leaderboard-table tbody tr.is-leading,
   #homePage .atlas-home-score-row.is-leading {
-    background: linear-gradient(90deg, rgba(5, 122, 225, 0.055) 0%, rgba(5, 122, 225, 0.012) 48%, transparent 72%) !important;
-    background-image: linear-gradient(90deg, rgba(5, 122, 225, 0.055) 0%, rgba(5, 122, 225, 0.012) 48%, transparent 72%) !important;
-  }
-  body[data-theme="dark"] #leaderboardPage .atlas-data-table tr.is-leading,
-  body[data-theme="dark"] #leaderboardPage .leaderboard-table tbody tr.is-leading,
-  body[data-theme="dark"] #homePage .atlas-home-score-row.is-leading {
-    background: linear-gradient(90deg, rgba(96, 165, 250, 0.11) 0%, rgba(96, 165, 250, 0.025) 48%, transparent 72%) !important;
-    background-image: linear-gradient(90deg, rgba(96, 165, 250, 0.11) 0%, rgba(96, 165, 250, 0.025) 48%, transparent 72%) !important;
+    background-image: linear-gradient(90deg, rgb(225 165 62 / .075), transparent 63%) !important;
   }
   #leaderboardPage .leaderboard-table tbody tr.is-leading td:first-child,
   #homePage .atlas-home-score-row.is-leading {
-    box-shadow: inset 3px 0 0 #057ae1 !important;
-  }
-  body[data-theme="dark"] #leaderboardPage .leaderboard-table tbody tr.is-leading td:first-child,
-  body[data-theme="dark"] #homePage .atlas-home-score-row.is-leading {
-    box-shadow: inset 3px 0 0 #60a5fa !important;
+    box-shadow: none !important;
   }
 
   #leaderboardPage .leaderboard-table tbody tr:hover,
@@ -607,23 +535,7 @@
     border-top: 1px solid color-mix(in srgb, var(--hairline) 74%, transparent) !important;
   }
 
-  /* 4. Harmonized ocean-to-slate data bars & recessed tracks */
-  [data-rank="1"] { --beam-start: #0c4a8f; --beam-end: #057ae1; --beam-glow: rgba(5, 122, 225, 0.30); }
-  [data-rank="2"] { --beam-start: #234d7a; --beam-end: #3c78bd; --beam-glow: rgba(60, 120, 189, 0.22); }
-  [data-rank="3"] { --beam-start: #3c5f85; --beam-end: #5f8ab8; --beam-glow: rgba(95, 138, 184, 0.18); }
-  [data-rank="4"], [data-rank="5"], [data-rank="6"], [data-rank="7"], [data-rank="8"], [data-rank="9"] {
-    --beam-start: #647b96;
-    --beam-end: #93a9c0;
-    --beam-glow: rgba(100, 123, 150, 0.12);
-  }
-  body[data-theme="dark"] [data-rank="1"] { --beam-start: #2563eb; --beam-end: #38bdf8; --beam-glow: rgba(56, 189, 248, 0.34); }
-  body[data-theme="dark"] [data-rank="2"] { --beam-start: #3b6ea5; --beam-end: #6ba8e5; --beam-glow: rgba(107, 168, 229, 0.24); }
-  body[data-theme="dark"] [data-rank="3"] { --beam-start: #4d6f96; --beam-end: #82a8ce; --beam-glow: rgba(130, 168, 206, 0.18); }
-  body[data-theme="dark"] :is([data-rank="4"], [data-rank="5"], [data-rank="6"], [data-rank="7"], [data-rank="8"], [data-rank="9"]) {
-    --beam-start: #586a82;
-    --beam-end: #8b9db5;
-    --beam-glow: rgba(139, 157, 181, 0.12);
-  }
+  /* 4. Recessed tracks & aligned labels (preserving original per-rank bar colors) */
 
   #leaderboardPage .atlas-score.is-plot {
     display: flex !important;
@@ -668,19 +580,9 @@
     height: 100% !important;
     margin-top: 0 !important;
     border-radius: 999px !important;
-    background: linear-gradient(90deg, var(--beam-start), var(--beam-end)) !important;
-    box-shadow: 0 2px 8px -1px var(--beam-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
   }
   #leaderboardPage .atlas-score.is-plot .atlas-score-track i {
     width: calc(var(--live-score, var(--score-target)) * 1%) !important;
-  }
-  #leaderboardPage tr.is-leading .atlas-score.is-plot .atlas-score-track i {
-    background: linear-gradient(90deg, #0c4a8f 0%, #057ae1 62%, #0ea5c6 100%) !important;
-    box-shadow: 0 3px 12px -2px rgba(5, 122, 225, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
-  }
-  body[data-theme="dark"] #leaderboardPage tr.is-leading .atlas-score.is-plot .atlas-score-track i {
-    background: linear-gradient(90deg, #2563eb 0%, #38bdf8 70%, #67e8f9 100%) !important;
-    box-shadow: 0 3px 14px -2px rgba(56, 189, 248, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
   }
 
   #leaderboardPage .atlas-score.is-plot strong {
@@ -700,12 +602,8 @@
   }
   #leaderboardPage tr.is-leading .atlas-score.is-plot strong,
   #homePage .atlas-home-score-row.is-leading .atlas-score strong {
-    color: #057ae1 !important;
+    color: var(--graphite) !important;
     font-weight: 750 !important;
-  }
-  body[data-theme="dark"] #leaderboardPage tr.is-leading .atlas-score.is-plot strong,
-  body[data-theme="dark"] #homePage .atlas-home-score-row.is-leading .atlas-score strong {
-    color: #7dd3fc !important;
   }
   #leaderboardPage .atlas-score.is-plot[data-score="0"] strong,
   #homePage .atlas-home-score-row .atlas-score[data-score="0"] strong {
