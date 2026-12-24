@@ -3448,7 +3448,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css?runs-redesign"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?unified-v4"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?unified-v5"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -3515,7 +3515,7 @@ const I18N = {
     catalogNotice:'',
     evaluationKicker:'BEYOND MOTION',evalTitle:'Did the experiment<br><em>actually work?</em>',evalOutcome:'Scientific outcome',evalProcess:'Procedural fidelity',evalSafety:'Safety constraints',evalEvidence:'Verifiable evidence',evalFoot:'Proposed evaluation axes. Model results and leaderboard are not yet published.',
     compareAction:'Compare selected →',compareTitle:'Compare tasks',instructionTitle:'COMPLETE TASK INSTRUCTION',apparatusTitle:'APPARATUS',criteriaTitle:'EVALUATION ANCHORS',expertVideo:'Expert demonstration',trajectoryVideo:'Agent trajectory',outcomeData:'Outcome evidence',mediaPlaceholder:'SIMULATION',
-    placeholderSearch:'Search tasks, protocols, equipment',all:'All',results:n=>`${n} ${n===1?'task':'tasks'}`,noResults:'No tasks match your current filters.',robotLabel:'Robot',disciplineLabel:'Discipline',apparatusLabel:'Apparatus',
+    placeholderSearch:'Search tasks, ID, protocols, equipment',all:'All',results:n=>`${n} ${n===1?'task':'tasks'}`,noResults:'No tasks match your current filters.',robotLabel:'Robot',disciplineLabel:'Discipline',apparatusLabel:'Apparatus',
     videoLibrary:'RECORDINGS',agentExecution:'Agent execution',awaitingVideo:'Video unavailable',pendingVideoInfo:'Video unavailable',mediaSourcePending:'Media source not connected yet',viewExpert:'View expert demo ↗',agentRecordingsLabel:'AGENT EXECUTION RECORDINGS',selectAgentTitle:'Select an Agent run',selectAgentHint:'Choose a result below to preview its simulation recording.',agentResultsLabel:'AGENT RESULTS',agentResultTitle:'Who completed this task?',agentResultsPending:'No Agent runs available.',verifiedNotice:'',slotName:'Agent run slot',slotStatus:'Awaiting data',watchRun:'Watch run ↗',previewRun:'Preview slot ↗',solvedText:n=>`${n} VERIFIED`,runPlaceholder:'Run video not supplied',runPlaceholderSub:'Recording unavailable.',runStatusPending:'Result pending',runStatusSolved:'Succeeded',runStatusFailed:'Failed',runSettings:'SETTING',viewerRun:'Agent execution',
     compareLimit:'Select up to 3 tasks.',compareEmpty:'Select at least 2 tasks to compare.'
   },
@@ -3956,7 +3956,7 @@ function filtered(){
     const length=taskLength(task);
     if(duration!=='all'&&length?.key!==duration)return false;
     if(!q)return true;
-    const all=[task.id,task.title,task.zh,task.discipline,dlabel(task.discipline),length?.en,length?.zh,task.objective,task.zhObjective,task.robotModel,tlabel(ROBOT_TYPES[task.robot]),...taskApparatus(task).flatMap(asset=>[asset.name,asset.zh]),atlasExplore.taskTerms(task)].join(' ').toLocaleLowerCase();
+    const all=[taskNumber(task),task.id,task.title,task.zh,task.discipline,dlabel(task.discipline),length?.en,length?.zh,task.objective,task.zhObjective,task.robotModel,tlabel(ROBOT_TYPES[task.robot]),...taskApparatus(task).flatMap(asset=>[asset.name,asset.zh]),atlasExplore.taskTerms(task)].join(' ').toLocaleLowerCase();
     return all.includes(q);
   }));
 }
@@ -4020,7 +4020,7 @@ function openDetail(id){
   const task=window.LAB_TASKS.find(t=>t.id===id);if(!task)return;
   previousFocus=document.activeElement;
   currentTask=task;
-  $('drawerTaskId').textContent=('Experiment');
+  $('drawerTaskId').textContent=`Task ${taskNumber(task)}`;
   $('detailTitle').textContent=(task.title);
   const tags=[fullDiscipline(task.discipline),tlabel(taskLength(task)),tlabel(ROBOT_TYPES[task.robot]),task.robotModel];
   $('detailTags').dataset.discipline=task.discipline;
@@ -4205,7 +4205,7 @@ function taskCardMarkup(task){
   const duration=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
   return `<article class="task-card" data-id="${clean(task.id)}" data-discipline="${clean(task.discipline)}"><button type="button" class="task-hit" data-detail="${clean(task.id)}" aria-label="${clean(name)}">
     <div class="task-photo" style="--media-ratio:${task.mediaWidth} / ${task.mediaHeight}${atlasExplore.previewStyle(task)}"><img src="${clean(assetFor(task))}" alt="" width="${task.mediaWidth}" height="${task.mediaHeight}" loading="lazy">${hasVideo?'<span class="task-video-mark" aria-hidden="true"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.65 3.9l12.2 7.15q1.6.95 0 1.9L7.65 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg></span>':''}</div>
-    <div class="task-info"><div class="task-tags"><span title="${clean(fullDiscipline(task.discipline))}">${clean(dlabel(task.discipline))}</span><span>${clean(tlabel(taskLength(task)))}</span></div><h3>${clean(name)}</h3><div class="card-bottom"><span>${clean(tlabel(ROBOT_TYPES[task.robot]))}</span>${hasVideo?`<span class="atlas-task-points">${duration}</span>`:''}</div>${atlasExplore.taskSummary(task)}</div>
+    <div class="task-info"><div class="task-tags"><span title="${clean(fullDiscipline(task.discipline))}">${clean(dlabel(task.discipline))}</span><span>${clean(tlabel(taskLength(task)))}</span><small class="task-card-id">${clean(taskNumber(task))}</small></div><h3>${clean(name)}</h3><div class="card-bottom"><span>${clean(tlabel(ROBOT_TYPES[task.robot]))}</span>${hasVideo?`<span class="atlas-task-points">${duration}</span>`:''}</div>${atlasExplore.taskSummary(task)}</div>
   </button></article>`;
 }
 function assetImageUrl(asset){
@@ -5722,7 +5722,7 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="container tasks-inner">
 <div class="tasks-title-wrap reveal"><div id="catalogCoverage"><h1 data-i18n-html="tasksTitle">Tasks</h1><p class="catalog-note" data-i18n="taskCatalogIntro">Explore protocols, apparatus, and expert demonstrations.</p></div></div>
 <div class="search-panel">
-<div class="search-line"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input aria-label="Search tasks" id="taskSearch" placeholder="Search tasks, protocols, equipment" type="search"/><span class="search-hint micro">/</span></div>
+<div class="search-line"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input aria-label="Search tasks" id="taskSearch" placeholder="Search tasks, ID, protocols, equipment" type="search"/><span class="search-hint micro">/</span></div>
 <div class="filter-line"><label><span data-i18n="filterMorph">Robot morphology</span><select id="robotFilter"></select></label><label><span data-i18n="filterDisc">Discipline</span><select id="disciplineFilter"></select></label><label><span data-i18n="filterDuration">Duration</span><select id="durationFilter"></select></label><label><span data-i18n="filterSteps">Protocol steps</span><select id="stepsFilter"></select></label><button aria-expanded="false" class="advanced-toggle" id="advancedToggle" type="button" aria-controls="advancedPanel"><span aria-hidden="true" class="plus">+</span> <span data-i18n="moreFilters">More filters</span></button><button class="reset-filters" data-i18n="resetFilters" id="clearFilters">Clear</button></div>
 <div class="advanced-panel facet-row" id="advancedPanel" hidden></div>
 </div>
