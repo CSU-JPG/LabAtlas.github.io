@@ -1514,4 +1514,29 @@
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1, "zero" 0;
   }
+
+  /* Equal-height single-line card footers across grid rows */
+  #tasksPage .task-card .card-bottom {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-height: 32px;
+  }
+  #tasksPage .task-card .card-bottom span:first-child {
+    min-width: 0;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #tasksPage .task-card .card-bottom .atlas-task-points {
+    flex: none !important;
+    white-space: nowrap !important;
+  }
+  #tasksPage .task-card .library-detail {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    min-height: 18px;
+  }
 }

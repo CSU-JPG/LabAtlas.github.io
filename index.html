@@ -3448,7 +3448,7 @@ body[data-theme="dark"] .home-trailer{background:#1d2027}
 </style>
 <link rel="stylesheet" href="assets/atlas-polish.css?runs-redesign"/>
 <link rel="stylesheet" href="assets/atlas-palette.css"/>
-<link rel="stylesheet" href="assets/atlas-explore.css?unified-v6"/>
+<link rel="stylesheet" href="assets/atlas-explore.css?unified-v7"/>
 <link rel="stylesheet" href="assets/atlas-workflow.css?v=20261222i"/>
 <link rel="stylesheet" href="assets/lever-case.css"/>
 <link rel="stylesheet" href="assets/community.css?author-links"/>
@@ -3571,12 +3571,12 @@ Object.assign(I18N.en, {
 
 
 const ROBOT_TYPES={
-  'single-gripper':{en:'Single-arm gripper',},
-  'dual-gripper':{en:'Dual-arm grippers',},
-  'single-dexterous':{en:'Single-arm dexterous hand',},
-  'dual-dexterous':{en:'Dual-arm dexterous hands',},
-  mobile:{en:'Mobile platform',},
-  other:{en:'Other / fixed setup',}
+  'single-gripper':{en:'Single-arm gripper',card:'Single gripper',},
+  'dual-gripper':{en:'Dual-arm grippers',card:'Dual grippers',},
+  'single-dexterous':{en:'Single-arm dexterous hand',card:'Single dexterous',},
+  'dual-dexterous':{en:'Dual-arm dexterous hands',card:'Dual dexterous',},
+  mobile:{en:'Mobile platform',card:'Mobile platform',},
+  other:{en:'Other / fixed setup',card:'Fixed setup',}
 };
 const DISCIPLINE_LABELS={
   'Mechanics & Waves':{code:'MECH',short:'Mechanics',card:'Mechanics',},
@@ -3618,6 +3618,7 @@ function tlabel(obj){return obj?.[lang]||'';}
 function fullDiscipline(d){return (d);}
 function dlabel(d){return DISCIPLINE_LABELS[d]?.[('short')]||d;}
 function dcard(d){return DISCIPLINE_LABELS[d]?.card||dlabel(d);}
+function rcard(r){return ROBOT_TYPES[r]?.card||tlabel(ROBOT_TYPES[r]);}
 function taskLength(task){
   return TASK_LENGTHS.find(length=>task.durationSeconds<length.limit);
 }
@@ -4206,7 +4207,7 @@ function taskCardMarkup(task){
   const duration=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
   return `<article class="task-card" data-id="${clean(task.id)}" data-discipline="${clean(task.discipline)}"><button type="button" class="task-hit" data-detail="${clean(task.id)}" aria-label="${clean(name)}">
     <div class="task-photo" style="--media-ratio:${task.mediaWidth} / ${task.mediaHeight}${atlasExplore.previewStyle(task)}"><img src="${clean(assetFor(task))}" alt="" width="${task.mediaWidth}" height="${task.mediaHeight}" loading="lazy">${hasVideo?'<span class="task-video-mark" aria-hidden="true"><svg aria-hidden="true" class="control-icon" width="16" height="16" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.65 3.9l12.2 7.15q1.6.95 0 1.9L7.65 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg></span>':''}</div>
-    <div class="task-info"><div class="task-tags"><span title="${clean(fullDiscipline(task.discipline))}">${clean(dcard(task.discipline))}</span><span>${clean(tlabel(taskLength(task)))}</span><small class="task-card-id">${clean(taskNumber(task))}</small></div><h3>${clean(name)}</h3><div class="card-bottom"><span>${clean(tlabel(ROBOT_TYPES[task.robot]))}</span>${hasVideo?`<span class="atlas-task-points">${duration}</span>`:''}</div>${atlasExplore.taskSummary(task)}</div>
+    <div class="task-info"><div class="task-tags"><span title="${clean(fullDiscipline(task.discipline))}">${clean(dcard(task.discipline))}</span><span>${clean(tlabel(taskLength(task)))}</span><small class="task-card-id">${clean(taskNumber(task))}</small></div><h3>${clean(name)}</h3><div class="card-bottom"><span title="${clean(tlabel(ROBOT_TYPES[task.robot]))}">${clean(rcard(task.robot))}</span>${hasVideo?`<span class="atlas-task-points">${duration}</span>`:''}</div>${atlasExplore.taskSummary(task)}</div>
   </button></article>`;
 }
 function assetImageUrl(asset){
