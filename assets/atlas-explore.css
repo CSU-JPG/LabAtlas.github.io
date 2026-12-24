@@ -492,10 +492,10 @@
   #homePage .atlas-home-score-head {
     background: color-mix(in srgb, var(--frost) 88%, var(--surface)) !important;
     border-bottom: 1px solid var(--hairline) !important;
-    color: var(--muted) !important;
+    color: var(--secondary) !important;
     font-family: var(--sans) !important;
-    font-size: 0.84rem !important;
-    font-weight: 620 !important;
+    font-size: 1rem !important;
+    font-weight: 650 !important;
     letter-spacing: -0.01em !important;
     text-transform: none !important;
   }
@@ -728,10 +728,16 @@
     #boardLinks { display: none !important; }
   }
   @media (max-width: 720px) {
+    #leaderboardPage .leader-metrics.atlas-metrics > div:nth-child(3) { border-left: 0 !important; }
+    #leaderboardPage .leader-metrics.atlas-metrics > div:nth-child(n+3) { border-top: 1px solid var(--hairline) !important; padding-top: 12px !important; }
+    #leaderboardPage .leader-metrics.atlas-metrics > div:nth-child(-n+2) { padding-bottom: 12px !important; }
     #leaderboardPage .atlas-score.is-plot { gap: 10px !important; }
     #leaderboardPage .atlas-score.is-plot strong { flex-basis: 46px !important; width: 46px !important; font-size: 0.9rem !important; }
     #leaderboardPage .atlas-score.is-plot .atlas-score-track { height: 9px !important; }
     #leaderboardPage .board-plot-cell::before { content: none !important; display: none !important; }
     .atlas-agent-harness { padding-left: 0; }
+  }
+  @media (max-width: 560px) {
+    #homePage .atlas-home-score-head { font-size: 0.86rem !important; }
   }
 }

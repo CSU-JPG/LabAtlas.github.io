@@ -3639,7 +3639,7 @@ body[data-theme="dark"] .site-footer .back-top:hover {
 
 #homePage .atlas-home-score-rows {
   display: grid;
-  grid-template-columns: 62px max-content minmax(140px, 1fr) max-content max-content;
+  grid-template-columns: 72px max-content minmax(140px, 1fr) max-content max-content;
   column-gap: 20px;
 }
 
@@ -5300,7 +5300,7 @@ body[data-theme="dark"] #leaderboardPage .atlas-matrix-cell.is-zero {
 
 @media (max-width: 1050px) {
   #homePage .atlas-home-score-rows {
-    grid-template-columns: 54px max-content minmax(90px, 1fr) max-content max-content;
+    grid-template-columns: 60px max-content minmax(90px, 1fr) max-content max-content;
     column-gap: 14px;
   }
   #homePage .atlas-home-score-head,
